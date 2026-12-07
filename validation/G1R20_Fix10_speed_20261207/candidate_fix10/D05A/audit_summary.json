@@ -1,0 +1,13 @@
+{
+  "case": "D05A",
+  "analysis_seconds": 66.938,
+  "com_analysis_seconds": 67.033,
+  "lower_fs": 1.3014190435409547,
+  "upper_fs": 1.3202872130164294,
+  "relative_gap": 0.01439380893895476,
+  "element_counts": [
+    355,
+    355
+  ],
+  "independent_audit_pass": true
+}

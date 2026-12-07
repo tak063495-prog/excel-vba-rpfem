@@ -1,0 +1,13 @@
+{
+  "case": "P02A",
+  "analysis_seconds": 62.922,
+  "com_analysis_seconds": 63.032,
+  "lower_fs": 1.3012946605682374,
+  "upper_fs": 1.321489691734314,
+  "relative_gap": 0.015399688615914826,
+  "element_counts": [
+    355,
+    355
+  ],
+  "independent_audit_pass": true
+}

@@ -1,0 +1,46 @@
+﻿{
+    "case":  "P02A_THIN",
+    "workbook":  "C:\\Users\\link_\\.gemini\\antigravity\\scratch\\excel-vba-rpfem\\versions\\G1R20_Fix10\\delivery\\RPFEM_20261207_G1R20_Fix10.xlsm",
+    "com_analysis_seconds":  564.142,
+    "sheet_status":  "解析完了",
+    "lower_fs":  1.3054456596435067,
+    "upper_fs":  1.3114167330764142,
+    "relative_gap":  0.0045635364316587183,
+    "element_counts":  [
+                           1934,
+                           1053
+                       ],
+    "error_number":  0,
+    "error":  "",
+    "result_current":  true,
+    "root_search_incomplete":  false,
+    "root_width":  0.000122979906824527,
+    "witness_q":  [
+                      8,
+                      8
+                  ],
+    "witness_phase":  [
+                          "reference_total",
+                          "reference_total"
+                      ],
+    "native_start":  "DLL_READY;numeric=0;dd_numeric=0;backsolve=0;ordering=0;column_ordering=0;nt_bulk=0;g_bulk=0;gt_bulk=0;kkt_bulk=0;hsd_operator=0;corrector_bulk=0;bulk_job_steps=0;hsd_lu=0;hsd_lu_solve=0;solver_vector_calls=0;hsd_jobs=0;hsd_job_steps=0;krylov_jobs=0;krylov_steps=0;refine_jobs=0;refine_steps=0;input_compare_calls=0;schur_jobs=0;schur_steps=0;schur_native_bytes=0;meshfan_jobs=0;meshfan_steps=0",
+    "native_end":  "DLL_READY;numeric=1855;dd_numeric=0;backsolve=0;ordering=0;column_ordering=0;nt_bulk=1855;g_bulk=0;gt_bulk=3710;kkt_bulk=1855;hsd_operator=0;corrector_bulk=1855;bulk_job_steps=35557;hsd_lu=0;hsd_lu_solve=0;solver_vector_calls=22513;hsd_jobs=0;hsd_job_steps=0;krylov_jobs=0;krylov_steps=0;refine_jobs=3710;refine_steps=3790;input_compare_calls=3891;schur_jobs=0;schur_steps=0;schur_native_bytes=0;meshfan_jobs=0;meshfan_steps=0",
+    "summary_fields":  [
+                           "0",
+                           "",
+                           "",
+                           "True",
+                           "False",
+                           "1.22979906824527E-04",
+                           "",
+                           "C:\\Users\\link_\\.gemini\\antigravity\\brain\\cad618ee-b0ec-40bb-950e-bfe8ba468629\\scratch\\bench_opt2\\P02A_THIN\\work\\RPFEM_logs\\20261207_204248_16808_analysis.tsv",
+                           "8",
+                           "8",
+                           "reference_total",
+                           "reference_total",
+                           "True",
+                           "True",
+                           "False",
+                           "False"
+                       ]
+}

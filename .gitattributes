@@ -76,3 +76,5 @@ versions/G1R20_Fix9rc9c/** -text
 versions/G1R20_Fix9rc9d/** -text
 validation/G1R20_Fix9rc9c_*/** -text
 validation/G1R20_Fix9rc9d_*/** -text
+versions/G1R20_Fix10/** -text
+validation/G1R20_Fix10_*/** -text

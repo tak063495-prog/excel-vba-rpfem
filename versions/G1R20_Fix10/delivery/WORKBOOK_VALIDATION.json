@@ -1,0 +1,33 @@
+﻿{
+    "state":  "PASS",
+    "candidate_only":  true,
+    "baseline_workbook_sha256":  "b010ab89c4e70540277475d1aab025db2545a24fd6697ad87856998737e94be6",
+    "dll_sha256":  "66da1a21be43cd2b3a3bfbaa9d13aad5fb1fd1960e1bf2507cc4e1cfa9ebe70b",
+    "standard_modules":  64,
+    "workbook_module_count":  1,
+    "runtime_dll_count":  1,
+    "compile":  "PASS",
+    "ordinary_defaults":  {
+                              "DIRECT_DLL":  0,
+                              "ADAPT_PRECISION_FROM_START":  0,
+                              "ADAPT_C0_WEDGE_AUTO":  0,
+                              "GAP":  0.02
+                          },
+    "speed_preset":  {
+                         "GAP":  0.02,
+                         "QUADRATURE":  8,
+                         "FS_TOL":  0.0001,
+                         "DIRECT_DLL":  1,
+                         "ADAPT_C0_WEDGE_AUTO":  1,
+                         "ADAPT_PRECISION_FROM_START":  1,
+                         "ACCURACY_DLL_RECOVERY":  1,
+                         "LOWER_MODEL_CACHE":  0,
+                         "TARGET":  1000,
+                         "HSD_LINEAR_TRACE":  0,
+                         "ACCURACY_DLL_UPPER_EQUILIBRATE":  0
+                     },
+    "runtime_available":  true,
+    "reopen_compile":  "PASS",
+    "reopened_hsd_linear_trace":  0,
+    "workbook_sha256":  "01986cbe0fce717ed1f1073429fa6111f9d4e0d64efe87194138d3d647d33996"
+}
