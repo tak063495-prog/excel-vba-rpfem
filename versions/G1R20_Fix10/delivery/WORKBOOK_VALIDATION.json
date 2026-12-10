@@ -29,8 +29,8 @@
   "runtime_available": true,
   "reopen_compile": "PASS",
   "reopened_hsd_linear_trace": 0,
-  "workbook_sha256": "d0dbf6918a36df703c003b6b574b28eaa27c8c774f8f616c6e80f42007ac239d",
-  "previous_workbook_sha256": "01986cbe0fce717ed1f1073429fa6111f9d4e0d64efe87194138d3d647d33996",
+  "workbook_sha256": "4c3a59ce3e273fc871fb92fe15bf7b1c1b81e1cced2e599a57d8e704e4b81521",
+  "previous_workbook_sha256": "d0dbf6918a36df703c003b6b574b28eaa27c8c774f8f616c6e80f42007ac239d",
   "issue40_budget_fix_20261210": {
     "status": "PASS",
     "compile": "PASS",
@@ -40,5 +40,16 @@
     "workbook_sha256": "d0dbf6918a36df703c003b6b574b28eaa27c8c774f8f616c6e80f42007ac239d",
     "solver_sha256": "5fcb82e9cdde3ff7d3cb031ec392aebebfc489473fe4f2c70372ff25cb8802e7",
     "deterministic_clock_vba_calls": 176
+  },
+  "exssas_import_build": {
+    "state": "PASS",
+    "compile": "PASS",
+    "reopen_compile": "PASS",
+    "embedded_modules": 64,
+    "embedded_comparison": "VBA identifiers case-insensitive; literal strings and comments preserved",
+    "source_book_sha256": "d0dbf6918a36df703c003b6b574b28eaa27c8c774f8f616c6e80f42007ac239d",
+    "workbook_sha256": "4c3a59ce3e273fc871fb92fe15bf7b1c1b81e1cced2e599a57d8e704e4b81521",
+    "source_bundle_sha256": "e70c0ce9a1b96253c45d5e282d97aefabd0d37c29fd9be979da2f153c8f1faa5",
+    "p06_native_complete_claimed": false
   }
 }

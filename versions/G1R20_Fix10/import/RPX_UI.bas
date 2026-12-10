@@ -262,6 +262,7 @@ Public Sub RPX_ReadInputs()
     Dim ws As Worksheet, pointMap As Object, regionMap As Object, materialMap As Object, rigidMap As Object, faceMap As Object
     Dim r As Long, i As Long, j As Long, id As Long, last As Long, text As String, parts As Variant, value As Double
     Call RPX_ValidateInputExtent
+    Call RPX_ExssasPressureClear
     RPX_AssertInputs "read_inputs"
     Call RPX_ValidateSettings
     value = RPX_DiagnosticMode()

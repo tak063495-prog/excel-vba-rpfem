@@ -5,14 +5,17 @@
   "base_manifest_sha256": "064e00699d1d302a1fead94bb0cba216a0761f424d94d6a6d4f957b5f7075d9b",
   "changed_modules": [
     "RPX_AccuracyNative.bas",
+    "RPX_Audit.bas",
     "RPX_Conic.bas",
     "RPX_Fs.bas",
     "RPX_Guard.bas",
     "RPX_HSDPrecision.bas",
     "RPX_Lower.bas",
+    "RPX_Model.bas",
     "RPX_Solve.bas",
     "RPX_UI.bas",
-    "RPX_Upper.bas"
+    "RPX_Upper.bas",
+    "RPX_Water.bas"
   ],
   "base_module_sha256": {
     "RPX_AccuracyMesh.bas": "ec54485fb54a8ad6568a5b138c3db8f46ec7f397c3197d76117ba8c1d8c7d08f",
@@ -102,8 +105,8 @@
       "cp932_sha256": "f504be414506e29c285958650123b71307517907ca55a4d9c43cffb3e1658261"
     },
     "RPX_Audit.bas": {
-      "utf8_sha256": "e3383fc5e8370227c6971185b1245b45fa43f629164072b74d05202edb96bd73",
-      "cp932_sha256": "e3383fc5e8370227c6971185b1245b45fa43f629164072b74d05202edb96bd73"
+      "utf8_sha256": "09094d4ed864e01a43e3ff54ffc2bd27d1e8958da80d6083e077ba0bc3ad61dd",
+      "cp932_sha256": "09094d4ed864e01a43e3ff54ffc2bd27d1e8958da80d6083e077ba0bc3ad61dd"
     },
     "RPX_Bearing.bas": {
       "utf8_sha256": "e03ebda3e1ae5a942af9e12c6143e25328e7bd9dd636fa4b95f5723061468ed4",
@@ -206,8 +209,8 @@
       "cp932_sha256": "47c050c4b94e34521f4023992d9b9e108cfde9fff3fc876e4eb7a7562075fffa"
     },
     "RPX_Lower.bas": {
-      "utf8_sha256": "5bc8cb4776297ed15083ab5554bae1e15eb69d0ff1b6b49d7578d0c78a468483",
-      "cp932_sha256": "5bc8cb4776297ed15083ab5554bae1e15eb69d0ff1b6b49d7578d0c78a468483"
+      "utf8_sha256": "e388031d55d4fe35b5db49a14d680e78111b1a31ff726b61de4cd0b915915015",
+      "cp932_sha256": "e388031d55d4fe35b5db49a14d680e78111b1a31ff726b61de4cd0b915915015"
     },
     "RPX_LowerCache.bas": {
       "utf8_sha256": "ac7e72d05086984a1d7d20ae1a7eca4c02136e0c8a8b9453e5dae695ffe49cf4",
@@ -226,8 +229,8 @@
       "cp932_sha256": "7adab7d50d147c115100a040c7b5e66bd78915425354aa7c1e453f5bce445e99"
     },
     "RPX_Model.bas": {
-      "utf8_sha256": "94588c42f7d653ffd46754cd3067f808caf4d1eeb4ddc58c381cf92970549aad",
-      "cp932_sha256": "94588c42f7d653ffd46754cd3067f808caf4d1eeb4ddc58c381cf92970549aad"
+      "utf8_sha256": "1a2e6e4b3bab09bc560c33ba4abc222625ca97a785ab3ce68910158d4d100d74",
+      "cp932_sha256": "1a2e6e4b3bab09bc560c33ba4abc222625ca97a785ab3ce68910158d4d100d74"
     },
     "RPX_Native.bas": {
       "utf8_sha256": "8820c2c6e2af78f59f6c16b0d01281019c5173d6dcc2c1c0cba1a82fc95e82ec",
@@ -318,16 +321,16 @@
       "cp932_sha256": "5fcb82e9cdde3ff7d3cb031ec392aebebfc489473fe4f2c70372ff25cb8802e7"
     },
     "RPX_UI.bas": {
-      "utf8_sha256": "a9ac3933633c8885ee8033ccaa541ecb202273544b56a264fa882f1a0de0e218",
-      "cp932_sha256": "0ea8cbafd2c1c5b379d1610dd44d9bf9a447f835a655f6b05b9cb9479c9aecf4"
+      "utf8_sha256": "56466897b7857690f42f2b670350985b2e028949e0b44dd15399325114077baa",
+      "cp932_sha256": "ff5ad47166fd58500cbb18003632a2e6e3a523e966cff7f155063211d0883ed4"
     },
     "RPX_Upper.bas": {
-      "utf8_sha256": "658a22970800b8d7347f2e61c9b8667f273ef4d45f7b7b3df72bb958c45c9ae8",
-      "cp932_sha256": "658a22970800b8d7347f2e61c9b8667f273ef4d45f7b7b3df72bb958c45c9ae8"
+      "utf8_sha256": "ae7691fab5a414f9a70cc63276a24844219e50cf2102c56646634381fd31eadc",
+      "cp932_sha256": "ae7691fab5a414f9a70cc63276a24844219e50cf2102c56646634381fd31eadc"
     },
     "RPX_Water.bas": {
-      "utf8_sha256": "e5d57267999167b12f41d2bb9df21c2893c0ce783cad055fd1a55275453344c1",
-      "cp932_sha256": "7293f11a114e6f69b894cb4debe1b3c31fe780c7a6341496fc81be0ed70a2232"
+      "utf8_sha256": "960280697a6f0dda08fbbd5bcb58f87980e9cd4b75d785be1d17ccc9605b8c4c",
+      "cp932_sha256": "740698ce5a82e0e72893b39213256d3ab7700595d01de6866ab22e9f88dd3ea1"
     },
     "RPX_WorkPrecision.bas": {
       "utf8_sha256": "253afaec8d8ddc9c5d19398bc956f42af254d082f19aa75a0235fa6f89d178bd",
@@ -338,7 +341,7 @@
       "cp932_sha256": "b6e905d4ea2a32aa4cebc98dbe4e8cababc88ba5af8942973829f6abaa6e2109"
     }
   },
-  "standard_module_count": 63,
+  "standard_module_count": 64,
   "workbook_modules": {
     "ThisWorkbook": {
       "utf8_path": "src/workbook/ThisWorkbook.code.txt",
@@ -352,8 +355,8 @@
   "runtime_dll_sha256": "66da1a21be43cd2b3a3bfbaa9d13aad5fb1fd1960e1bf2507cc4e1cfa9ebe70b",
   "assets": {},
   "p06_native_complete_claimed": false,
-  "scope": "G1R20 Fix10 speed optimization candidate on top of Fix9 rc9d (same unified DLL rpfem_native_x64.dll): (1) direct array-based equality/cone/objective assembly in RPX_Conic/RPX_Upper/RPX_Lower removing Scripting.Dictionary COM overhead; (2) preserve prepared compiled program across dual-guide and thin-below-root Fs trials in RPX_Fs with drift-free RPX_RefreshUpper; (3) replace hot-loop WorksheetFunction.Max COM calls and redundant export in RPX_AccuracyNative; (4) lookup-table RPX_ExactDouble in RPX_Guard; (5) native-accelerated HBorder using existing DLL vector ops, scalar-cone HBuildHh/zero HDPrepare fast paths, skip diagnostic HBackward/best-loop when HSD_LINEAR_TRACE=0, default HSD_LINEAR_TRACE=0. (6) Issue #40: convert remaining HSD durations to deadlines from the original solve clock in common, upper/lower and protection clamps. Physics, constitutive model, Davis policy, q8 audit, tolerances, and root criteria unchanged.",
+  "scope": "Fix10 performance and issue40 budget corrections, plus opt-in EXSSAS ground import. Affine prescribed pressure uses b-grad(u), known effective traction jumps and matching upper work/audits. No optimizer failure is promoted to collapse. Original non-import workflows keep zero prescribed jumps. EXSSAS multi-layer kinematic witnesses certify upper bounds only; P06A/P06N completion is not claimed.",
   "validation_warning": "Candidate; validated by same-machine A/B benchmarks and independent physical audits.",
   "source_is_authoritative": "src/vba and src/workbook; UTF8 and CP932 decoded text exactly equal; all release bytes preserved by .gitattributes",
-  "source_bundle_sha256": "2256b399db13a831fba0d24bfe92958f2cad344d75c7066cfb7139ee0a72eb4d"
+  "source_bundle_sha256": "e70c0ce9a1b96253c45d5e282d97aefabd0d37c29fd9be979da2f153c8f1faa5"
 }

@@ -227,6 +227,7 @@ Public Sub RPX_ReadModel(ByVal path As String)
     Dim p0x As Double, p0y As Double, p1x As Double, p1y As Double, fixedValue As Long
     Dim opened As Boolean, number As Long, source As String, message As String, key As String, item As Variant, exposed As Object
     If RPX_Busy Then err.Raise 5, "RPX_Model", "ANALYSIS_IS_RUNNING"
+    Call RPX_ExssasPressureClear
     On Error GoTo Failed
     ' A legacy model replaces the live arrays even if its parse later fails.
     RPX_ResultCurrent = False: RPX_MeshCurrent = False
