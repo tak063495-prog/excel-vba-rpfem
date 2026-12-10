@@ -10,7 +10,26 @@ from scipy import sparse
 import clarabel
 
 
-def solve_export(path):
+def polish_equalities(a,b,m,x,*,maxiter=20000):
+    """Optional least-norm equality correction; native physical audits still decide.
+
+    This is no optimizer certificate. It can leave the cones and must be
+    checked again against every original constraint after correction.
+    """
+    import time
+    from scipy.sparse.linalg import lsmr
+    start=time.perf_counter();candidate=np.array(x,dtype=float,copy=True);records=[]
+    for _ in range(2):
+        residual=b[:m]-a[:m]@candidate
+        correction=lsmr(a[:m],residual,atol=1e-15,btol=1e-15,conlim=1e15,maxiter=maxiter)
+        candidate+=correction[0]
+        error=float(np.max(abs(b[:m]-a[:m]@candidate))) if m else 0.
+        records.append(dict(status=int(correction[1]),iterations=int(correction[2]),equality_error=error))
+        if error<=1e-14 or time.perf_counter()-start>60:break
+    return candidate,dict(method='least-norm equality correction; all cones and physical audits must be rechecked',steps=records,seconds=time.perf_counter()-start)
+
+
+def solve_export(path,*,polish=False):
     data = memoryview(Path(path).read_bytes())
     pos = 0
     def read(fmt):
@@ -51,7 +70,10 @@ def solve_export(path):
     settings.verbose=False;settings.max_iter=250
     settings.tol_gap_abs=1e-8;settings.tol_gap_rel=1e-8;settings.tol_feas=1e-9
     solved=clarabel.DefaultSolver(sparse.csc_matrix((n,n)),q,a,b,cones,settings).solve()
-    x=np.array(solved.x); slack=b-a@x
+    x=np.array(solved.x);polish_report=None
+    if polish and str(solved.status) in ('Solved','AlmostSolved') and np.isfinite(x).all():
+        x,polish_report=polish_equalities(a,b,m,x)
+    slack=b-a@x
     eq_error=float(np.max(abs(slack[:m]))) if m else 0.
     cone_error=0.
     for start,dim in cone_ranges:
@@ -62,6 +84,7 @@ def solve_export(path):
                  variables=n,equalities=m,cones=ncones,objective=float(q@x*scale),
                  equality_error=eq_error,cone_error=cone_error,
                  primal_residual=solved.r_prim,dual_residual=solved.r_dual,iterations=solved.iterations)
+    if polish_report is not None:metrics['equality_polish']=polish_report
     metrics['accepted_numerically']=bool(str(solved.status) in ('Solved','AlmostSolved') and np.isfinite(x).all() and
         eq_error<=1e-7 and cone_error<=1e-7 and solved.r_prim<=1e-7 and solved.r_dual<=1e-7)
     return x,metrics

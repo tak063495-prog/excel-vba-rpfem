@@ -25,6 +25,12 @@ def test_one_material_boundary_does_not_require_multiline_geometry():
         assert set(mesh['attributes'])=={1}
 
 
+@pytest.mark.parametrize('seeds',[[[999,999]],[[float('nan'),0]],[[1,1,1]],[[1,1]]*3])
+def test_invalid_mesh_seeds_rejected(source,seeds):
+    path,_,_=source;g=read_ground(path)
+    with pytest.raises(ValueError):mesh_ground(g,1,seed_points=seeds,max_steiner=2)
+
+
 def test_refinement_budget_rejects_an_incomplete_mesh():
     from exssas_ground import audit_geometry
     g=dict(kh=0,gamma_water=10,ground=[[0,2],[4,2]],water=[[0,-1],[4,-1]],loads=[],

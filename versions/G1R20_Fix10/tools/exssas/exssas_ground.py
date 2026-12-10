@@ -260,7 +260,7 @@ def partition(ground):
 
 
 def mesh_ground(ground, max_area, *, split_water=True, layer_area=None, surface_band=None,
-                max_steiner=20000, quality_angle=None):
+                max_steiner=20000, quality_angle=None, seed_points=None):
     import numpy as np
     import triangle
     if not math.isfinite(max_area) or max_area <= 0:
@@ -311,6 +311,18 @@ def mesh_ground(ground, max_area, *, split_water=True, layer_area=None, surface_
             if ia != ib:
                 segments.append([ia, ib])
     regions = []
+    if seed_points is not None:
+        seeds=np.asarray(seed_points,dtype=float)
+        if seeds.size==0:seeds=seeds.reshape(0,2)
+        if seeds.ndim!=2 or seeds.shape[1]!=2:
+            raise ValueError('Mesh seed points must be N by 2')
+        if not np.isfinite(seeds).all() or len(seeds)>max_steiner:
+            raise ValueError('Finite mesh seed points within the point budget required')
+        domain=unary_union([Polygon(p['polygon']) for p in parts])
+        for point in seeds:
+            if not domain.covers(Point(point)):
+                raise ValueError('Mesh seed point outside ground')
+            vertex(point)
     for p in parts:
         point = Polygon(p['polygon']).representative_point()
         local_area = p.get('local_area') or (layer_area or {}).get(p['layer'], max_area)

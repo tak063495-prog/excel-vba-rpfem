@@ -5,7 +5,7 @@ import pytest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools/exssas'))
 from exssas_ground import audit_geometry,mesh_ground,read_ground
-from export_model import export,verify_case
+from export_model import export,verify_case,free_face_seeds
 from free_face_witness import witness_case
 from test_exssas_ground import source
 
@@ -16,6 +16,30 @@ def test_case_files_are_bound_and_mixups_rejected(source,tmp_path):
     assert verify_case(out)['input_workbook_sha256']==g['source']['sha256']
     (out/'pressure.dat').write_bytes((out/'pressure.dat').read_bytes()+b'0\n')
     with pytest.raises(ValueError,match='changed or mixed'):verify_case(out)
+
+
+def test_free_face_fans_preserve_physical_input_and_partition(source):
+    path,_,_=source;g=read_ground(path);before=json.dumps(g,sort_keys=True)
+    seeds=free_face_seeds(g);assert seeds
+    mesh=mesh_ground(g,.5,seed_points=seeds)
+    assert json.dumps(g,sort_keys=True)==before
+    assert mesh['area']==pytest.approx(g['audit']['area'])
+    assert {p['layer'] for p in mesh['parts']}=={s['id'] for s in g['layers']}
+
+
+def test_interval_replay_rejects_different_physical_conditions(source,tmp_path):
+    from certify_interval import matching_cases
+    from export_model import write_case_manifest
+    path,_,_=source;g=read_ground(path)
+    lower,upper=tmp_path/'lower',tmp_path/'upper'
+    for out in [lower,upper]:export(g,mesh_ground(g,.5),out)
+    (upper/'original_ground.json').write_text(json.dumps(g),encoding='utf8')
+    for name in ['witness.json','witness.dat']:(upper/name).write_text('synthetic placeholder; physical audit is not run in this policy test',encoding='utf8')
+    write_case_manifest(upper)
+    assert matching_cases(lower,upper)[0]==g['source']['sha256']
+    g['water'][0][1]+=.1
+    (upper/'original_ground.json').write_text(json.dumps(g),encoding='utf8');write_case_manifest(upper)
+    with pytest.raises(ValueError,match='Different physical'):matching_cases(lower,upper)
 
 
 def test_wedge_subdivision_keeps_the_same_physical_material(tmp_path):

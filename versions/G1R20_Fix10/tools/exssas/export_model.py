@@ -10,8 +10,23 @@ import json
 import hashlib
 from pathlib import Path
 
-from shapely.geometry import LineString
+from shapely.geometry import LineString, Point, Polygon
 from exssas_ground import mesh_ground, read_ground, write_json
+
+
+def free_face_seeds(ground):
+    """Optional radial points near c=0 free corners, without changing geometry."""
+    import math
+    layers=[Polygon(s['polygon']) for s in ground['layers'] if s['cohesion']==0]
+    seeds=set()
+    for center in ground['ground']:
+        owners=[p for p in layers if p.boundary.distance(Point(center))<1e-8]
+        for radius in [.5,.1,.02]:
+            for degrees in range(0,360,5):
+                angle=math.radians(degrees)
+                point=(center[0]+radius*math.cos(angle),center[1]+radius*math.sin(angle))
+                if any(p.contains(Point(point)) for p in owners):seeds.add(point)
+    return sorted(seeds)
 
 
 def export(ground, mesh, out, *, flow='DAVIS_ZERO_PSI'):
@@ -120,6 +135,7 @@ def main():
     p.add_argument('--mesh-area', type=float, default=40)
     p.add_argument('--flow',choices=['DAVIS_ZERO_PSI','ASSOCIATED'],default='DAVIS_ZERO_PSI')
     p.add_argument('--surface-area', type=float, help='Local element area for cohesionless layers exposed at ground surface')
+    p.add_argument('--free-face-fans', action='store_true', help='Add radial points near cohesionless free corners; geometry and strength are unchanged')
     a = p.parse_args()
     g = read_ground(a.workbook)
     local = {}
@@ -128,7 +144,10 @@ def main():
         surface = LineString(g['ground'])
         local = {s['id']: a.surface_area for s in g['layers'] if s['cohesion']==0 and
                  Polygon(s['polygon']).boundary.intersection(surface).length > 1e-7}
-    print(json.dumps(export(g, mesh_ground(g, a.mesh_area, layer_area=local), a.out,flow=a.flow)))
+    seeds=free_face_seeds(g) if a.free_face_fans else None
+    mesh=mesh_ground(g,a.mesh_area,layer_area=local,seed_points=seeds)
+    if a.free_face_fans:mesh['free_face_fans']=dict(radii_m=[.5,.1,.02],angle_step_deg=5,input_points=len(seeds))
+    print(json.dumps(export(g, mesh, a.out,flow=a.flow)))
 
 
 if __name__ == '__main__':

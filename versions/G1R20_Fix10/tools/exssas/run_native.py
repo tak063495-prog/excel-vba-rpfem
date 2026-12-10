@@ -171,12 +171,18 @@ def main():
     p.add_argument('--out', required=True, type=Path)
     p.add_argument('--fs', type=float, default=1)
     p.add_argument('--mode', choices=['pair', 'lower', 'upper'], default='pair')
-    p.add_argument('--solver', choices=['native', 'clarabel', 'witness'], default='native')
+    p.add_argument('--solver', choices=['native', 'clarabel', 'witness', 'proof'], default='native')
+    p.add_argument('--solution',type=Path,help='Binary lower stress field to replay through the original native audit')
     p.add_argument('--lower-capacity', action='store_true',
                    help='Diagnostic free-lambda lower capacity; does not certify lambda=1 with fixed pore pressure')
+    p.add_argument('--polish-equalities',action='store_true',help='Optional equality correction followed by all original cone and native physical audits')
     a = p.parse_args()
     if not math.isfinite(a.fs) or a.fs <= 0:
         p.error('Fs must be positive')
+    if a.solver=='proof' and (a.mode!='lower' or a.lower_capacity or a.solution is None):
+        p.error('Proof replay requires --mode lower, --solution and fixed reference load')
+    if a.solution is not None and a.solver!='proof':p.error('--solution requires --solver proof')
+    if a.polish_equalities and a.solver!='clarabel':p.error('--polish-equalities requires --solver clarabel')
     root = Path(__file__).resolve().parents[2]
     from export_model import verify_case
     case_manifest=verify_case(a.model_directory)
@@ -237,12 +243,23 @@ def main():
             elif a.solver == 'native':
                 result = list(app.Run("'"+wb.Name+"'!EXSSASNativeTrial", model_path, pressure_path, a.fs, mode,flow,not a.lower_capacity))
             else:
-                from conic_solver import solve_export
                 binary = a.out/(mode+'.conic')
                 status = app.Run("'"+wb.Name+"'!EXSSASExport", model_path, pressure_path, a.fs, mode, str(binary.resolve()),flow,not a.lower_capacity)
                 if status != 'PASS':
                     raise RuntimeError(status)
-                candidate, metrics = solve_export(binary)
+                if a.solver=='proof':
+                    import struct
+                    import numpy as np
+                    n=struct.unpack_from('<i',binary.read_bytes(),8)[0]
+                    payload=a.solution.read_bytes()
+                    if len(payload)!=n*8:raise ValueError('Proof stress field length does not match this native program')
+                    candidate=np.frombuffer(payload,dtype='<f8')
+                    if not np.isfinite(candidate).all():raise ValueError('Nonfinite proof stress field')
+                    metrics=dict(solver='proof replay; no numerical optimization',accepted_numerically=True,
+                                 source_solution_sha256=hashlib.sha256(payload).hexdigest())
+                else:
+                    from conic_solver import solve_export
+                    candidate, metrics = solve_export(binary,polish=a.polish_equalities)
                 (a.out/(mode+'.solver.json')).write_text(json.dumps(metrics, indent=2)+'\n', encoding='utf8')
                 if not metrics['accepted_numerically']:
                     result = ['UNRESOLVED', metrics]
@@ -251,6 +268,8 @@ def main():
                     candidate.astype('<f8').tofile(solution)
                     result = list(app.Run("'"+wb.Name+"'!EXSSASAudit", str(solution.resolve()), mode,not a.lower_capacity))
             record['trials'][mode] = dict(result=result, seconds=time.perf_counter()-start)
+            record['evidence_sha256']={path.name:hashlib.sha256(path.read_bytes()).hexdigest()
+                for path in a.out.iterdir() if path.suffix in ('.conic','.solution')}
             (a.out/'result.json').write_text(json.dumps(record, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
             print(mode, json.dumps(result, ensure_ascii=False), flush=True)
         wb.Save()

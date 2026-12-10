@@ -30,6 +30,19 @@ E・νは極限解析では不要。既定の`DAVIS_ZERO_PSI`はψ=0°を既存V
 
 ## 乾燥c=0表層の上界運動
 
+下界の自由角部が粗い場合、`export_model.py --free-face-fans`でc=0の地表角部に半径0.5/0.1/0.02 m、5°刻みの点を追加できる。地形・材料・水位を変えず、点数・面積・材料境界を検査する。`run_native.py --solver clarabel --polish-equalities`は任意の最小ノルム等式補正を行い、補正後のすべての錐制約と元の物理監査を再検査する。反復上限や補正の成功だけでは証明として受け入れない。
+
+### 今回の対象ファイルでの区間の再現
+
+```powershell
+python versions/G1R20_Fix10/tools/exssas/export_model.py EXSSAS_input.xlsm --out lower_case --mesh-area 40 --free-face-fans
+python versions/G1R20_Fix10/tools/exssas/run_native.py lower_case --out lower_trial --fs .99 --mode lower --solver clarabel --polish-equalities
+python versions/G1R20_Fix10/tools/exssas/free_face_witness.py EXSSAS_input.xlsm --out upper_case --layer 5 --x 32.5 37.5 --fs 1.005 --flow DAVIS_ZERO_PSI
+python versions/G1R20_Fix10/tools/exssas/certify_interval.py --lower-case lower_case --solution lower_trial/lower.solution --lower-fs .99 --upper-case upper_case --upper-fs 1.005 --out interval_audit
+```
+
+`certify_interval.py`は入力ハッシュ・元の物理地盤・解析方針の一致を検査し、別のExcelコピーで下界応力場と上界運動場の両方を再監査する。数値最適化の収束履歴を証明として転用しない。監査を通った場合のDavis換算の区間は`0.99 ≤ Fs ≤ 1.005`、下界に対する幅は約1.515%である。中点を確定最小Fsとは表示しない。これは非関連流れの直接解ではなく、別地盤の自動探索や既存P06A/P06Nの全体的な精度回復も意味しない。
+
 乾燥したc=0の自由斜面に限り、同じ物理材料内に薄い三角形領域を設け、剛体の不連続速度場を作れる。材料強度・重量・地表・領域全体を変えない。同一の材料/重量/水圧場は同じ材料IDへまとめ、切断面を人工的に結合しない。
 
 ```powershell
