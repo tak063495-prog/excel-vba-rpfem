@@ -85,7 +85,7 @@ def export(ground, mesh, out, *, flow='DAVIS_ZERO_PSI'):
                 supports='base XY, left/right X',
                 external_water='hydrostatic external pressure equals the prescribed internal pressure',
                 pore_pressure='piecewise affine; zero outside supplied waterline range',
-                native_test='capacity multiplier lambda brackets 1 at each strength reduction Fs',
+                native_test='fixed lambda=1 lower witness and upper capacity bound at each Fs; lower capacity alone is not a load-1 certificate with fixed pressure',
                 source_search_applies=False))
     write_case_manifest(out)
     return dict(nodes=len(xy), elements=len(tris), parts=len(parts), boundaries=len(bc))

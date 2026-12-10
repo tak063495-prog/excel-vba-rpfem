@@ -11,6 +11,7 @@ import time
 DRIVER = '''Option Explicit
 Private Sub EXSSASFlow(ByVal flow As String)
  Dim m As Long
+ RRawAuditEnabled = True
  Select Case flow
  Case "DAVIS_ZERO_PSI"
   For m = 0 To RM - 1: RMaterials(m).dilation = 0#: Next m
@@ -59,11 +60,15 @@ Public Function EXSSASWedgeAudit(ByVal modelPath As String, ByVal pressurePath A
 Failed:
  EXSSASWedgeAudit = Array("ERROR", Err.Number, Err.Description)
 End Function
-Public Function EXSSASExport(ByVal modelPath As String, ByVal pressurePath As String, ByVal factor As Double, ByVal mode As String, ByVal outPath As String, ByVal flow As String) As String
+Public Function EXSSASExport(ByVal modelPath As String, ByVal pressurePath As String, ByVal factor As Double, ByVal mode As String, ByVal outPath As String, ByVal flow As String, Optional ByVal fixedLower As Boolean = False) As String
  Dim f As Integer, i As Long, j As Long, k As Long, r As Long, count As Long, value As Double
  On Error GoTo Failed
  RPX_ReadModel modelPath: EXSSASFlow flow: RPX_ExssasPressureRead pressurePath: RStrengthFactor = factor
  If mode = "lower" Then RPX_AssembleLower Else RPX_AssembleUpper
+ If mode = "lower" And fixedLower Then
+  Call RPX_FixLowerLoad(1#)
+  RLowerEqRoles.Add "FIXED_REFERENCE_LOAD"
+ End If
  RPX_Compile
  f = FreeFile: Open outPath For Binary Access Write As #f
  RPX_ExchangeMagic f, "EXSSAS01": Put #f, , XN: Put #f, , XM: Put #f, , XB: Put #f, , XQScale
@@ -90,44 +95,85 @@ Failed:
  On Error Resume Next: Close #f
  EXSSASExport = "ERROR|" & Err.Description
 End Function
-Public Function EXSSASAudit(ByVal path As String, ByVal mode As String) As Variant
+Public Function EXSSASAudit(ByVal path As String, ByVal mode As String, Optional ByVal fixedLower As Boolean = False) As Variant
  Dim f As Integer, i As Long
  On Error GoTo Failed
  ReDim xx(0 To XN - 1): f = FreeFile: Open path For Binary Access Read As #f
  XObjective = 0#
  For i = 0 To XN - 1: Get #f, , xx(i): XObjective = XObjective + XQ(i) * xx(i) * XQScale: Next i
  Close #f
+ RRawAuditEnabled = True
  If mode = "lower" Then RPX_AuditLower Else RPX_AuditUpper
  If RAudit > 0.0000001 Or Not RPX_SchurFinite(RValue) Then Err.Raise 5, , "EXSSAS_CANDIDATE_PHYSICAL_AUDIT_REJECTED"
+ If mode = "lower" And fixedLower Then
+  If Abs(RValue - 1#) > 0.000000001 Then Err.Raise 5, , "EXSSAS_FIXED_REFERENCE_LOAD_MISMATCH"
+  EXSSASAudit = Array("FIXED_LOAD_WITNESS", RValue, RAudit, XObjective): Exit Function
+ End If
  EXSSASAudit = Array("AUDITED", RValue, RAudit, XObjective): Exit Function
 Failed:
  EXSSASAudit = Array("ERROR", Err.Number, Err.Description)
 End Function
-Public Function EXSSASNativeTrial(ByVal modelPath As String, ByVal pressurePath As String, ByVal factor As Double, ByVal mode As String, ByVal flow As String) As Variant
+Public Function EXSSASStoppedLowerAudit(ByVal factor As Double, ByVal stoppedReason As String) As Variant
+ On Error GoTo Rejected
+ If stoppedReason <> "CONIC_NOT_CONVERGED" Or XCancel Or RStrengthFactor <> factor Then
+  EXSSASStoppedLowerAudit = Array("UNRESOLVED_STOP_SCOPE", stoppedReason): Exit Function
+ End If
+ RRawAuditEnabled = True
+ Call RPX_AuditLower(True)
+ If RPhysicalGateAccepted And Abs(RValue - 1#) <= 0.000000001 Then
+  EXSSASStoppedLowerAudit = Array("FIXED_LOAD_WITNESS", RValue, RAudit, "OPTIMIZER_STOPPED", stoppedReason)
+ Else
+  EXSSASStoppedLowerAudit = Array("UNRESOLVED_NATIVE_CANDIDATE", stoppedReason, RPhysicalGateReason, RAudit)
+ End If
+ Exit Function
+Rejected:
+ EXSSASStoppedLowerAudit = Array("UNRESOLVED_NATIVE_CANDIDATE", stoppedReason, Err.Description)
+End Function
+Public Function EXSSASNativeTrial(ByVal modelPath As String, ByVal pressurePath As String, ByVal factor As Double, ByVal mode As String, ByVal flow As String, Optional ByVal fixedLower As Boolean = False) As Variant
+ Dim stoppedNumber As Long, stoppedText As String
  On Error GoTo Failed
  RPX_ReadModel modelPath
  EXSSASFlow flow
  RPX_ExssasPressureRead pressurePath
  RStrengthFactor = factor
  If mode = "lower" Then RPX_AssembleLower Else RPX_AssembleUpper
+ If mode = "lower" And fixedLower Then
+  Call RPX_FixLowerLoad(1#)
+  RLowerEqRoles.Add "FIXED_REFERENCE_LOAD"
+ End If
  RPX_Optimize False, mode
  If mode = "lower" Then RPX_AuditLower Else RPX_AuditUpper
+ If mode = "lower" And fixedLower Then
+  If Abs(RValue - 1#) > 0.000000001 Then Err.Raise 5, , "EXSSAS_FIXED_REFERENCE_LOAD_MISMATCH"
+  EXSSASNativeTrial = Array("FIXED_LOAD_WITNESS", RValue, RAudit, XResidual, XGap, XIteration, RPX_AuditRejected): Exit Function
+ End If
  EXSSASNativeTrial = Array(XStatus, RValue, RAudit, XResidual, XGap, XIteration, RPX_AuditRejected)
  Exit Function
 Failed:
- EXSSASNativeTrial = Array("ERROR", Err.Number, Err.Description)
+ stoppedNumber = Err.Number: stoppedText = Err.Description
+ If fixedLower And mode = "lower" And stoppedNumber = 5 And stoppedText = "CONIC_NOT_CONVERGED" Then
+  Err.Clear
+  EXSSASNativeTrial = EXSSASStoppedLowerAudit(factor, stoppedText)
+ Else
+  EXSSASNativeTrial = Array("ERROR", stoppedNumber, stoppedText)
+ End If
 End Function
 '''
 
 
 def main():
     import win32com.client
+    import win32gui
+    import win32process
+    from datetime import datetime, timezone
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('model_directory', type=Path)
     p.add_argument('--out', required=True, type=Path)
     p.add_argument('--fs', type=float, default=1)
     p.add_argument('--mode', choices=['pair', 'lower', 'upper'], default='pair')
     p.add_argument('--solver', choices=['native', 'clarabel', 'witness'], default='native')
+    p.add_argument('--lower-capacity', action='store_true',
+                   help='Diagnostic free-lambda lower capacity; does not certify lambda=1 with fixed pore pressure')
     a = p.parse_args()
     if not math.isfinite(a.fs) or a.fs <= 0:
         p.error('Fs must be positive')
@@ -143,8 +189,19 @@ def main():
     target = a.out/'RPFEM_EXSSAS_runtime.xlsm'
     shutil.copy2(source, target)
     shutil.copy2(root/'delivery/rpfem_native_x64.dll', a.out)
+    preexisting = set()
+    def record_excel(hwnd, unused):
+        if win32gui.GetClassName(hwnd) == 'XLMAIN':
+            preexisting.add(win32process.GetWindowThreadProcessId(hwnd)[1])
+        return True
+    win32gui.EnumWindows(record_excel, None)
     win32com.client.gencache.GetClassForCLSID = lambda _: None
     app = win32com.client.DispatchEx('Excel.Application')
+    pid = win32process.GetWindowThreadProcessId(app.Hwnd)[1]
+    if not pid or pid in preexisting:
+        raise RuntimeError('Dispatch did not create a separate Excel process; no existing instance was modified.')
+    (a.out/'excel_owner.json').write_text(json.dumps(dict(pid=pid,preexisting_pids=sorted(preexisting),
+        owned_separate_instance=True,created_utc=datetime.now(timezone.utc).isoformat()),indent=2),encoding='utf8')
     app.Visible = False
     app.DisplayAlerts = False
     app.EnableEvents = False
@@ -167,7 +224,9 @@ def main():
         wb.Save()
         ground=json.loads((a.model_directory/'ground.json').read_text(encoding='utf8'))
         record = dict(fs=a.fs, template_sha256=digest, input_workbook_sha256=ground['source'].get('sha256'),
-                      method='RPFEM '+flow+' limit analysis', assumptions=assumptions, numerical_solver=a.solver,case_manifest=case_manifest, trials={})
+                      method='RPFEM '+flow+' limit analysis', assumptions=assumptions, numerical_solver=a.solver,case_manifest=case_manifest,
+                      lower_load_policy='CAPACITY_ONLY_NOT_A_LOAD1_WITNESS' if a.lower_capacity else 'FIXED_REFERENCE_LOAD_1',
+                      global_safety_factor=None, trials={})
         for mode in (['upper'] if a.solver=='witness' else ['lower', 'upper'] if a.mode == 'pair' else [a.mode]):
             start = time.perf_counter()
             model_path = str((a.model_directory/'ground.dat').resolve())
@@ -176,11 +235,11 @@ def main():
                 result=list(app.Run("'"+wb.Name+"'!EXSSASWedgeAudit",model_path,pressure_path,a.fs,
                                     str((a.model_directory/'witness.dat').resolve()),flow))
             elif a.solver == 'native':
-                result = list(app.Run("'"+wb.Name+"'!EXSSASNativeTrial", model_path, pressure_path, a.fs, mode,flow))
+                result = list(app.Run("'"+wb.Name+"'!EXSSASNativeTrial", model_path, pressure_path, a.fs, mode,flow,not a.lower_capacity))
             else:
                 from conic_solver import solve_export
                 binary = a.out/(mode+'.conic')
-                status = app.Run("'"+wb.Name+"'!EXSSASExport", model_path, pressure_path, a.fs, mode, str(binary.resolve()),flow)
+                status = app.Run("'"+wb.Name+"'!EXSSASExport", model_path, pressure_path, a.fs, mode, str(binary.resolve()),flow,not a.lower_capacity)
                 if status != 'PASS':
                     raise RuntimeError(status)
                 candidate, metrics = solve_export(binary)
@@ -190,7 +249,7 @@ def main():
                 else:
                     solution = a.out/(mode+'.solution')
                     candidate.astype('<f8').tofile(solution)
-                    result = list(app.Run("'"+wb.Name+"'!EXSSASAudit", str(solution.resolve()), mode))
+                    result = list(app.Run("'"+wb.Name+"'!EXSSASAudit", str(solution.resolve()), mode,not a.lower_capacity))
             record['trials'][mode] = dict(result=result, seconds=time.perf_counter()-start)
             (a.out/'result.json').write_text(json.dumps(record, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
             print(mode, json.dumps(result, ensure_ascii=False), flush=True)
