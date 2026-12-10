@@ -2026,11 +2026,23 @@ End Function
 ' continue up to HSD_ENDGAME_GRACE (default 0.5) x the limit. Acceptance still
 ' requires the unchanged OPTIMAL tolerances and candidate validation; P10A
 ' (790 elements) lost an upper solve one iteration before convergence.
+Private Sub HsdClampRemaining(ByVal elapsed As Double, ByVal availableSeconds As Double, ByRef solveBudget As Double, ByRef hardWall As Double)
+    Dim limit As Double
+    If availableSeconds <= 0# Then
+        XStatus = "NUMERICAL_UNKNOWN"
+        err.Raise 5, "RPX_Solve", "HSD_SOLVE_BUDGET_EXCEEDED"
+    End If
+    ' Convert a duration from NOW to the original solve clock exactly once.
+    ' Repeated clamps and cold retries can only shorten an existing deadline.
+    limit = elapsed + availableSeconds
+    If solveBudget > limit Then solveBudget = limit
+    If hardWall < 0# Or limit < hardWall Then hardWall = limit
+End Sub
 Private Sub ThinHsdBudgetClamp(ByVal solveStarted As Double, ByRef solveBudget As Double, ByRef thinHardWallSeconds As Double)
     Dim availableSeconds As Double, remainingSeconds As Double, remainingSource As String, wallElapsed As Double
     If Not RPX_ThinChainBudgetActive Then Exit Sub
-    solveBudget = RPX_ThinSolveSeconds(solveBudget)
-    If solveBudget <= 0# Then
+    availableSeconds = RPX_ThinSolveSeconds(solveBudget)
+    If availableSeconds <= 0# Then
         XStatus = "NUMERICAL_UNKNOWN"
         err.Raise 5, "RPX_Solve", "HSD_SOLVE_BUDGET_EXCEEDED"
     End If
@@ -2043,8 +2055,7 @@ Private Sub ThinHsdBudgetClamp(ByVal solveStarted As Double, ByRef solveBudget A
         XStatus = "NUMERICAL_UNKNOWN"
         err.Raise 5, "RPX_Solve", "HSD_SOLVE_BUDGET_EXCEEDED"
     End If
-    availableSeconds = wallElapsed + availableSeconds
-    If thinHardWallSeconds < 0# Or availableSeconds < thinHardWallSeconds Then thinHardWallSeconds = availableSeconds
+    Call HsdClampRemaining(wallElapsed, availableSeconds, solveBudget, thinHardWallSeconds)
 End Sub
 Private Sub ThinHsdWallCheck(ByVal solveStarted As Double, ByVal solveBudget As Double, ByVal thinHardWallSeconds As Double)
     Dim elapsed As Double, thinWallExpired As Boolean
@@ -2200,8 +2211,7 @@ Private Sub OptimizeHSDCore(ByVal prepared As Boolean, ByVal auditMode As String
                 If Not RPX_SchurFinite(upperGrace) Or upperGrace < 0# Or upperGrace > 2# Then err.Raise 5, "RPX_Solve", "HSD_SOLVE_BUDGET_INVALID"
                 ' The base solve and optional grace share a hard wall. Reserving
                 ' a full hypothetical grace here would squeeze a completable solve.
-                thinHardWallSeconds = RPX_DiagClock() - solveStarted + upperAvailable
-                If solveBudget > upperAvailable Then solveBudget = upperAvailable
+                Call HsdClampRemaining(RPX_DiagClock() - solveStarted, upperAvailable, solveBudget, thinHardWallSeconds)
             End If
             If RPX_ThinUpperHsdIterations > iterationLimit Then iterationLimit = RPX_ThinUpperHsdIterations
             RPX_DiagEvent "thin_layer_upper_hsd", "elements=" & re & ";size_floor=" & upperSizeFloor & ";flat_floor=1;applied=" & solveBudget & ";iteration_limit=" & iterationLimit & ";remaining_seconds=" & thinRemaining & ";remaining_source=" & thinRemainingSource & ";reserve_seconds=" & RPX_ThinUpperHsdReserveSeconds & ";available_seconds=" & upperAvailable & ";initialization=checked_after_budget;unchanged_acceptance=1"
@@ -2223,8 +2233,7 @@ Private Sub OptimizeHSDCore(ByVal prepared As Boolean, ByVal auditMode As String
                 End If
                 lowerGrace = CDbl(RPX_Setting("HSD_ENDGAME_GRACE", 0.5))
                 If Not RPX_SchurFinite(lowerGrace) Or lowerGrace < 0# Or lowerGrace > 2# Then err.Raise 5, "RPX_Solve", "HSD_SOLVE_BUDGET_INVALID"
-                thinHardWallSeconds = RPX_DiagClock() - solveStarted + lowerAvailable
-                If solveBudget > lowerAvailable Then solveBudget = lowerAvailable
+                Call HsdClampRemaining(RPX_DiagClock() - solveStarted, lowerAvailable, solveBudget, thinHardWallSeconds)
             End If
             RPX_DiagEvent "thin_layer_lower_hsd", "elements=" & re & ";size_floor=" & lowerSizeFloor & ";extra=" & Abs(CLng(RPX_ThinLowerExtraActive)) & ";applied=" & solveBudget & ";remaining_seconds=" & thinRemaining & ";remaining_source=" & thinRemainingSource & ";reserve_seconds=" & RPX_ThinLowerHsdReserveSeconds & ";available_seconds=" & lowerAvailable & ";initialization=checked_after_budget;unchanged_acceptance=1"
         End If
@@ -2233,9 +2242,7 @@ Private Sub OptimizeHSDCore(ByVal prepared As Boolean, ByVal auditMode As String
         upperGrace = CDbl(RPX_Setting("HSD_ENDGAME_GRACE", 0.5))
         If Not RPX_SchurFinite(upperGrace) Or upperGrace < 0# Or upperGrace > 2# Then err.Raise 5, "RPX_Solve", "HSD_SOLVE_BUDGET_INVALID"
         protectedWallSeconds = RPX_ThinUpperProtectLimit(solveBudget * (1# + upperGrace), "hsd_with_grace")
-        If solveBudget > protectedWallSeconds Then solveBudget = protectedWallSeconds
-        protectedWallSeconds = RPX_DiagClock() - solveStarted + protectedWallSeconds
-        If thinHardWallSeconds < 0# Or protectedWallSeconds < thinHardWallSeconds Then thinHardWallSeconds = protectedWallSeconds
+        Call HsdClampRemaining(RPX_DiagClock() - solveStarted, protectedWallSeconds, solveBudget, thinHardWallSeconds)
     End If
     ' Floors and recovery share the current side reserve and the same grace wall.
     If RPX_ThinChainBudgetActive Then Call ThinHsdBudgetClamp(solveStarted, solveBudget, thinHardWallSeconds)

@@ -50,6 +50,7 @@ m.update(
         '(3) replace hot-loop WorksheetFunction.Max COM calls and redundant export in RPX_AccuracyNative; '
         '(4) lookup-table RPX_ExactDouble in RPX_Guard; '
         '(5) native-accelerated HBorder using existing DLL vector ops, scalar-cone HBuildHh/zero HDPrepare fast paths, skip diagnostic HBackward/best-loop when HSD_LINEAR_TRACE=0, default HSD_LINEAR_TRACE=0. '
+        '(6) Issue #40: convert remaining HSD durations to deadlines from the original solve clock in common, upper/lower and protection clamps. '
         'Physics, constitutive model, Davis policy, q8 audit, tolerances, and root criteria unchanged.'
     ),
     validation_warning='Candidate; validated by same-machine A/B benchmarks and independent physical audits.'

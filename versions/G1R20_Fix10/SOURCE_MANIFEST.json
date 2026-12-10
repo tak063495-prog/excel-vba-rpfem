@@ -314,8 +314,8 @@
       "cp932_sha256": "b8fa04ebae5006f776a8471f732cd9a8c5299bea93248d1dc0afe4a5b2273eb0"
     },
     "RPX_Solve.bas": {
-      "utf8_sha256": "7571ef81d72814c7ccd5e5e80f5fdf64668287ada712903ebeac63911393232a",
-      "cp932_sha256": "7571ef81d72814c7ccd5e5e80f5fdf64668287ada712903ebeac63911393232a"
+      "utf8_sha256": "5fcb82e9cdde3ff7d3cb031ec392aebebfc489473fe4f2c70372ff25cb8802e7",
+      "cp932_sha256": "5fcb82e9cdde3ff7d3cb031ec392aebebfc489473fe4f2c70372ff25cb8802e7"
     },
     "RPX_UI.bas": {
       "utf8_sha256": "a9ac3933633c8885ee8033ccaa541ecb202273544b56a264fa882f1a0de0e218",
@@ -352,8 +352,8 @@
   "runtime_dll_sha256": "66da1a21be43cd2b3a3bfbaa9d13aad5fb1fd1960e1bf2507cc4e1cfa9ebe70b",
   "assets": {},
   "p06_native_complete_claimed": false,
-  "scope": "G1R20 Fix10 speed optimization candidate on top of Fix9 rc9d (same unified DLL rpfem_native_x64.dll): (1) direct array-based equality/cone/objective assembly in RPX_Conic/RPX_Upper/RPX_Lower removing Scripting.Dictionary COM overhead; (2) preserve prepared compiled program across dual-guide and thin-below-root Fs trials in RPX_Fs with drift-free RPX_RefreshUpper; (3) replace hot-loop WorksheetFunction.Max COM calls and redundant export in RPX_AccuracyNative; (4) lookup-table RPX_ExactDouble in RPX_Guard; (5) native-accelerated HBorder using existing DLL vector ops, scalar-cone HBuildHh/zero HDPrepare fast paths, skip diagnostic HBackward/best-loop when HSD_LINEAR_TRACE=0, default HSD_LINEAR_TRACE=0. Physics, constitutive model, Davis policy, q8 audit, tolerances, and root criteria unchanged.",
+  "scope": "G1R20 Fix10 speed optimization candidate on top of Fix9 rc9d (same unified DLL rpfem_native_x64.dll): (1) direct array-based equality/cone/objective assembly in RPX_Conic/RPX_Upper/RPX_Lower removing Scripting.Dictionary COM overhead; (2) preserve prepared compiled program across dual-guide and thin-below-root Fs trials in RPX_Fs with drift-free RPX_RefreshUpper; (3) replace hot-loop WorksheetFunction.Max COM calls and redundant export in RPX_AccuracyNative; (4) lookup-table RPX_ExactDouble in RPX_Guard; (5) native-accelerated HBorder using existing DLL vector ops, scalar-cone HBuildHh/zero HDPrepare fast paths, skip diagnostic HBackward/best-loop when HSD_LINEAR_TRACE=0, default HSD_LINEAR_TRACE=0. (6) Issue #40: convert remaining HSD durations to deadlines from the original solve clock in common, upper/lower and protection clamps. Physics, constitutive model, Davis policy, q8 audit, tolerances, and root criteria unchanged.",
   "validation_warning": "Candidate; validated by same-machine A/B benchmarks and independent physical audits.",
   "source_is_authoritative": "src/vba and src/workbook; UTF8 and CP932 decoded text exactly equal; all release bytes preserved by .gitattributes",
-  "source_bundle_sha256": "879cc6e3041cce4430e9de63c05ebc1542bdb7b458a02ed129c6b6c901b729b0"
+  "source_bundle_sha256": "2256b399db13a831fba0d24bfe92958f2cad344d75c7066cfb7139ee0a72eb4d"
 }
