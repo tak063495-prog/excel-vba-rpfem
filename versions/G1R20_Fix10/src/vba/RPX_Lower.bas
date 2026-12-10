@@ -102,6 +102,8 @@ Public Sub RPX_AssembleLower()
     Dim eqIds(0 To 12) As Long, eqVals(0 To 12) As Double
     Dim cIds(0 To 2) As Long, cc0(0 To 2) As Double, cc1(0 To 2) As Double, cc2(0 To 2) As Double, s0 As Long, negSin As Double
     Dim sE As Long, sF As Long, tIds(0 To 3) As Long, tVals(0 To 3) As Double
+    Dim pressureMode As Boolean, pressureJump As Double, pressureRhsX As Double, pressureRhsY As Double
+    pressureMode = RPX_ExssasPressureOn()
     Set RLowerEqRoles = New Collection
     ReDim RStressStart(0 To re - 1)
     For e = 0 To re - 1
@@ -212,14 +214,19 @@ Public Sub RPX_AssembleLower()
                     rid = RRigidId(f)
                     If rid < 0 Then
                         For k = 0 To 2
+                            pressureRhsX = 0#: pressureRhsY = 0#
+                            If pressureMode Then
+                                pressureJump = RPX_ExssasPressureJump(id, k)
+                                pressureRhsX = pressureJump * nx / RStressScale: pressureRhsY = pressureJump * ny / RStressScale
+                            End If
                             sE = RStressStart(e) + 3 * .loc(side, k)
                             sF = RStressStart(f) + 3 * .loc(1 - side, k)
                             tIds(0) = sE: tVals(0) = nx: tIds(1) = sE + 2: tVals(1) = ny
                             tIds(2) = sF: tVals(2) = -nx: tIds(3) = sF + 2: tVals(3) = -ny
-                            LowerEqualDirect tIds, tVals, 4, 0#, "TRACTION_CONTINUITY:" & id & ":" & k & ":0"
+                            LowerEqualDirect tIds, tVals, 4, pressureRhsX, "TRACTION_CONTINUITY:" & id & ":" & k & ":0"
                             tIds(0) = sE + 2: tVals(0) = nx: tIds(1) = sE + 1: tVals(1) = ny
                             tIds(2) = sF + 2: tVals(2) = -nx: tIds(3) = sF + 1: tVals(3) = -ny
-                            LowerEqualDirect tIds, tVals, 4, 0#, "TRACTION_CONTINUITY:" & id & ":" & k & ":1"
+                            LowerEqualDirect tIds, tVals, 4, pressureRhsY, "TRACTION_CONTINUITY:" & id & ":" & k & ":1"
                         Next k
                     End If
                 Else

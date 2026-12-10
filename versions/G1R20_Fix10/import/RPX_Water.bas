@@ -1,5 +1,6 @@
 Attribute VB_Name = "RPX_Water"
 Option Explicit
+Private exssasPressureActive As Boolean, exssasPressure() As Double
 ' RPX_Water : 浸透解析の水圧を極限解析へ一方向連成する（有効応力表示）。
 '   応力変数＝有効応力 σ'（引張正）。全応力 σ = σ' - u I。
 '   つり合い div σ' + (b - grad u) = 0  →  要素体積力に -grad u を加える。
@@ -46,6 +47,88 @@ Private Function WCell(ByVal ws As Worksheet, ByVal r As Long) As Range
     Else
         Set WCell = ws.cells(r, 14)
     End If
+End Function
+
+' Imported affine pressure pieces use effective stresses and b-grad(u).
+' At a bounded profile end, u can jump. Traction continuity must then include
+' (u_A-u_B)n; applying only buoyancy would silently change the physical model.
+Public Sub RPX_ExssasPressureClear()
+    exssasPressureActive = False
+    Erase exssasPressure
+End Sub
+Public Function RPX_ExssasPressureOn() As Boolean
+    RPX_ExssasPressureOn = exssasPressureActive
+End Function
+
+Public Sub RPX_ExssasPressureRead(ByVal path As String)
+    Dim f As Integer, marker As String, count As Variant, m As Long, j As Long
+    Dim e As Long, k As Long, p As Double, opened As Boolean
+    On Error GoTo Failed
+    RPX_ExssasPressureClear
+    RPX_ResultCurrent = False: RProgramKind = ""
+    Call RPX_ResetPreparedState: Call RPX_LowerCacheReset: Call RPX_FsBracketReset: Call RPX_CertClear
+    If RR <> 0 Then err.Raise 5, , "EXSSAS_PRESSURE_RIGIDS_UNSUPPORTED"
+    f = FreeFile: Open path For Input As #f: opened = True
+    Input #f, marker, count
+    If VarType(count) = vbBoolean Or Not IsNumeric(count) Then err.Raise 5, , "EXSSAS_PRESSURE_HEADER_COUNT"
+    If marker <> "EXSSAS_AFFINE_PRESSURE_V1" Or count <> RM Then err.Raise 5, , "EXSSAS_PRESSURE_HEADER"
+    ReDim exssasPressure(0 To RM - 1, 0 To 2)
+    For m = 0 To RM - 1
+        For j = 0 To 2
+            Input #f, exssasPressure(m, j)
+            If Not RPX_SchurFinite(exssasPressure(m, j)) Then err.Raise 5, , "EXSSAS_PRESSURE_NONFINITE"
+        Next j
+    Next m
+    If Not EOF(f) Then err.Raise 5, , "EXSSAS_PRESSURE_EXTRA_DATA"
+    Close #f: opened = False
+    exssasPressureActive = True
+    For e = 0 To re - 1
+        m = RMatId(e)
+        If Abs(RBody0(e, 0) + exssasPressure(m, 1)) > 0.0000001 Or Abs(RBody0(e, 1) + exssasPressure(m, 2)) > 0.0000001 Then err.Raise 5, , "EXSSAS_PRESSURE_BODY_GRADIENT_MISMATCH"
+        If Abs(RBody1(e, 0)) > 0.0000001 Or Abs(RBody1(e, 1) + RMaterials(m).gamma) > 0.0000001 Then err.Raise 5, , "EXSSAS_PRESSURE_REFERENCE_GRAVITY_MISMATCH"
+        For k = 0 To 2
+            p = RPX_ExssasPressureAt(e, RXY(RTri(e, k), 0), RXY(RTri(e, k), 1))
+            If p < -0.000001 Then err.Raise 5, , "EXSSAS_PRESSURE_NEGATIVE_OR_NONCONFORMING"
+        Next k
+    Next e
+    For e = 0 To RNEdge - 1
+        With REdges(e)
+            If .element(1) >= 0 Then
+                If RMatId(.element(0)) = RMatId(.element(1)) Then
+                    For k = 0 To 2
+                        If Abs(RPX_ExssasPressureJump(e, k)) > 0.000001 Then err.Raise 5, , "EXSSAS_PRESSURE_JUMP_REQUIRES_BONDED_PARTS"
+                    Next k
+                End If
+            End If
+        End With
+    Next e
+    Exit Sub
+Failed:
+    Dim failure As Long, message As String
+    failure = err.number: message = err.description
+    On Error Resume Next
+    If opened Then Close #f
+    RPX_ExssasPressureClear
+    On Error GoTo 0
+    err.Raise failure, "RPX_ExssasPressureRead", message
+End Sub
+
+Public Function RPX_ExssasPressureAt(ByVal e As Long, ByVal x As Double, ByVal y As Double) As Double
+    Dim m As Long
+    If Not exssasPressureActive Then Exit Function
+    m = RMatId(e)
+    RPX_ExssasPressureAt = exssasPressure(m, 0) + exssasPressure(m, 1) * x + exssasPressure(m, 2) * y
+End Function
+
+Public Function RPX_ExssasPressureJump(ByVal edge As Long, ByVal k As Long) As Double
+    Dim e As Long, f As Long, x As Double, y As Double
+    If Not exssasPressureActive Then Exit Function
+    With REdges(edge)
+        e = .element(0): f = .element(1)
+        If f < 0 Then Exit Function
+        RPX_VelocityPosition e, .loc(0, k), x, y
+    End With
+    RPX_ExssasPressureJump = RPX_ExssasPressureAt(e, x, y) - RPX_ExssasPressureAt(f, x, y)
 End Function
 
 Private Function OptSheet(ByVal name As String) As Worksheet

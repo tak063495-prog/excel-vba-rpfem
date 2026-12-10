@@ -128,7 +128,7 @@ Private Sub RPX_AuditLowerCore(ByVal candidateCheck As Boolean)
                     rid = RRigidId(f)
                     If rid < 0 Then
                         For k = 0 To 2
-                            For j = 0 To 1: CheckError Abs(traction(k, j) - StressTraction(f, .loc(1 - side, k), j, nx, ny)), 3, id, k: Next j
+                            For j = 0 To 1: CheckError Abs(traction(k, j) - StressTraction(f, .loc(1 - side, k), j, nx, ny) - RPX_ExssasPressureJump(id, k) * .normal(j) / RStressScale), 3, id, k: Next j
                         Next k
                     End If
                 ElseIf .kind = "rigid" Then
@@ -264,6 +264,14 @@ Private Sub RPX_AuditUpperCore(ByVal candidateCheck As Boolean)
             e = .element(0): f = .element(1)
             If f >= 0 Then
                 bond = (RMatId(e) <> RMatId(f) Or RRigidId(e) >= 0 Or RRigidId(f) >= 0)
+                If RPX_ExssasPressureOn() Then
+                For k = 0 To 2
+                    weight = 1#: If k = 2 Then weight = 4#
+                    For j = 0 To 1
+                        RFixedWork = RFixedWork + xx(12 * e + 2 * .loc(0, k) + j) * .length * weight / 6# * RPX_ExssasPressureJump(id, k) * .normal(j) / RStressScale
+                    Next j
+                Next k
+                End If
                 For k = 0 To 2
                     vx = xx(12 * f + 2 * .loc(1, k)) - xx(12 * e + 2 * .loc(0, k))
                     vy = xx(12 * f + 2 * .loc(1, k) + 1) - xx(12 * e + 2 * .loc(0, k) + 1)

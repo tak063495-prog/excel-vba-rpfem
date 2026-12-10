@@ -1,0 +1,49 @@
+# EXSSAS多層地盤の極限解析入力（検証中）
+
+EXSSASの点・地層・全単位体積重量γt/γsat・強度・γw・水位・荷重を、元ブックを保存せず、マクロを実行せずに読む。安全率キャッシュや探索範囲を物理条件と取り違えない。第三者のブック・VBAは同梱しない。
+
+```powershell
+python -m pip install -r versions/G1R20_Fix10/tools/exssas/requirements.txt
+python versions/G1R20_Fix10/tools/exssas/export_model.py EXSSAS_input.xlsm --out imported_case --mesh-area 40
+python versions/G1R20_Fix10/tools/exssas/run_native.py imported_case --out trial --fs 1 --solver native
+```
+
+WindowsのデスクトップExcel・VBAプロジェクトへのアクセス・同梱DLLを使う。Excelは独立インスタンスで起動し、実行用コピーだけを操作する。計算モデルは毎回`ground.dat`と`pressure.dat`から読み込む。実行ホストのブックに残っている汎用UI入力は、この外部ケースの再入力経路ではない。
+
+E・νは極限解析では不要。既定の`DAVIS_ZERO_PSI`はψ=0°を既存VBAのDavis等価関連流れへ換算する近似で、非関連流れの直接解ではない。`--flow ASSOCIATED`はψ=φとする感度確認。ケースに記録した政策を実行時にも明示的に設定し、元ブックの設定を引き継がない。底面XY・左右X、指定水圧を固定、外水圧は内部の指定水圧と同じ、を解析仮定とする。EXSSASの最小深度や円弧範囲は全体極限解析の運動を拘束しない。
+
+## 水圧と重量
+
+材料・湿潤/飽和・水位線の勾配ごとに区分する。有効応力表示で`b_eff=b_total-grad(u)`とし、内部境界には`(u_A-u_B)n`の既知力を加える。上界の外力仕事と、下界・上界の独立監査も同じ場へ対応させる。水位範囲外をゼロにした端のジャンプも消さない。
+
+`RPX_ExssasPressureRead`は専用入力経路。材料数、有限値、非負の区分圧、参照重力、体積力と水圧勾配の対応を確認し、結果・準備済みプログラムを無効化する。通常UIや別のモデルを読むと、この専用場は解除する。細分化は入力の再エクスポートで行う。
+
+`case_manifest.json`はモデル・水圧・形状・仮定・運動場をハッシュで結び付ける。別ケースのファイルを混ぜた実行は拒否する。
+
+## 固定Fsの試行
+
+各Fsで既存VBAのq8上下界問題を組み立て、容量倍率λを求める。λと強度低減Fsは別の値。λが1を挟む独立した上下界とFs幅・メッシュ検証をそろえるまで、最小Fsを確定しない。
+
+`--solver clarabel`は任意の外部数値ソルバー。問題の組立と独立物理監査は同じVBAで行い、外部解の元の等式・錐残差も確認する。`AlmostSolved`でも残差とVBA監査の両方を満たす場合だけ数値候補として扱う。`PrimalInfeasible`、特異行列、停滞、未収束をそのまま物理破壊へ昇格しない。P06A/P06Nの全体的な精度回復完了は主張しない。
+
+## 乾燥c=0表層の上界運動
+
+乾燥したc=0の自由斜面に限り、同じ物理材料内に薄い三角形領域を設け、剛体の不連続速度場を作れる。材料強度・重量・地表・領域全体を変えない。同一の材料/重量/水圧場は同じ材料IDへまとめ、切断面を人工的に結合しない。
+
+```powershell
+python versions/G1R20_Fix10/tools/exssas/free_face_witness.py EXSSAS_input.xlsm --out witness_case --layer 5 --x 32.5 37.5 --fs 1.01 --flow DAVIS_ZERO_PSI
+python versions/G1R20_Fix10/tools/exssas/run_native.py witness_case --out witness_audit --fs 1.01 --solver witness
+```
+
+この数値例の区間が対象ブックの自由斜面・同一材料内にあるかは生成時に検査する。上載荷重や水が交差する場合は拒否する。元のq8監査で、速度条件・散逸ゼロ・参照仕事1・固定仕事ゼロが成立した場合にだけ`UPPER_BOUND_WITNESS`を返す。これは指定した材料政策での`Fs ≤ 指定値`の上界であり、最小値そのものや対応する下界ではない。無限に浅い極限の参考値は関連流れで`tan(phi)/tan(beta)`、Davis・ψ=0で`tan(phi)*sqrt(1/tan(beta)^2-1)`（0<beta<45°）。Davis等価化の上界を非関連流れの直接解の厳密な上界とは呼ばない。
+
+## 検証・配布
+
+```powershell
+python -m pytest versions/G1R20_Fix10/tests/test_exssas_ground.py -q
+python versions/G1R20_Fix10/tests/check_exssas_pressure_excel.py --out pressure_check
+```
+
+独立した2領域柱の既知応力場で、下界物理監査ゼロと、水圧30kPa・境界長2mの仕事60が一致することを確認する。専用取込なしの既存経路では、既知の水圧ジャンプはゼロのまま。
+
+`rebuild_delivery.py --out build_audit`で候補ブックの64モジュールを更新し、保存・再読込・コンパイルと全モジュールの埋込比較を行う。文字列・コメントは保持し、VBAエディタによる識別子の大文字小文字だけを許容する。UTF-8/CP932、manifest、配布ハッシュを更新する。

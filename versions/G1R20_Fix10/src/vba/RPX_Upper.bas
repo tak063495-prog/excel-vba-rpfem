@@ -194,6 +194,16 @@ Public Sub RPX_AssembleUpper()
         With REdges(id)
             e = .element(0): f = .element(1)
             If f >= 0 Then
+                ' Known effective traction jump on a bonded pressure partition.
+                ' Simpson is exact for affine pressure times quadratic velocity.
+                If RPX_ExssasPressureOn() Then
+                For k = 0 To 2
+                    weight = 1#: If k = 2 Then weight = 4#
+                    For j = 0 To 1
+                        AddWork 12 * e + 2 * .loc(0, k) + j, .length * weight / 6# * RPX_ExssasPressureJump(id, k) * .normal(j), 0#
+                    Next j
+                Next k
+                End If
                 If RRigidId(e) < 0 Or RRigidId(e) <> RRigidId(f) Then
                     bond = (RRigidId(e) >= 0 Or RRigidId(f) >= 0 Or RMatId(e) <> RMatId(f))
                     If bond Then
