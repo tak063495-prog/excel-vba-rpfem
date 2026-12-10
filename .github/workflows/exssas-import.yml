@@ -1,0 +1,30 @@
+name: EXSSAS import and certificate policy
+on:
+  pull_request:
+    paths:
+      - 'versions/G1R20_Fix10/tools/exssas/**'
+      - 'versions/G1R20_Fix10/tests/test_exssas_*.py'
+      - '.github/workflows/exssas-import.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'versions/G1R20_Fix10/tools/exssas/**'
+      - 'versions/G1R20_Fix10/tests/test_exssas_*.py'
+      - '.github/workflows/exssas-import.yml'
+permissions:
+  contents: read
+jobs:
+  python-input-and-proof-policy:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: versions/G1R20_Fix10/tools/exssas/requirements.txt
+      - name: Install numerical and input dependencies
+        run: python -m pip install -r versions/G1R20_Fix10/tools/exssas/requirements.txt pytest
+      - name: Check input, optimizer exchange and certificate policies
+        run: python -m pytest versions/G1R20_Fix10/tests/test_exssas_ground.py versions/G1R20_Fix10/tests/test_exssas_export.py versions/G1R20_Fix10/tests/test_exssas_conic.py -q
