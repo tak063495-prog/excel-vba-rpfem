@@ -122,7 +122,7 @@ Public Sub RPX_StageConfigure()
     stageInterval = value
     stageIntervalKnown = True
     contextGuardReady = False
-    RPX_DiagEvent "stage_interval", "seconds=" & CStr(value) & ";hot_prefix=HSD sparse ;context_guard=hsd_linear"
+    RPX_DiagEvent "stage_interval", "seconds=" & CStr(value) & ";hot_prefix=HSD sparse |HSD DD LDL ;context_guard=hsd_linear"
 End Sub
 Public Function RPX_StageIntervalValue() As Double
     RPX_StageIntervalValue = 1#
@@ -154,14 +154,16 @@ Public Sub RPX_Stage(ByVal message As String)
     Dim mark As Long, failNumber As Long, failSource As String, failText As String
     Dim barText As String, barFailed As Long
     Dim nowClock As Double, elapsed As Double
-    ' Hot LU progress only. Numeric updates are unchanged. Non-sparse stages always run.
+    ' Apply the same progress interval to sparse LU and precise LDL.
+    ' Both factor loops still poll cancellation. Inputs are checked at
+    ' the progress interval and again when accepting a solve.
     ' HSD_STAGE_SECONDS=0 keeps the old call cadence. Default 1 second.
     If Not stageIntervalKnown Then
         stageInterval = 1#
         stageIntervalKnown = True
     End If
     If stageInterval > 0# Then
-        If Left$(message, 11) = "HSD sparse " Then
+        If Left$(message, 11) = "HSD sparse " Or Left$(message, 11) = "HSD DD LDL " Then
             nowClock = RPX_Clock()
             If stageHotReady Then
                 elapsed = nowClock - stageHotClock

@@ -2326,6 +2326,11 @@ ThinWarmIterate:
         For i = 0 To XM - 1: hScalarResidual = hScalarResidual + XERhs(i) * xy(i): Next i
         mu = (gap + hTau * hKappa) / (XB + 1): hMu = mu
         If thinWarmOn Then thinWarmNumerical = False
+        If thinWarmOn And XIteration >= 10 And XIteration Mod 2 = 0 And hTau > 0.0000000001 Then
+            If XPrimalResidual / hTau <= 0.000001 Or XDualResidual / hTau <= 0.0000001 Then
+                If RPX_AccuracyHsdSignedPoint(auditMode, hTau, objective / hTau * XQScale) Then Exit Sub
+            End If
+        End If
         If hTau > 0.0000000001 Then
             If XPrimalResidual / hTau < 0.00000001 And XDualResidual / hTau < 0.0000001 And gap / hTau ^ 2 < 0.00000001 * (1# + Abs(objective / hTau)) Then
                 ' Keep the homogeneous point before candidate commit normalizes it.
