@@ -5,6 +5,7 @@
   "base_manifest_sha256": "064e00699d1d302a1fead94bb0cba216a0761f424d94d6a6d4f957b5f7075d9b",
   "changed_modules": [
     "RPX_AccuracyNative.bas",
+    "RPX_Adapt.bas",
     "RPX_Audit.bas",
     "RPX_Conic.bas",
     "RPX_Fs.bas",
@@ -89,12 +90,12 @@
       "cp932_sha256": "ec54485fb54a8ad6568a5b138c3db8f46ec7f397c3197d76117ba8c1d8c7d08f"
     },
     "RPX_AccuracyNative.bas": {
-      "utf8_sha256": "f41c97df298a228369b9e9286341ea224c9c2436d547fa04e3ac123b6a7ea941",
-      "cp932_sha256": "f41c97df298a228369b9e9286341ea224c9c2436d547fa04e3ac123b6a7ea941"
+      "utf8_sha256": "3b66691c2e587b7f18a0e1c316666d11e38ff4e578f88fb3a03e1d24fee6b50b",
+      "cp932_sha256": "3b66691c2e587b7f18a0e1c316666d11e38ff4e578f88fb3a03e1d24fee6b50b"
     },
     "RPX_Adapt.bas": {
-      "utf8_sha256": "948a9b5dddae109ce4d8e884d81ba38bf737bd44d2a85326f4c1b9cb9c0ca294",
-      "cp932_sha256": "948a9b5dddae109ce4d8e884d81ba38bf737bd44d2a85326f4c1b9cb9c0ca294"
+      "utf8_sha256": "fb97ae43584bc45e4c3e7823f6b5f4b9ae4a86fbaf914c63e1e24dc80f28145b",
+      "cp932_sha256": "fb97ae43584bc45e4c3e7823f6b5f4b9ae4a86fbaf914c63e1e24dc80f28145b"
     },
     "RPX_Affine.bas": {
       "utf8_sha256": "1db43674855d97522da6c1ee68cbaad7f60bc197ae7980e7d4d16b57547e5d8c",
@@ -129,8 +130,8 @@
       "cp932_sha256": "560cf3fa14b8eb2c38ec522e87f3e333ae874e8468384bf855f42712c2f1a5eb"
     },
     "RPX_Conic.bas": {
-      "utf8_sha256": "963d4e7bb086e0d0ea9794e9e2844ea42e1418913fb906d549a8b884f4200668",
-      "cp932_sha256": "963d4e7bb086e0d0ea9794e9e2844ea42e1418913fb906d549a8b884f4200668"
+      "utf8_sha256": "f49cc796704a26a60b655aaf5e40c05291484245cde8870d7bd035f80e03e870",
+      "cp932_sha256": "f49cc796704a26a60b655aaf5e40c05291484245cde8870d7bd035f80e03e870"
     },
     "RPX_Control.bas": {
       "utf8_sha256": "baa6c92596ff2a41d4258d27e1cb0fde5575149a7abd83919ad2218f42079814",
@@ -169,8 +170,8 @@
       "cp932_sha256": "df4f932f1e1b7b7390d062057f219c310643b7ce659231b1c3d4abdb7174466c"
     },
     "RPX_Fs.bas": {
-      "utf8_sha256": "2eccb1e35fb61d38b48fb72a80cad6169db7c87fc4f800d26b5827e4b01ac563",
-      "cp932_sha256": "2eccb1e35fb61d38b48fb72a80cad6169db7c87fc4f800d26b5827e4b01ac563"
+      "utf8_sha256": "945cd8568335ceed9df7b5084ed60970f0908146cc568992e36867aefb4b834f",
+      "cp932_sha256": "945cd8568335ceed9df7b5084ed60970f0908146cc568992e36867aefb4b834f"
     },
     "RPX_Guard.bas": {
       "utf8_sha256": "7da7a95cf4ce913cb1025fe3075b0aeaaf6f2b301b6eb50eaea46bd6b2e5ba8f",
@@ -317,8 +318,8 @@
       "cp932_sha256": "b8fa04ebae5006f776a8471f732cd9a8c5299bea93248d1dc0afe4a5b2273eb0"
     },
     "RPX_Solve.bas": {
-      "utf8_sha256": "5fcb82e9cdde3ff7d3cb031ec392aebebfc489473fe4f2c70372ff25cb8802e7",
-      "cp932_sha256": "5fcb82e9cdde3ff7d3cb031ec392aebebfc489473fe4f2c70372ff25cb8802e7"
+      "utf8_sha256": "65b54c1ace20be71c2c5f8801aa09f073f545e518dd9a7dc0b8dbbe109588dae",
+      "cp932_sha256": "65b54c1ace20be71c2c5f8801aa09f073f545e518dd9a7dc0b8dbbe109588dae"
     },
     "RPX_UI.bas": {
       "utf8_sha256": "56466897b7857690f42f2b670350985b2e028949e0b44dd15399325114077baa",
@@ -355,8 +356,8 @@
   "runtime_dll_sha256": "66da1a21be43cd2b3a3bfbaa9d13aad5fb1fd1960e1bf2507cc4e1cfa9ebe70b",
   "assets": {},
   "p06_native_complete_claimed": false,
-  "scope": "Fix10 performance and issue40 budget corrections, plus opt-in EXSSAS ground import. Affine prescribed pressure uses b-grad(u), known effective traction jumps and matching upper work/audits. No optimizer failure is promoted to collapse. Original non-import workflows keep zero prescribed jumps. EXSSAS multi-layer kinematic witnesses certify upper bounds only; P06A/P06N completion is not claimed.",
+  "scope": "Fix10 performance, issue40 deadline corrections, optional EXSSAS ground import and audited 2% P06 thin-layer analysis.",
   "validation_warning": "Candidate; validated by same-machine A/B benchmarks and independent physical audits.",
   "source_is_authoritative": "src/vba and src/workbook; UTF8 and CP932 decoded text exactly equal; all release bytes preserved by .gitattributes",
-  "source_bundle_sha256": "e70c0ce9a1b96253c45d5e282d97aefabd0d37c29fd9be979da2f153c8f1faa5"
+  "source_bundle_sha256": "bb25f51431a931bf9f5d8a78b33c0849aa98ef7cf1f72a11043957310135d50c"
 }

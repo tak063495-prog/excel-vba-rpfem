@@ -159,7 +159,7 @@ Public Function RPX_UpperObjectiveAcceptable() As Boolean
     RPX_UpperObjectiveAcceptable = True
 End Function
 
-Public Function RPX_Bound(ByVal mode As String, Optional ByVal strengthFactor As Double = 1#, Optional ByVal allowDirect As Boolean = True) As Double
+Public Function RPX_Bound(ByVal mode As String, Optional ByVal strengthFactor As Double = 1#, Optional ByVal allowDirect As Boolean = True, Optional ByVal nativeOnly As Boolean = False) As Double
     Dim errorSource As String, errorLine As Long
     Dim cacheHit As Boolean
     Dim prepared As Boolean, errorNumber As Long, errorText As String, useHSD As Boolean, e As Long, i As Long, loadScale As Double
@@ -209,7 +209,16 @@ Public Function RPX_Bound(ByVal mode As String, Optional ByVal strengthFactor As
             RPX_DiagSolveEnd XStatus: Exit Function
         End If
     End If
+    If nativeOnly Then
+        If prepared Then RProgramKind = mode: RProgramFs = strengthFactor
+        XStatus = "NATIVE_SIGN_UNKNOWN": RPX_DiagSolveEnd XStatus
+        Exit Function
+    End If
     RPX_OptimizeBound prepared, mode, useHSD
+    If XStatus = "ORIGINAL_ACCURACY_UPPER_WITNESS" Or XStatus = "ORIGINAL_FIXED_LOWER_WITNESS" Or RPX_AccuracyGuideCurrent(strengthFactor, mode) Then
+        RProgramKind = mode: RProgramFs = strengthFactor: RPX_Bound = RValue
+        RPX_DiagSolveEnd XStatus: Exit Function
+    End If
     If XStatus <> "OPTIMAL" Then
         If RFsActive And mode = "upper" And (XStatus = "INFEASIBLE" Or RPX_OriginalGuideCurrent(strengthFactor)) Then
             RValue = 1E+30
@@ -272,18 +281,38 @@ Private Function FixedLowerFsEnabled() As Boolean
     If enabled <> 0 And enabled <> 1 Then err.Raise 5, "RPX_Fs", "INVALID_LOWER_FIXED_RECOVERY"
     FixedLowerFsEnabled = (enabled = 1 Or RPX_AccuracyEnabled())
 End Function
-Private Function FsValue(ByVal factor As Double, ByVal mode As String, ByVal target As Double, Optional ByVal allowRecovery As Boolean = True) As Double
-    FsValue = FsValueCore(factor, mode, target, allowRecovery)
-    If RPX_ThinChainBudgetActive Then ThinFsObserve factor, mode, FsValue
+Private Function FsValue(ByVal factor As Double, ByVal mode As String, ByVal target As Double, Optional ByVal allowRecovery As Boolean = True, Optional ByVal nativeOnly As Boolean = False) As Double
+    FsValue = FsValueCore(factor, mode, target, allowRecovery, nativeOnly)
+    If RPX_ThinChainBudgetActive And XStatus <> "NATIVE_SIGN_UNKNOWN" Then ThinFsObserve factor, mode, FsValue
 End Function
-Private Function FsValueCore(ByVal factor As Double, ByVal mode As String, ByVal target As Double, Optional ByVal allowRecovery As Boolean = True) As Double
+Private Function TryNativeFsValue(ByVal factor As Double, ByVal mode As String, ByVal target As Double, ByRef residual As Double) As Boolean
+    RPX_TestHook "fs_value"
+    residual = FsValue(factor, mode, target, True, True)
+    If mode = "lower" Then
+        If XStatus = "ORIGINAL_FIXED_LOWER_WITNESS" Then
+            TryNativeFsValue = (residual >= 0# And Not RPX_AuditRejected And RPhysicalGateAccepted)
+        ElseIf XStatus = "ORIGINAL_LOWER_DUAL_GUIDE" Then
+            TryNativeFsValue = (residual < 0# And RPX_AccuracyGuideCurrent(factor, mode))
+        End If
+    Else
+        If XStatus = "ORIGINAL_ACCURACY_UPPER_WITNESS" Then
+            TryNativeFsValue = (residual <= 0# And Not RPX_AuditRejected And RPhysicalGateAccepted)
+        ElseIf XStatus = "ORIGINAL_ACCURACY_DUAL_GUIDE" Then
+            TryNativeFsValue = (residual >= 0# And RPX_AccuracyGuideCurrent(factor, mode))
+        ElseIf XStatus = "THIN_UPPER_BELOW_ROOT" Then
+            TryNativeFsValue = (residual >= 0# And RPX_ThinFsStatus5Allowed(factor))
+        End If
+    End If
+End Function
+Private Function FsValueCore(ByVal factor As Double, ByVal mode As String, ByVal target As Double, Optional ByVal allowRecovery As Boolean = True, Optional ByVal nativeOnly As Boolean = False) As Double
     Dim enabled As Boolean, nativeEnabled As Boolean, recovered() As Double, seconds As Double, number As Long, source As String, message As String
     Dim hsdFallback As Boolean, hsdResidual As Double, hsdObjective As Double, hsdValue As Double, hsdField() As Double, hsdSlack() As Double
     enabled = (allowRecovery And mode = "lower" And RSubdivisions = 8 And FixedLowerFsEnabled())
     nativeEnabled = (allowRecovery And RSubdivisions = 8 And RPX_AccuracyEnabled())
     Call RPX_AccuracyGuideReset
     On Error GoTo Failed
-    RFsCalls = RFsCalls + 1: FsValueCore = RPX_Bound(mode, factor, allowRecovery) - target
+    RFsCalls = RFsCalls + 1: FsValueCore = RPX_Bound(mode, factor, allowRecovery, nativeOnly) - target
+    If nativeOnly And XStatus = "NATIVE_SIGN_UNKNOWN" Then Exit Function
     If nativeEnabled And mode = "lower" And XStatus = "UNBOUNDED" Then
         If RPX_AccuracyLowerRayWitness(factor, recovered) Then
             xx = recovered: XObjective = -AccuracyNativeValue
@@ -602,7 +631,8 @@ Public Function RPX_FsEndpoint(ByVal mode As String, Optional ByVal hint As Doub
     Dim limitActive As Boolean, upperLimit As Double, legacyB As Double, nextB As Double
     Dim limitTrial As FsTrialPoint
     Dim terminalEnabled As Boolean, terminalActive As Boolean, terminalProgress As Boolean
-    Dim terminalA As Double, terminalB As Double
+    Dim terminalA As Double, terminalB As Double, nativePoint As Double
+    Dim nativeSigned As Boolean, nativeProbeWidth As Double
     Dim thinNarrow As Boolean, thinSpan As Double, thinSeedScale As Double
     RPX_AssertInputs "fs_endpoint"
     If XCancel Then err.Raise 18, , "ANALYSIS_CANCELLED"
@@ -815,7 +845,12 @@ Public Function RPX_FsEndpoint(ByVal mode As String, Optional ByVal hint As Doub
             End If
             If thinNarrow Then RPX_DiagEvent "thin_fs_seed", "mode=" & mode & ";hint=" & hint & ";a=" & a & ";b=" & b & ";span=" & b - a & ";fresh_own_mesh_signs=1;local_expansion=2"
             fa = FsValue(a, mode, target): fieldA = xx: objectiveA = XObjective: statusA = XStatus
-            If limitActive And b = upperLimit Then
+            If thinNarrow And mode = "upper" And fa < 0# Then
+                ' The fresh own-mesh right sign is already at a. The
+                ' expansion below promotes it to b before consuming fb.
+                ' Keep b's coordinate here to preserve the expansion span.
+                RPX_DiagEvent "thin_fs_seed_skip", "mode=upper;skipped_fs=" & b & ";owned_right_fs=" & a & ";residual=" & fa
+            ElseIf limitActive And b = upperLimit Then
                 If TryFsTrialPoint(b, mode, target, limitTrial) Then
                     fb = limitTrial.residual
                 Else
@@ -827,7 +862,9 @@ Public Function RPX_FsEndpoint(ByVal mode As String, Optional ByVal hint As Doub
             Else
                 fb = FsValue(b, mode, target)
             End If
-            fieldB = xx: objectiveB = XObjective: statusB = XStatus
+            If Not (thinNarrow And mode = "upper" And fa < 0#) Then
+                fieldB = xx: objectiveB = XObjective: statusB = XStatus
+            End If
         End If
     End If
     Do While fa < 0#
@@ -959,6 +996,32 @@ Public Function RPX_FsEndpoint(ByVal mode As String, Optional ByVal hint As Doub
             If x < a + 0.2 * width Then x = a + 0.2 * width
             If x > b - 0.2 * width Then x = b - 0.2 * width
         End If
+        nativeProbeWidth = 0#
+        If thinFsPolicy = "DAVIS_EQUIVALENT" Then
+            nativeProbeWidth = 160# * RFsTolerance * valueScale
+        ElseIf mode = "lower" Then
+            nativeProbeWidth = 2.5 * RFsTolerance * valueScale
+        End If
+        If width <= nativeProbeWidth Then
+            If ThinFsContext(mode) And RPX_DirectEnabled() Then
+                ' Try nearby native-only points before paying for HSD at a
+                ' numerically ambiguous midpoint of a narrow signed bracket.
+                nativePoint = x: nativeSigned = TryNativeFsValue(nativePoint, mode, target, fx)
+                If Not nativeSigned Then
+                    nativePoint = a + 0.3 * width
+                    If nativePoint <> x Then nativeSigned = TryNativeFsValue(nativePoint, mode, target, fx)
+                End If
+                If Not nativeSigned Then
+                    nativePoint = a + 0.7 * width
+                    If nativePoint <> x Then nativeSigned = TryNativeFsValue(nativePoint, mode, target, fx)
+                End If
+                RPX_DiagEvent "thin_native_search", "mode=" & mode & ";accepted=" & nativeSigned & ";midpoint=" & x & ";native_point=" & nativePoint & ";span=" & width
+                If nativeSigned Then
+                    x = nativePoint
+                    GoTo ApplySignedPoint
+                End If
+            End If
+        End If
         If Not TryFsValue(x, mode, target, fx, terminalActive) Then
             x = (a + x) / 2#
             If Not TryFsValue(x, mode, target, fx, terminalActive) Then
@@ -966,6 +1029,7 @@ Public Function RPX_FsEndpoint(ByVal mode As String, Optional ByVal hint As Doub
                 If Not TryFsValue(x, mode, target, fx, terminalActive) Then Exit For
             End If
         End If
+ApplySignedPoint:
         If fx >= 0# Then
             a = x: fa = fx: fieldA = xx: objectiveA = XObjective: statusA = XStatus
         Else

@@ -623,6 +623,41 @@ AuditFailed:
     number = err.number: message = err.description: source = err.source: ok = False
     Resume RestoreAudit
 End Function
+' Bounded near-root trial. The auxiliary problem requests a load just
+' above one. Its dual never participates in a root or bound.
+Private Function ThinLowerFloor(ByRef original As RPX_AccuracyProgram, ByRef center() As Double, ByRef recovered() As Double, ByRef objective As Double, ByRef measured As Double) As Boolean
+    Dim qp As RPX_AccuracyProgram, proposed() As Double, unusedDual() As Double, raw() As Double
+    Dim i As Long, alpha As Double, audit As Double, seconds As Double, started As Double, accepted As Boolean, primalValid As Boolean
+    If Not CurrentProgram(original) Then Exit Function
+    alpha = CDbl(RPX_Setting("ACCURACY_DLL_ALPHA", 0.01))
+    If Not RPX_SchurFinite(alpha) Or alpha <= 0# Then err.Raise 5, "RPX_AccuracyNative", "INVALID_ACCURACY_DLL_ALPHA"
+    seconds = RPX_ThinSolveSeconds(15#)
+    If seconds <= 0.05 Then Exit Function
+    qp = original
+    AddBound qp, RLoadVariable, -1.000003
+    For i = 0 To original.n - 1
+        qp.pdiag(i) = alpha: qp.cost(i) = -alpha * center(i)
+    Next i
+    ScaleSolverCones qp
+    started = RPX_DiagClock()
+    If RPX_AccuracySolve(qp, seconds, proposed, unusedDual) Then
+        If CurrentProgram(original) Then
+            primalValid = RPX_AccuracyPrimalAudit(original, proposed, objective)
+            If primalValid Then
+                accepted = RPX_FieldGate("lower", proposed, original.factor, 8, objective, measured, audit, raw)
+                If accepted Then accepted = RPX_SchurFinite(measured) And measured >= 1.000001
+            Else
+                seconds = seconds - (RPX_DiagClock() - started)
+                If seconds > 0.05 And AccuracyNativeCone <= 0.0000001 And objective <= -1.000001 Then
+                    accepted = DirectEqualityRepair(original, proposed, objective, raw, seconds)
+                    If accepted Then measured = AccuracyNativeValue
+                End If
+            End If
+        End If
+    End If
+    RPX_DiagEvent "thin_lower_load_floor", "Fs=" & original.factor & ";accepted=" & accepted & ";value=" & measured & ";eq=" & AccuracyNativeEquality & ";cone=" & AccuracyNativeCone & ";seconds=" & RPX_DiagClock() - started & ";original_q8_gate_required=1"
+    If accepted Then recovered = proposed: ThinLowerFloor = True
+End Function
 Private Sub ScaleSolverCones(ByRef pr As RPX_AccuracyProgram)
     Dim enabled As Double, k As Long, row As Long, i As Long, j As Long, maxValue As Double, squares As Double, multiplier As Double, coefficient As Double
     enabled = CDbl(RPX_Setting("ACCURACY_DLL_CONE_SCALING", 0))
@@ -715,11 +750,11 @@ End Function
 ' equality rows, solved by the accuracy DLL (direct KKT factorization) with up
 ' to three refinement passes. The corrected field must pass the unchanged
 ' original primal audit and the full q8 physical gate; nothing else is relaxed.
-Private Function DirectEqualityRepair(ByRef original As RPX_AccuracyProgram, ByRef sourceField() As Double, ByRef objective As Double, ByRef raw() As Double) As Boolean
+Private Function DirectEqualityRepair(ByRef original As RPX_AccuracyProgram, ByRef sourceField() As Double, ByRef objective As Double, ByRef raw() As Double, Optional ByVal singlePassBudget As Double = 0#) As Boolean
     Dim enabled As Double, gate As Double, seconds As Double, pr As RPX_AccuracyProgram, blank As RPX_AccuracyProgram
     Dim i As Long, j As Long, p As Long, rows As Long, pass As Long, loadId As Long, nnz As Long, rowHas As Boolean
     Dim residual() As Double, total As Double, compensation As Double, worst As Double
-    Dim answer() As Double, modifiedDual() As Double, candidate() As Double, accepted As Boolean, began As Double
+    Dim answer() As Double, modifiedDual() As Double, candidate() As Double, accepted As Boolean, began As Double, maxPasses As Long
     enabled = CDbl(RPX_Setting("ACCURACY_DLL_EQUALITY_DIRECT", 1))
     If Not RPX_SchurFinite(enabled) Or (enabled <> 0# And enabled <> 1#) Then err.Raise 5, "RPX_AccuracyNative", "INVALID_ACCURACY_DLL_EQUALITY_DIRECT"
     gate = CDbl(RPX_Setting("ACCURACY_DLL_EQUALITY_DIRECT_GATE", 0.00001))
@@ -727,10 +762,15 @@ Private Function DirectEqualityRepair(ByRef original As RPX_AccuracyProgram, ByR
     seconds = CDbl(RPX_Setting("ACCURACY_DLL_EQUALITY_DIRECT_SECONDS", 60))
     If Not RPX_SchurFinite(seconds) Or seconds <= 0# Or seconds > 600# Then err.Raise 5, "RPX_AccuracyNative", "INVALID_ACCURACY_DLL_EQUALITY_DIRECT_SECONDS"
     If enabled = 0# Or original.mode <> "lower" Or Not CurrentProgram(original) Then Exit Function
+    maxPasses = 3
+    If singlePassBudget > 0# Then
+        maxPasses = 1
+        If seconds > singlePassBudget Then seconds = singlePassBudget
+    End If
     loadId = RLoadVariable
     If loadId < 0 Or loadId >= original.n Then Exit Function
     candidate = sourceField: began = RPX_Clock()
-    For pass = 1 To 3
+    For pass = 1 To maxPasses
         If XCancel Then err.Raise 18, "RPX_AccuracyNative", "ANALYSIS_CANCELLED"
         ReDim residual(0 To original.equalityCount - 1): worst = 0#: rows = 0: nnz = 0
         For i = 0 To original.equalityCount - 1
@@ -889,6 +929,32 @@ Rejected:
     If err.number <> 6 And err.number <> 9 And Left$(err.description, 18) <> "ACCURACY_NONFINITE" Then err.Raise err.number, err.source, err.description
     err.Clear: AccuracyNativeReason = "INVALID_ORIGINAL_DUAL"
 End Function
+' Correct small cone drifts in a native lower dual. The original stationarity,
+' cone and objective tests are repeated on the corrected vector.
+Private Function RepairThinLowerDualCone(ByRef original As RPX_AccuracyProgram, ByRef candidate() As Double, ByVal role As String) As Boolean
+    Dim corrected() As Double, row As Long, k As Long, required As Double, beforeCone As Double, accepted As Boolean
+    If original.mode <> "lower" Or Not RPX_ThinChainBudgetActive Or RPX_ThinChainUpperActive Then Exit Function
+    If Not AccuracyNativeDualAudited Or AccuracyNativeDualStat > 0.0000001 Then Exit Function
+    If AccuracyNativeDualObjective < -0.999998 Then Exit Function
+    beforeCone = AccuracyNativeDualCone
+    If beforeCone <= 0.00000001 Or beforeCone > 0.0000001 Then Exit Function
+    corrected = candidate
+    row = original.equalityCount
+    For k = 1 To original.coneCount - 1
+        required = 0#
+        If original.coneDim(k) = 3 Then required = Norm2(candidate(row + 1), candidate(row + 2))
+        If required - candidate(row) > 0.00000001 Then corrected(row) = required
+        row = row + original.coneDim(k)
+    Next k
+    accepted = RPX_AccuracyDualAudit(original, corrected, role & "_cone_repair")
+    RPX_DiagEvent "thin_lower_dual_cone_repair", "Fs=" & original.factor & ";accepted=" & accepted & ";before_cone=" & beforeCone & ";after_cone=" & AccuracyNativeDualCone & ";stationarity=" & AccuracyNativeDualStat & ";full_original_gate_required=1"
+    If accepted Then
+        candidate = corrected
+    Else
+        Call RPX_AccuracyDualAudit(original, candidate, role)
+    End If
+    RepairThinLowerDualCone = accepted
+End Function
 Public Function RPX_AccuracyRecoverDual(ByVal factor As Double, ByVal mode As String, Optional ByVal budgetOverride As Double = 0#) As Boolean
     Dim original As RPX_AccuracyProgram
     RPX_AccuracyGuideReset
@@ -918,6 +984,7 @@ Private Function AccuracyRecoverDualCore(ByRef original As RPX_AccuracyProgram, 
     accepted = RPX_AccuracyDualAudit(original, candidate, "helper_primal")
     If AccuracyNativeDualAudited Then CaptureDualRepairStage original, candidate, "raw_helper", accepted
     If Not accepted And mode = "upper" Then accepted = TryOriginalDualLinearRepair(original, candidate)
+    If Not accepted And mode = "lower" Then accepted = RepairThinLowerDualCone(original, candidate, "helper_primal")
     If accepted Then
         guideReady = True: guideFactor = factor: guideMode = mode: guideModel = original.model: guidePolicy = original.policy
         guideEpoch = original.epoch: guideQ = original.q: guidePhase = original.phase
@@ -1044,7 +1111,7 @@ Public Function RPX_AccuracyDirectBound(ByVal factor As Double, ByVal mode As St
     Dim seconds As Double, oldStatus As String, oldObjective As Double, oldValue As Double, oldAudit As Double
     Dim oldRejected As Boolean, oldGate As Boolean, oldReason As String, state As RPX_AuditSnapshot
     Dim ok As Boolean, accepted As Boolean, kind As String, number As Long, message As String, recovering As Boolean, helperUsed As Boolean
-    Dim started As Double, remaining As Double
+    Dim started As Double, remaining As Double, lowerDualSeconds As Double, lowerFloor As Double
     Dim useDualFirst As Boolean, dualFirstAttempted As Boolean, dualFirstSeconds As Double
     Dim normalized() As Double, normalizedObjective As Double, normalizedValue As Double
     Dim recentered() As Double, useUpperRecenter As Boolean, hasOriginalCenter As Boolean, recenterInvoked As Boolean
@@ -1053,6 +1120,7 @@ Public Function RPX_AccuracyDirectBound(ByVal factor As Double, ByVal mode As St
     Dim iterateFirst As Long, iterateLast As Long
     Dim primalCallId As Long, primalStatus As Long, primalEquilibrate As Long, primalRole As String
     Dim primalAudited As Boolean, primalAuditPass As Boolean, primalEquality As Double, primalCone As Double, primalObjective As Double
+    Dim beforeRepairReason As String, beforeRepairIterations As Long, repairedFloor() As Double
     Dim recenterFirstCall As Long, candidateCallId As Long, endDetail As String
     Dim dualStatLog As Double, dualConeLog As Double, dualObjectiveLog As Double
     AccuracyDirectLastKind = "": AccuracyDirectLastAccepted = False
@@ -1065,7 +1133,21 @@ Public Function RPX_AccuracyDirectBound(ByVal factor As Double, ByVal mode As St
     seconds = CDbl(RPX_Setting("DIRECT_DLL_SECONDS", 5))
     If Not RPX_SchurFinite(seconds) Or seconds <= 0# Or seconds > 600# Then err.Raise 5, "RPX_AccuracyNative", "INVALID_DIRECT_DLL_SECONDS"
     If Not RPX_AccuracyExport(factor, mode, original) Then Exit Function
-    If RPX_ThinChainBudgetActive And RPX_ThinChainUpperActive And mode = "upper" Then seconds = RPX_ThinUpperDllSeconds(seconds, original.coneCount - 1)
+    If RPX_ThinChainBudgetActive Then
+        If RPX_ThinChainUpperActive And mode = "upper" Then
+            seconds = RPX_ThinUpperDllSeconds(seconds, original.coneCount - 1)
+        ElseIf Not RPX_ThinChainUpperActive And mode = "lower" Then
+            ' Five seconds can stop a larger lower LP before its useful iterate.
+            ' Allow a bounded size-dependent first solve before much costlier HSD.
+            lowerFloor = 20# * (CDbl(re) / 1400#) ^ 1.4
+            If lowerFloor > 60# Then lowerFloor = 60#
+            If lowerFloor > RPX_ThinDllCap Then lowerFloor = RPX_ThinDllCap
+            If lowerFloor > seconds Then
+                RPX_DiagEvent "thin_layer_budget", "solver=dll_lower;elements=" & re & ";ordinary=" & seconds & ";applied=" & lowerFloor
+                seconds = lowerFloor
+            End If
+        End If
+    End If
     If mode = "upper" Then useUpperRecenter = UpperRecenterEnabled()
     If mode = "upper" Then useDualRepairDirect = DualLinearRepairEnabled()
     oldStatus = XStatus: oldObjective = XObjective: oldValue = RValue: oldAudit = RAudit
@@ -1144,12 +1226,36 @@ Public Function RPX_AccuracyDirectBound(ByVal factor As Double, ByVal mode As St
             RPX_DiagEvent "direct_dll_homogeneous_primal", "mode=lower;Fs=" & factor & ";q=8;lambda=" & measured & ";same_fs_original_gate=1;solver_status_used_as_evidence=0;auxiliary_dual_used=0"
         End If
     End If
+    If Not ok And mode = "lower" And RPX_ThinChainBudgetActive And Not RPX_ThinChainUpperActive Then
+        remaining = seconds - (RPX_DiagClock() - started)
+        If remaining > 0.05 And primalEquality > 0.0000001 And primalCone <= 0.0000001 And primalObjective <= -1.000001 Then
+            ' An original LP candidate with a sufficient load multiplier and
+            ' a small equality defect can use the existing stress-only repair.
+            ' Keep the same Fs and load, and require both original q8 audits.
+            beforeRepairReason = AccuracyNativeReason: beforeRepairIterations = AccuracyNativeIterations
+            If DirectEqualityRepair(original, candidate, objective, raw, remaining) Then
+                measured = AccuracyNativeValue
+                ok = True: primalRole = "recovered_primal": primalAuditPass = True
+                primalCallId = AccuracyNativeCallId: primalStatus = AccuracyNativeSolverStatus: primalEquilibrate = AccuracyNativeEquilibrate
+                primalEquality = AccuracyNativeEquality: primalCone = AccuracyNativeCone: primalObjective = objective
+            Else
+                ' An equality auxiliary cannot supply the original LP's dual.
+                AccuracyNativeCallId = primalCallId: AccuracyNativeSolverStatus = primalStatus
+                AccuracyNativeEquilibrate = primalEquilibrate: AccuracyNativeIterations = beforeRepairIterations
+                AccuracyNativeReason = beforeRepairReason: objective = primalObjective
+            End If
+            RPX_DiagEvent "thin_lower_direct_repair", "Fs=" & factor & ";accepted=" & ok & ";load_fixed=1;original_q8_gate_required=1"
+        End If
+    End If
     If ok Then
         kind = "original_primal": accepted = True
         GoTo Restore
     End If
     If RPX_AccuracyDualAudit(original, originalDual) Then kind = "original_dual": accepted = True
     If AccuracyNativeDualAudited Then CaptureDualRepairStage original, originalDual, "raw_original", accepted
+    If Not accepted And mode = "lower" Then
+        If RepairThinLowerDualCone(original, originalDual, "original_dual") Then accepted = True: kind = "original_dual"
+    End If
     If Not accepted And mode = "upper" And AccuracyNativeSolverStatus = 5 Then
         If RPX_ThinFsStatus5Allowed(factor) Then
             ' AlmostPrimalInfeasible is only a below-root search sign. It has
@@ -1164,9 +1270,31 @@ Public Function RPX_AccuracyDirectBound(ByVal factor As Double, ByVal mode As St
     If Not accepted And Not dualFirstAttempted Then
         remaining = seconds - (RPX_DiagClock() - started)
         ' The LP objective schedules a helper only; it never supplies evidence.
+        If mode = "lower" And RPX_ThinChainBudgetActive And Not RPX_ThinChainUpperActive And objective > -1.000001 Then
+            ' Preserve time for a strict negative sign even when the original
+            ' LP used most of its allowance. The original dual audit still decides.
+            lowerDualSeconds = CDbl(RPX_Setting("ACCURACY_DLL_DUAL_SECONDS", 20))
+            If Not RPX_SchurFinite(lowerDualSeconds) Or lowerDualSeconds <= 0# Or lowerDualSeconds > 600# Then err.Raise 5, "RPX_AccuracyNative", "INVALID_ACCURACY_DUAL_BUDGET"
+            If lowerDualSeconds > 10# Then lowerDualSeconds = 10#
+            If lowerDualSeconds > remaining Then remaining = lowerDualSeconds
+            remaining = RPX_ThinSolveSeconds(remaining)
+        End If
         If remaining > 0.05 And (mode = "upper" Or objective > -1.000001) Then
             If AccuracyRecoverDualCore(original, factor, mode, remaining) Then
                 kind = "original_dual_helper": accepted = True: helperUsed = True
+            End If
+        End If
+    End If
+    ' Try a bounded load-floor QP when the original load and residuals
+    ' are already near a physical witness. A rejection continues to HSD.
+    If Not accepted And mode = "lower" And RPX_ThinChainBudgetActive And Not RPX_ThinChainUpperActive Then
+        If primalAudited And primalObjective <= -0.99 And primalObjective > -1.000001 And primalEquality <= 0.00001 And primalCone <= 0.00001 Then
+            If ThinLowerFloor(original, candidate, repairedFloor, objective, measured) Then
+                candidate = repairedFloor
+                kind = "original_primal": accepted = True: primalRole = "recovered_primal": primalAuditPass = True
+                primalCallId = AccuracyNativeCallId: primalStatus = AccuracyNativeSolverStatus: primalEquilibrate = AccuracyNativeEquilibrate
+                primalEquality = AccuracyNativeEquality: primalCone = AccuracyNativeCone: primalObjective = objective
+                GoTo Restore
             End If
         End If
     End If
@@ -1608,4 +1736,72 @@ Failed:
     number = err.number: message = err.description: errorSource = err.source
     If number = 453 Then AccuracyNativeReason = "ACCURACY_DLL_EQUALITY_ENTRY_UNAVAILABLE": Exit Function
     err.Raise number, errorSource, message
+End Function
+
+' Accept a signed point only after the same original q8 checks used by the DLL.
+Public Function RPX_AccuracyHsdSignedPoint(ByVal mode As String, ByVal tau As Double, ByVal estimate As Double) As Boolean
+    Dim original As RPX_AccuracyProgram, point() As Double, raw() As Double
+    Dim isPrimal As Boolean, accepted As Boolean, i As Long, oldCall As Long, oldStatus As Long
+    Dim objective As Double, measured As Double, audit As Double, factor As Double, dualScale As Double
+    If Not RPX_ThinChainBudgetActive Or RPX_AnalysisPolicy() <> "DAVIS_EQUIVALENT" Then Exit Function
+    If Not RPX_AccuracyEnabled() Then Exit Function
+    If tau <= 0.0000000001 Or Not RPX_SchurFinite(estimate) Then Exit Function
+    If mode = "upper" Then
+        If Not RPX_ThinChainUpperActive Then Exit Function
+        If estimate > 0.999999 And estimate < 1.000003 Then Exit Function
+        isPrimal = (estimate <= 0.999999)
+    ElseIf mode = "lower" Then
+        If RPX_ThinChainUpperActive Then Exit Function
+        If estimate > -1.000001 And estimate < -0.999998 Then Exit Function
+        isPrimal = (estimate <= -1.000001)
+    Else
+        Exit Function
+    End If
+    factor = RStrengthFactor
+    If Not RPX_AccuracyExport(factor, mode, original) Then Exit Function
+    If isPrimal Then
+        ReDim point(0 To XN - 1)
+        For i = 0 To XN - 1: point(i) = xx(i) / tau: Next i
+        If Not RPX_AccuracyPrimalAudit(original, point, objective) Then Exit Function
+        If Not RPX_FieldGate(mode, point, factor, 8, objective, measured, audit, raw) Then Exit Function
+        If mode = "upper" Then
+            If measured > 0.999999 Then Exit Function
+        Else
+            If measured < 1.000001 Then Exit Function
+        End If
+        xx = point: XObjective = objective
+        If mode = "upper" Then
+            Call RPX_AuditUpper: XStatus = "ORIGINAL_ACCURACY_UPPER_WITNESS"
+        Else
+            Call RPX_AuditLower: XStatus = "ORIGINAL_FIXED_LOWER_WITNESS"
+        End If
+        CaptureAccuracyProof original, point, False
+    Else
+        ReDim point(0 To original.m - 1)
+        dualScale = XQScale / tau
+        For i = 0 To XM - 1: point(i) = xy(i) / XEqRowNorm(i) * dualScale: Next i
+        For i = 0 To XS - 1: point(XM + i) = XDual(i) * dualScale: Next i
+        oldCall = AccuracyNativeCallId: oldStatus = AccuracyNativeSolverStatus
+        AccuracyNativeCallId = 0: AccuracyNativeSolverStatus = 0
+        accepted = RPX_AccuracyDualAudit(original, point, "hsd_iterate")
+        If Not accepted Then
+            AccuracyNativeCallId = oldCall: AccuracyNativeSolverStatus = oldStatus
+            Exit Function
+        End If
+        guideReady = True: guideFactor = factor: guideMode = mode: guideModel = original.model: guidePolicy = original.policy
+        guideEpoch = original.epoch: guideQ = original.q: guidePhase = original.phase
+        guideN = XN: guideM = XM: guideS = XS: guideB = XB: guideSolve = P4Solve: guideCandidate = RPX_HSDCandidateId
+        guideCost = original.originalCost: guideNormalizedCost = XQ
+        XObjective = AccuracyNativeDualObjective
+        If mode = "upper" Then
+            XStatus = "ORIGINAL_ACCURACY_DUAL_GUIDE": RValue = AccuracyNativeDualObjective
+        Else
+            XStatus = "ORIGINAL_LOWER_DUAL_GUIDE": RValue = -AccuracyNativeDualObjective
+        End If
+        If Not RPX_AccuracyGuideCurrent(factor, mode) Then err.Raise 5, "RPX_AccuracyNative", "HSD_GUIDE_CONTEXT_CHANGED"
+        CaptureAccuracyProof original, point, True
+        Erase xx: Erase XSlack
+    End If
+    RPX_DiagEvent "thin_hsd_original_sign", "mode=" & mode & ";Fs=" & factor & ";primal=" & isPrimal & ";q=8;optimality_claimed=0"
+    RPX_AccuracyHsdSignedPoint = True
 End Function

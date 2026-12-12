@@ -1982,9 +1982,15 @@ Private Sub RunAdaptCore(ByVal mode As String)
     snapReady = False
     RPX_FsBracketReset
     RPX_DiagEvent "adapt_mesh_policy", "requested=" & RPX_Setting("ADAPT_MESH_POLICY", "LEGACY") & ";effective_red_green=" & robustRefine & ";staged=" & stagedRefine & ";staged_cap=" & stagedCap & ";budget=" & DTarget
-    RPX_DiagEvent "adapt_engine", "engine=20260926_p2s_f01_f07;ver=20260926_0945;start_ratio=" & AdaptStartRatio & ";start_target=" & startTarget & ";final_target=" & adaptFinalTarget & ";band_cap=" & AdaptBandElementCap
     DTarget = startTarget
     Call RPX_GenerateMesh
+    If startTarget > AdaptStartMin Then
+        If ThinDavisCoarseStart(mode) Then
+            startTarget = AdaptStartMin: DTarget = startTarget
+            Call RPX_GenerateMesh
+        End If
+    End If
+    RPX_DiagEvent "adapt_engine", "engine=20260926_p2s_f01_f07;ver=20260926_0945;start_ratio=" & AdaptStartRatio & ";start_target=" & startTarget & ";final_target=" & adaptFinalTarget & ";band_cap=" & AdaptBandElementCap
     RPX_DiagEvent "adapt_start", "start_elements=" & re & ";start_target=" & startTarget & ";final_budget=" & adaptFinalTarget & ";cycles=" & cycles & ";gap_target=" & targetGap
     RPX_BuildModelProfile profile
     RPX_DiagEvent "problem_profile", RPX_ProfileText(profile)
@@ -2721,6 +2727,18 @@ Private Function Fix8ThinMode(ByVal mode As String, ByRef mask() As Boolean, Opt
     End If
     If logDetection Then RPX_DiagEvent "thin_layer_detect", "active=" & IIf(Fix8ThinMode, "1", "0") & ";setting=" & setting & ";trigger=" & trigger & ";mid_ratio=" & midRatio & ";min_thickness=" & minimum & ";thickness=" & text
 End Function
+' A smaller initial mesh leaves the refinement budget for the thin material.
+' Use the existing geometry and load checks before changing the initial mesh.
+Private Function ThinDavisCoarseStart(ByVal mode As String) As Boolean
+    Dim mask() As Boolean
+    If mode <> "Fs" Or RPX_AnalysisPolicy() <> "DAVIS_EQUIVALENT" Then Exit Function
+    On Error GoTo DetectionUnavailable
+    If Not Fix8ThinMode(mode, mask, False) Then Exit Function
+    ThinDavisCoarseStart = (Fix9Integer("ADAPT_THIN_EARLY_START", 1, 0, 2) <> 0)
+    Exit Function
+DetectionUnavailable:
+    err.Clear
+End Function
 ' The early probe records only a taken start; inactive cases emit nothing.
 ' Defer existing detection errors to the original final-stage call.
 Private Function Fix9ThinEarlyStart(ByVal mode As String) As Boolean
@@ -2776,16 +2794,17 @@ Private Function Fix9ThinEarlyBudget(ByRef reason As String, ByRef text As Strin
     Dim minUpper As Long, minLower As Long, minRatio As Double
     Dim minUpperTheta As Double, minLowerTheta As Double, minSeconds As Double
     Dim upperRatio As Double, lowerRatio As Double, limit As Double, elapsed As Double, remaining As Double
-    Dim timeActive As Boolean
-    uRounds = CLng(Fix8Number("ADAPT_THIN_UPPER_ROUNDS", 10, 0, 20))
-    lRounds = CLng(Fix8Number("ADAPT_THIN_LOWER_ROUNDS", 3, 0, 10))
+    Dim timeActive As Boolean, davis As Boolean
+    davis = (RPX_AnalysisPolicy() = "DAVIS_EQUIVALENT")
+    uRounds = CLng(Fix8Number("ADAPT_THIN_UPPER_ROUNDS", IIf(davis, 12, 10), 0, 20))
+    lRounds = CLng(Fix8Number("ADAPT_THIN_LOWER_ROUNDS", 2, 0, 10))
     lStart = CLng(Fix8Number("ADAPT_THIN_LOWER_START", 2, 1, 20))
-    uTheta = Fix8Number("ADAPT_THIN_EARLY_UPPER_THETA", 0.95, 0.05, 1)
+    uTheta = Fix8Number("ADAPT_THIN_EARLY_UPPER_THETA", IIf(davis, 0.85, 0.95), 0.05, 1)
     lTheta = Fix8Number("ADAPT_THIN_LOWER_THETA", 0.9, 0.05, 1)
-    uCap = CLng(Fix8Number("ADAPT_THIN_EARLY_UPPER_CAP", 7000, 16, 50000))
+    uCap = CLng(Fix8Number("ADAPT_THIN_EARLY_UPPER_CAP", IIf(davis, 9000, 7000), 16, 50000))
     lCap = CLng(Fix8Number("ADAPT_THIN_LOWER_CAP", 6000, 16, 50000))
     minUpper = Fix9Integer("ADAPT_THIN_EARLY_MIN_UPPER_ROUNDS", 10, 0, 20)
-    minLower = Fix9Integer("ADAPT_THIN_EARLY_MIN_LOWER_ROUNDS", 3, 0, 10)
+    minLower = Fix9Integer("ADAPT_THIN_EARLY_MIN_LOWER_ROUNDS", 2, 0, 10)
     minRatio = Fix8Number("ADAPT_THIN_EARLY_MIN_CAP_RATIO", 2, 1, 50000)
     minUpperTheta = Fix8Number("ADAPT_THIN_EARLY_MIN_UPPER_THETA", 0.8, 0.05, 1)
     minLowerTheta = Fix8Number("ADAPT_THIN_EARLY_MIN_LOWER_THETA", 0.9, 0.05, 1)
@@ -2854,6 +2873,8 @@ Private Function Fix9Integer(ByVal key As String, ByVal fallback As Double, ByVa
     Fix9Integer = CLng(v)
 End Function
 Private Sub Fix9ReadOptions(ByRef opt As Fix9ThinOptions, ByRef text As String)
+    Dim davis As Boolean
+    davis = (RPX_AnalysisPolicy() = "DAVIS_EQUIVALENT")
     opt.midSeparate = (Fix9Integer("ADAPT_THIN_MID_SEPARATE", 1, 0, 1) = 1)
     opt.lowerOwnUpper = (Fix9Integer("ADAPT_THIN_LOWER_OWN_UPPER", 1, 0, 1) = 1)
     opt.lowerOwnFactor = Fix8Number("ADAPT_THIN_LOWER_OWN_UPPER_FACTOR", 1.08, 1, 2)
@@ -2867,16 +2888,16 @@ Private Sub Fix9ReadOptions(ByRef opt As Fix9ThinOptions, ByRef text As String)
     opt.hsdTimeFraction = Fix8Number("ADAPT_THIN_HSD_TIME_FRACTION", 0.15, 0, 1)
     opt.hsdTimeCap = Fix8Number("ADAPT_THIN_HSD_TIME_CAP", 1200, 0, 3600)
     opt.nominalSeconds = Fix8Number("ADAPT_THIN_NOMINAL_SECONDS", 18171, 0, 1E+30)
-    opt.lowerLargeElements = Fix9Integer("ADAPT_THIN_LOWER_LARGE_ELEMENTS", 1500, 1, 50000)
+    opt.lowerLargeElements = Fix9Integer("ADAPT_THIN_LOWER_LARGE_ELEMENTS", 3000, 1, 50000)
     opt.lowerLargeThetaFactor = Fix8Number("ADAPT_THIN_LOWER_LARGE_THETA_FACTOR", 0.5, 0.000001, 1)
     opt.extraRetryMinSeconds = Fix8Number("ADAPT_THIN_EXTRA_RETRY_MIN_SECONDS", 3600, 0, 1E+30)
-    opt.dllFactor = Fix8Number("ADAPT_THIN_DLL_FACTOR", 3, 0, 100)
+    opt.dllFactor = Fix8Number("ADAPT_THIN_DLL_FACTOR", IIf(davis, 5, 3), 0, 100)
     opt.dllRefSeconds = Fix8Number("ADAPT_THIN_DLL_REF_SECONDS", 3.45, 0.000001, 600)
     opt.dllEquTimeFactor = Fix8Number("ADAPT_THIN_DLL_EQU_TIME_FACTOR", 1.15, 1, 100)
     opt.dllRefCones = Fix9Integer("ADAPT_THIN_DLL_REF_CONES", 22741, 1, 2147483000#)
     opt.dllExponent = Fix8Number("ADAPT_THIN_DLL_EXPONENT", 1.2, 0, 4)
     opt.dllCap = Fix8Number("ADAPT_THIN_DLL_CAP", 600, 0.000001, 600)
-    opt.upperRoundMaxElements = Fix9Integer("ADAPT_THIN_UPPER_ROUND_MAX_ELEMENTS", 3000, 16, 50000)
+    opt.upperRoundMaxElements = Fix9Integer("ADAPT_THIN_UPPER_ROUND_MAX_ELEMENTS", IIf(davis, 9000, 7000), 16, 50000)
     opt.upperMaxGrowth = Fix8Number("ADAPT_THIN_UPPER_MAX_GROWTH", 1.6, 1.000001, 4)
     opt.upperDllRetry = (Fix9Integer("ADAPT_THIN_UPPER_DLL_RETRY", 1, 0, 1) = 1)
     opt.upperDllMinElements = Fix9Integer("ADAPT_THIN_UPPER_DLL_MIN_ELEMENTS", 1800, 1, 50000)
@@ -2892,9 +2913,9 @@ Private Sub Fix9ReadOptions(ByRef opt As Fix9ThinOptions, ByRef text As String)
     opt.lowerExtraProtect = (Fix9Integer("ADAPT_THIN_LOWER_EXTRA_PROTECT", 1, 0, 1) = 1)
     opt.lowerExtraRounds = Fix9Integer("ADAPT_THIN_LOWER_EXTRA_ROUNDS", 3, 0, 10)
     opt.lowerExtraReserve = Fix8Number("ADAPT_THIN_LOWER_EXTRA_RESERVE_SECONDS", 600, 0, 1E+30)
-    opt.lowerExtraTargetElements = Fix9Integer("ADAPT_THIN_LOWER_EXTRA_TARGET_ELEMENTS", 2000, 16, 50000)
+    opt.lowerExtraTargetElements = Fix9Integer("ADAPT_THIN_LOWER_EXTRA_TARGET_ELEMENTS", 3600, 16, 50000)
     opt.lowerExtraMaxGrowth = Fix8Number("ADAPT_THIN_LOWER_EXTRA_MAX_GROWTH", 1.4, 1.000001, 4)
-    opt.lowerExtraUpperRound = Fix9Integer("ADAPT_THIN_LOWER_EXTRA_UPPER_ROUND", 7, 0, 20)
+    opt.lowerExtraUpperRound = Fix9Integer("ADAPT_THIN_LOWER_EXTRA_UPPER_ROUND", IIf(davis, 10, 7), 0, 20)
     text = ";mid_separate=" & Abs(CLng(opt.midSeparate)) & ";lower_own_upper=" & Abs(CLng(opt.lowerOwnUpper)) & ";lower_own_upper_factor=" & opt.lowerOwnFactor
     text = text & ";flip_fresh=" & Abs(CLng(opt.flipFresh)) & ";lower_retries=" & opt.lowerRetries & ";retry_theta_factor=" & opt.retryThetaFactor
     text = text & ";hsd_base=" & opt.hsdBase & ";hsd_per_cone=" & opt.hsdPerCone & ";hsd_factor=" & opt.hsdFactor & ";hsd_cap=" & opt.hsdCap
@@ -3732,19 +3753,20 @@ Private Function Fix8ThinLayerChains(ByVal mode As String, ByVal targetGap As Do
     Dim upStalls As Long, loStalls As Long, beforeValue As Double, steps As Long, evaluatedSteps As Long
     Dim opt As Fix9ThinOptions, settings As String, stopReason As String
     Dim upExtraUsed As Boolean, loExtraUsed As Boolean, evaluated As Boolean, anyEvaluated As Boolean
-    Dim lowerExtraDone As Long, lowerRoundIndex As Long, lowerStepCap As Long, lowerStarted As Double, lowerReady As Boolean
+    Dim lowerExtraDone As Long, lowerRoundIndex As Long, lowerStepCap As Long, lowerStarted As Double, lowerReady As Boolean, davis As Boolean
     If mode <> "Fs" Or Not currentPairValid Or Not RBestLower.complete Or Not RBestUpper.complete Then Exit Function
     If Not Fix8ThinMode(mode, mask) Then Exit Function
-    uRounds = CLng(Fix8Number("ADAPT_THIN_UPPER_ROUNDS", 10, 0, 20))
-    lRounds = CLng(Fix8Number("ADAPT_THIN_LOWER_ROUNDS", 3, 0, 10))
+    davis = (RPX_AnalysisPolicy() = "DAVIS_EQUIVALENT")
+    uRounds = CLng(Fix8Number("ADAPT_THIN_UPPER_ROUNDS", IIf(davis, 12, 10), 0, 20))
+    lRounds = CLng(Fix8Number("ADAPT_THIN_LOWER_ROUNDS", 2, 0, 10))
     lStart = CLng(Fix8Number("ADAPT_THIN_LOWER_START", 2, 1, 20))
     uTheta = Fix8Number("ADAPT_THIN_UPPER_THETA", 0.8, 0.05, 1)
     lTheta = Fix8Number("ADAPT_THIN_LOWER_THETA", 0.9, 0.05, 1)
     uCap = CLng(Fix8Number("ADAPT_THIN_UPPER_CAP", 3500, 16, 50000))
     lCap = CLng(Fix8Number("ADAPT_THIN_LOWER_CAP", 6000, 16, 50000))
     If fix9ThinEarlyStartTaken Then
-        uTheta = Fix8Number("ADAPT_THIN_EARLY_UPPER_THETA", 0.95, 0.05, 1)
-        uCap = CLng(Fix8Number("ADAPT_THIN_EARLY_UPPER_CAP", 7000, 16, 50000))
+        uTheta = Fix8Number("ADAPT_THIN_EARLY_UPPER_THETA", IIf(davis, 0.85, 0.95), 0.05, 1)
+        uCap = CLng(Fix8Number("ADAPT_THIN_EARLY_UPPER_CAP", IIf(davis, 9000, 7000), 16, 50000))
     End If
     passes = CLng(Fix8Number("ADAPT_THIN_FLIP_PASSES", 5, 0, 5))
     Call Fix9ReadOptions(opt, settings)
