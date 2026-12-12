@@ -1173,6 +1173,7 @@ Public Function RPX_AccuracyDirectBound(ByVal factor As Double, ByVal mode As St
     Dim primalCallId As Long, primalStatus As Long, primalEquilibrate As Long, primalRole As String
     Dim primalAudited As Boolean, primalAuditPass As Boolean, primalEquality As Double, primalCone As Double, primalObjective As Double
     Dim beforeRepairReason As String, beforeRepairIterations As Long, repairedFloor() As Double
+    Dim fixedLoadSample As Double
     Dim recenterFirstCall As Long, candidateCallId As Long, endDetail As String
     Dim dualStatLog As Double, dualConeLog As Double, dualObjectiveLog As Double
     AccuracyDirectLastKind = "": AccuracyDirectLastAccepted = False
@@ -1225,6 +1226,10 @@ Public Function RPX_AccuracyDirectBound(ByVal factor As Double, ByVal mode As St
         dualFirstAttempted = True
         dualFirstSeconds = CDbl(RPX_Setting("ACCURACY_DLL_DUAL_SECONDS", 20))
         If Not RPX_SchurFinite(dualFirstSeconds) Or dualFirstSeconds <= 0# Or dualFirstSeconds > 600# Then err.Raise 5, "RPX_AccuracyNative", "INVALID_UPPER_DUAL_FIRST_SECONDS"
+        If RPX_ThinChainUpperActive And RPX_ThinChainBudgetActive And original.policy = "DAVIS_EQUIVALENT" Then
+            dualFirstSeconds = RPX_ThinSolveSeconds(seconds)
+            RPX_DiagEvent "thin_dual_first", "Fs=" & factor & ";budget=" & dualFirstSeconds
+        End If
         RPX_AssertInputs "direct_upper_dual_first"
         RPX_TestHook "direct_upper_dual_first"
         If AccuracyRecoverDualCore(original, factor, mode, dualFirstSeconds) Then
@@ -1281,14 +1286,17 @@ Public Function RPX_AccuracyDirectBound(ByVal factor As Double, ByVal mode As St
     End If
     If Not ok And mode = "lower" And RPX_ThinChainBudgetActive And Not RPX_ThinChainUpperActive Then
         remaining = seconds - (RPX_DiagClock() - started)
-        If remaining > 0.05 And primalEquality > 0.0000001 And primalCone <= 0.0000001 And primalObjective <= -1.000001 Then
+        ' The normalized equations may pass while equilibrium in physical
+        ' units fails. A fixed-load projection must pass BOTH audits again.
+        If remaining > 0.05 And (primalEquality > 0.0000001 Or (original.policy = "DAVIS_EQUIVALENT" And primalEquality > 0#)) And primalCone <= 0.0000001 And primalObjective <= -1.000001 Then
             ' An original LP candidate with a sufficient load multiplier and
             ' a small equality defect can use the existing stress-only repair.
             ' Keep the same Fs and load, and require both original q8 audits.
             beforeRepairReason = AccuracyNativeReason: beforeRepairIterations = AccuracyNativeIterations
             If DirectEqualityRepair(original, candidate, objective, raw, remaining) Then
                 measured = AccuracyNativeValue
-                ok = True: primalRole = "recovered_primal": primalAuditPass = True
+                If primalAuditPass And (primalStatus = 1 Or primalStatus = 4 Or primalStatus = 9) Then fixedLoadSample = -primalObjective
+                ok = True: primalRole = "fixed_load_projection": primalAuditPass = True
                 primalCallId = AccuracyNativeCallId: primalStatus = AccuracyNativeSolverStatus: primalEquilibrate = AccuracyNativeEquilibrate
                 primalEquality = AccuracyNativeEquality: primalCone = AccuracyNativeCone: primalObjective = objective
             Else
@@ -1496,6 +1504,9 @@ Restore:
             End If
         End If
     End If
+    ' Only the original LP load, unchanged by the stress projection, can
+    ' guide a later probe. Never interpolate an auxiliary objective.
+    If accepted And primalRole = "fixed_load_projection" And fixedLoadSample = -objective Then primalSample = fixedLoadSample
     RPX_AccuracyDirectBound = accepted
     Exit Function
 Rejected:
