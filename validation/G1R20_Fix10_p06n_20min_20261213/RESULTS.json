@@ -1,0 +1,4433 @@
+{
+  "case": "P06N",
+  "preset": "RPX_Speed2pctPreset",
+  "gap_target": 0.02,
+  "fs_tolerance": 0.0001,
+  "analysis_limit_seconds": 1200,
+  "prior_batch_analysis_seconds": 1457.297,
+  "baseline": {
+    "analysis_seconds": 1117.141,
+    "relative_gap": 0.019103088915323137,
+    "lower_fs": 0.6751321289062502,
+    "upper_fs": 0.6881536132812502,
+    "element_counts": [
+      1771.0,
+      2976.0
+    ],
+    "root_width": 9.37500000000036e-05,
+    "root_search_incomplete": false,
+    "witness_q": [
+      8,
+      8
+    ],
+    "status": "PASS_TARGET",
+    "input_sha256": "389bf6c3c29d49e509a1ea0f270ca0fae3594910da0cb8dd594edfea9cefec2b",
+    "independent_audit": {
+      "pass": true,
+      "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+      "results": [
+        {
+          "side": "lower",
+          "metadata": {
+            "nodes": 922,
+            "elements": 1771,
+            "q": 8,
+            "factor": 0.6751321289062502,
+            "fs": 0.6751321289062502,
+            "objective": 1.0000030000296818,
+            "native_audit": 2.2831312340926627e-09,
+            "scale": 20.0
+          },
+          "physical_audit": {
+            "pass": true,
+            "errors": {
+              "yield": 2.2831312396220937e-09,
+              "equilibrium": 2.0250467969162855e-13,
+              "internal_traction": 1.7763568394002505e-12,
+              "boundary_traction": 9.90596493721796e-13
+            },
+            "load": 1.0000030000296818,
+            "value": 1.0000030000296818
+          },
+          "raw_lower_errors": {
+            "yield": 4.5662624792441875e-08,
+            "equilibrium": 4.050093593832571e-12,
+            "internal_traction": 3.552713678800501e-11,
+            "boundary_traction": 1.981192987443592e-11
+          },
+          "raw_lower_pass": true,
+          "endpoint_direction_pass": true,
+          "material_areas": [
+            83.75,
+            11.600000000000005,
+            207.14999999999998
+          ],
+          "gravity_weight": 5747.499999999996,
+          "effective_vertical_load": 5747.500000000004,
+          "independent_body_max_error": 0.0,
+          "pore_pressure_on": false,
+          "pass": true
+        },
+        {
+          "side": "upper",
+          "metadata": {
+            "nodes": 1527,
+            "elements": 2976,
+            "q": 8,
+            "factor": 0.6881536132812502,
+            "fs": 0.6881536132812502,
+            "objective": 0.9999624782261843,
+            "native_audit": 6.937949292695548e-09,
+            "scale": 20.0
+          },
+          "physical_audit": {
+            "pass": true,
+            "errors": {
+              "flow": 6.937949292695544e-09,
+              "jump": 2.3214233040268292e-09,
+              "bonded_interface": 2.2296320034791176e-13,
+              "boundary": 3.0895913479788192e-12,
+              "work": 4.401701225731358e-11,
+              "objective": 0.0
+            },
+            "dissipation": 0.9999624782261843,
+            "work": [
+              0.0,
+              1.000000000044017
+            ],
+            "value": 0.9999624782261843
+          },
+          "raw_lower_errors": {},
+          "raw_lower_pass": true,
+          "endpoint_direction_pass": true,
+          "material_areas": [
+            83.75,
+            11.600000000000007,
+            207.15
+          ],
+          "gravity_weight": 5747.5,
+          "effective_vertical_load": 5747.499999999996,
+          "independent_body_max_error": 0.0,
+          "pore_pressure_on": false,
+          "pass": true
+        }
+      ]
+    },
+    "solve_count": 148,
+    "events": {
+      "order_cache_lookup": 2,
+      "accuracy_dll_call": 217,
+      "phi_zero_upper_optimum": 0,
+      "thin_native_search": 58,
+      "upper_scale_retry": 3,
+      "hsd_border_quality": 68,
+      "thin_dual_first": 0,
+      "thin_lower_direct_repair": 0,
+      "accuracy_dll_equality_direct": 0
+    },
+    "analysis_log_sha256": "84b4881128653ece64c3bb5f78371b093397dc0103840ad2747c7fbf2ab813a9",
+    "witness_sha256": {
+      "lower": "41814732fee97f6b5a2ece3b079962916b14580665820e0c913f2e773f173124",
+      "upper": "dd003bf4a8f0e7414a478ccaff599f2588c1a92cfce0d22e8f98539a872788fd"
+    },
+    "thin_steps": [
+      {
+        "side": "upper",
+        "round": 0,
+        "elements": 407,
+        "solves": 12,
+        "seconds": 22.3,
+        "a": 0.80367236328125,
+        "b": 0.80376611328125
+      },
+      {
+        "side": "upper",
+        "round": 1,
+        "elements": 425,
+        "solves": 12,
+        "seconds": 29.0,
+        "a": 0.76560986328125,
+        "b": 0.76570361328125
+      },
+      {
+        "side": "upper",
+        "round": 2,
+        "elements": 454,
+        "solves": 11,
+        "seconds": 25.9,
+        "a": 0.77789111328125,
+        "b": 0.77798486328125
+      },
+      {
+        "side": "lower",
+        "round": 0,
+        "elements": 407,
+        "solves": 11,
+        "seconds": 52.7,
+        "a": 0.58702587890625,
+        "b": 0.58711962890625
+      },
+      {
+        "side": "lower",
+        "round": 1,
+        "elements": 697,
+        "solves": 13,
+        "seconds": 35.6,
+        "a": 0.66802587890625,
+        "b": 0.66811962890625
+      },
+      {
+        "side": "upper",
+        "round": 3,
+        "elements": 510,
+        "solves": 12,
+        "seconds": 31.4,
+        "a": 0.71817236328125,
+        "b": 0.71826611328125
+      },
+      {
+        "side": "lower",
+        "round": 2,
+        "elements": 1771,
+        "solves": 12,
+        "seconds": 240.2,
+        "a": 0.67513212890625,
+        "b": 0.67519775390625
+      },
+      {
+        "side": "upper",
+        "round": 4,
+        "elements": 592,
+        "solves": 4,
+        "seconds": 18.6,
+        "a": 0.70898486328125,
+        "b": 0.70907861328125
+      },
+      {
+        "side": "upper",
+        "round": 5,
+        "elements": 722,
+        "solves": 4,
+        "seconds": 25.1,
+        "a": 0.70504736328125,
+        "b": 0.70514111328125
+      },
+      {
+        "side": "upper",
+        "round": 6,
+        "elements": 947,
+        "solves": 12,
+        "seconds": 108.1,
+        "a": 0.70018173828125,
+        "b": 0.70024736328125
+      },
+      {
+        "side": "upper",
+        "round": 7,
+        "elements": 1332,
+        "solves": 4,
+        "seconds": 54.9,
+        "a": 0.69452861328125,
+        "b": 0.69462236328125
+      },
+      {
+        "side": "upper",
+        "round": 8,
+        "elements": 1935,
+        "solves": 4,
+        "seconds": 90.0,
+        "a": 0.69143486328125,
+        "b": 0.69152861328125
+      },
+      {
+        "side": "upper",
+        "round": 9,
+        "elements": 2976,
+        "solves": 5,
+        "seconds": 298.5,
+        "a": 0.68805986328125,
+        "b": 0.68815361328125
+      }
+    ],
+    "grid_trials": [
+      {
+        "solve_id": 106,
+        "side": "lower",
+        "a": 0.66802587890625,
+        "trial": 0.67486962890625,
+        "b": 0.68002587890625,
+        "signed": false
+      },
+      {
+        "solve_id": 118,
+        "side": "upper",
+        "a": 0.70626611328125,
+        "trial": 0.70907861328125,
+        "b": 0.71826611328125,
+        "signed": true
+      },
+      {
+        "solve_id": 119,
+        "side": "upper",
+        "a": 0.70626611328125,
+        "trial": 0.70898486328125,
+        "b": 0.70907861328125,
+        "signed": true
+      },
+      {
+        "solve_id": 122,
+        "side": "upper",
+        "a": 0.69707861328125,
+        "trial": 0.70514111328125,
+        "b": 0.70907861328125,
+        "signed": true
+      },
+      {
+        "solve_id": 123,
+        "side": "upper",
+        "a": 0.69707861328125,
+        "trial": 0.70504736328125,
+        "b": 0.70514111328125,
+        "signed": true
+      },
+      {
+        "solve_id": 126,
+        "side": "upper",
+        "a": 0.69314111328125,
+        "trial": 0.70026611328125,
+        "b": 0.70514111328125,
+        "signed": false
+      },
+      {
+        "solve_id": 138,
+        "side": "upper",
+        "a": 0.68824736328125,
+        "trial": 0.69462236328125,
+        "b": 0.70024736328125,
+        "signed": true
+      },
+      {
+        "solve_id": 139,
+        "side": "upper",
+        "a": 0.68824736328125,
+        "trial": 0.69452861328125,
+        "b": 0.69462236328125,
+        "signed": true
+      },
+      {
+        "solve_id": 142,
+        "side": "upper",
+        "a": 0.68262236328125,
+        "trial": 0.69152861328125,
+        "b": 0.69462236328125,
+        "signed": true
+      },
+      {
+        "solve_id": 143,
+        "side": "upper",
+        "a": 0.68262236328125,
+        "trial": 0.69143486328125,
+        "b": 0.69152861328125,
+        "signed": true
+      },
+      {
+        "solve_id": 146,
+        "side": "upper",
+        "a": 0.67952861328125,
+        "trial": 0.68824736328125,
+        "b": 0.69152861328125,
+        "signed": true
+      },
+      {
+        "solve_id": 147,
+        "side": "upper",
+        "a": 0.67952861328125,
+        "trial": 0.68815361328125,
+        "b": 0.68824736328125,
+        "signed": true
+      },
+      {
+        "solve_id": 148,
+        "side": "upper",
+        "a": 0.67952861328125,
+        "trial": 0.68805986328125,
+        "b": 0.68815361328125,
+        "signed": true
+      }
+    ],
+    "total_worker_seconds": 1142.801,
+    "other_excel_processes_at_start": 0,
+    "workbook_sha256": "cf61146c8deb05815765e71b63aa68b0afe3975249ac274687f55745a1362e87",
+    "dll_sha256": "66da1a21be43cd2b3a3bfbaa9d13aad5fb1fd1960e1bf2507cc4e1cfa9ebe70b",
+    "runner_wall_seconds": 1145.809,
+    "fixed_load_projections": [],
+    "dual_first_signs": []
+  },
+  "candidate": {
+    "analysis_seconds": 962.781,
+    "relative_gap": 0.019099183793666482,
+    "lower_fs": 0.6751347656250002,
+    "upper_fs": 0.6881536132812502,
+    "element_counts": [
+      1771.0,
+      2976.0
+    ],
+    "root_width": 9.37500000000036e-05,
+    "root_search_incomplete": false,
+    "witness_q": [
+      8,
+      8
+    ],
+    "status": "PASS_TARGET",
+    "input_sha256": "389bf6c3c29d49e509a1ea0f270ca0fae3594910da0cb8dd594edfea9cefec2b",
+    "independent_audit": {
+      "pass": true,
+      "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+      "results": [
+        {
+          "side": "lower",
+          "metadata": {
+            "nodes": 922,
+            "elements": 1771,
+            "q": 8,
+            "factor": 0.6751347656250002,
+            "fs": 0.6751347656250002,
+            "objective": 1.0000030000029823,
+            "native_audit": 2.9460803636590684e-09,
+            "scale": 20.0
+          },
+          "physical_audit": {
+            "pass": true,
+            "errors": {
+              "yield": 2.9460803796510504e-09,
+              "equilibrium": 2.2737367544323206e-13,
+              "internal_traction": 6.2645999499011396e-12,
+              "boundary_traction": 3.5149105848120143e-12
+            },
+            "load": 1.0000030000029823,
+            "value": 1.0000030000029823
+          },
+          "raw_lower_errors": {
+            "yield": 5.892160759302101e-08,
+            "equilibrium": 4.547473508864641e-12,
+            "internal_traction": 1.252919989980228e-10,
+            "boundary_traction": 7.029821169624029e-11
+          },
+          "raw_lower_pass": true,
+          "endpoint_direction_pass": true,
+          "material_areas": [
+            83.75,
+            11.600000000000005,
+            207.14999999999998
+          ],
+          "gravity_weight": 5747.499999999996,
+          "effective_vertical_load": 5747.500000000004,
+          "independent_body_max_error": 0.0,
+          "pore_pressure_on": false,
+          "pass": true
+        },
+        {
+          "side": "upper",
+          "metadata": {
+            "nodes": 1527,
+            "elements": 2976,
+            "q": 8,
+            "factor": 0.6881536132812502,
+            "fs": 0.6881536132812502,
+            "objective": 0.9999624782261843,
+            "native_audit": 6.937949292695548e-09,
+            "scale": 20.0
+          },
+          "physical_audit": {
+            "pass": true,
+            "errors": {
+              "flow": 6.937949292695544e-09,
+              "jump": 2.3214233040268292e-09,
+              "bonded_interface": 2.2296320034791176e-13,
+              "boundary": 3.0895913479788192e-12,
+              "work": 4.401701225731358e-11,
+              "objective": 0.0
+            },
+            "dissipation": 0.9999624782261843,
+            "work": [
+              0.0,
+              1.000000000044017
+            ],
+            "value": 0.9999624782261843
+          },
+          "raw_lower_errors": {},
+          "raw_lower_pass": true,
+          "endpoint_direction_pass": true,
+          "material_areas": [
+            83.75,
+            11.600000000000007,
+            207.15
+          ],
+          "gravity_weight": 5747.5,
+          "effective_vertical_load": 5747.499999999996,
+          "independent_body_max_error": 0.0,
+          "pore_pressure_on": false,
+          "pass": true
+        }
+      ]
+    },
+    "solve_count": 116,
+    "events": {
+      "order_cache_lookup": 1,
+      "accuracy_dll_call": 177,
+      "phi_zero_upper_optimum": 0,
+      "thin_native_search": 14,
+      "upper_scale_retry": 2,
+      "hsd_border_quality": 36,
+      "thin_dual_first": 1,
+      "thin_lower_direct_repair": 2,
+      "accuracy_dll_equality_direct": 2
+    },
+    "analysis_log_sha256": "4f1bb66968c42e56828eb85454b8cb26664660ddc493c71ddf83b34c02166cd0",
+    "witness_sha256": {
+      "lower": "58ff4d2fcd132bf0d8ffc44822ffdfe17983d0590a6b1df984d6ab60e04088df",
+      "upper": "dd003bf4a8f0e7414a478ccaff599f2588c1a92cfce0d22e8f98539a872788fd"
+    },
+    "thin_steps": [
+      {
+        "side": "upper",
+        "round": 0,
+        "elements": 407,
+        "solves": 7,
+        "seconds": 14.1,
+        "a": 0.80367236328125,
+        "b": 0.80376611328125
+      },
+      {
+        "side": "upper",
+        "round": 1,
+        "elements": 425,
+        "solves": 7,
+        "seconds": 19.1,
+        "a": 0.76560986328125,
+        "b": 0.76570361328125
+      },
+      {
+        "side": "upper",
+        "round": 2,
+        "elements": 454,
+        "solves": 6,
+        "seconds": 19.2,
+        "a": 0.77789111328125,
+        "b": 0.77798486328125
+      },
+      {
+        "side": "lower",
+        "round": 0,
+        "elements": 407,
+        "solves": 7,
+        "seconds": 8.9,
+        "a": 0.58702587890625,
+        "b": 0.58711962890625
+      },
+      {
+        "side": "lower",
+        "round": 1,
+        "elements": 697,
+        "solves": 8,
+        "seconds": 22.2,
+        "a": 0.66802587890625,
+        "b": 0.66811962890625
+      },
+      {
+        "side": "upper",
+        "round": 3,
+        "elements": 510,
+        "solves": 7,
+        "seconds": 21.1,
+        "a": 0.71817236328125,
+        "b": 0.71826611328125
+      },
+      {
+        "side": "lower",
+        "round": 2,
+        "elements": 1771,
+        "solves": 10,
+        "seconds": 224.9,
+        "a": 0.675134765625,
+        "b": 0.67521240234375
+      },
+      {
+        "side": "upper",
+        "round": 4,
+        "elements": 592,
+        "solves": 4,
+        "seconds": 20.0,
+        "a": 0.70898486328125,
+        "b": 0.70907861328125
+      },
+      {
+        "side": "upper",
+        "round": 5,
+        "elements": 722,
+        "solves": 4,
+        "seconds": 27.5,
+        "a": 0.70504736328125,
+        "b": 0.70514111328125
+      },
+      {
+        "side": "upper",
+        "round": 6,
+        "elements": 947,
+        "solves": 11,
+        "seconds": 104.0,
+        "a": 0.70018173828125,
+        "b": 0.70024736328125
+      },
+      {
+        "side": "upper",
+        "round": 7,
+        "elements": 1332,
+        "solves": 4,
+        "seconds": 59.9,
+        "a": 0.69452861328125,
+        "b": 0.69462236328125
+      },
+      {
+        "side": "upper",
+        "round": 8,
+        "elements": 1935,
+        "solves": 4,
+        "seconds": 97.2,
+        "a": 0.69143486328125,
+        "b": 0.69152861328125
+      },
+      {
+        "side": "upper",
+        "round": 9,
+        "elements": 2976,
+        "solves": 5,
+        "seconds": 225.9,
+        "a": 0.68805986328125,
+        "b": 0.68815361328125
+      }
+    ],
+    "grid_trials": [
+      {
+        "solve_id": 38,
+        "side": "upper",
+        "a": 0.79814111328125,
+        "trial": 0.80367236328125,
+        "b": 0.81014111328125,
+        "signed": true
+      },
+      {
+        "solve_id": 39,
+        "side": "upper",
+        "a": 0.80367236328125,
+        "trial": 0.80376611328125,
+        "b": 0.81014111328125,
+        "signed": true
+      },
+      {
+        "solve_id": 45,
+        "side": "upper",
+        "a": 0.75576611328125,
+        "trial": 0.76560986328125,
+        "b": 0.76776611328125,
+        "signed": true
+      },
+      {
+        "solve_id": 46,
+        "side": "upper",
+        "a": 0.76560986328125,
+        "trial": 0.76570361328125,
+        "b": 0.76776611328125,
+        "signed": true
+      },
+      {
+        "solve_id": 51,
+        "side": "upper",
+        "a": 0.77770361328125,
+        "trial": 0.77798486328125,
+        "b": 0.78970361328125,
+        "signed": true
+      },
+      {
+        "solve_id": 52,
+        "side": "upper",
+        "a": 0.77770361328125,
+        "trial": 0.77789111328125,
+        "b": 0.77798486328125,
+        "signed": true
+      },
+      {
+        "solve_id": 57,
+        "side": "lower",
+        "a": 0.58411962890625,
+        "trial": 0.58721337890625,
+        "b": 0.59611962890625,
+        "signed": true
+      },
+      {
+        "solve_id": 58,
+        "side": "lower",
+        "a": 0.58411962890625,
+        "trial": 0.58711962890625,
+        "b": 0.58721337890625,
+        "signed": true
+      },
+      {
+        "solve_id": 59,
+        "side": "lower",
+        "a": 0.58411962890625,
+        "trial": 0.58702587890625,
+        "b": 0.58711962890625,
+        "signed": true
+      },
+      {
+        "solve_id": 66,
+        "side": "lower",
+        "a": 0.65902587890625,
+        "trial": 0.66802587890625,
+        "b": 0.67102587890625,
+        "signed": true
+      },
+      {
+        "solve_id": 67,
+        "side": "lower",
+        "a": 0.66802587890625,
+        "trial": 0.66811962890625,
+        "b": 0.67102587890625,
+        "signed": true
+      },
+      {
+        "solve_id": 73,
+        "side": "upper",
+        "a": 0.71798486328125,
+        "trial": 0.71826611328125,
+        "b": 0.72998486328125,
+        "signed": true
+      },
+      {
+        "solve_id": 74,
+        "side": "upper",
+        "a": 0.71798486328125,
+        "trial": 0.71817236328125,
+        "b": 0.71826611328125,
+        "signed": true
+      },
+      {
+        "solve_id": 77,
+        "side": "lower",
+        "a": 0.66802587890625,
+        "trial": 0.67486962890625,
+        "b": 0.68002587890625,
+        "signed": true
+      },
+      {
+        "solve_id": 78,
+        "side": "lower",
+        "a": 0.67486962890625,
+        "trial": 0.67505712890625,
+        "b": 0.68002587890625,
+        "signed": true
+      },
+      {
+        "solve_id": 87,
+        "side": "upper",
+        "a": 0.70626611328125,
+        "trial": 0.70907861328125,
+        "b": 0.71826611328125,
+        "signed": true
+      },
+      {
+        "solve_id": 88,
+        "side": "upper",
+        "a": 0.70626611328125,
+        "trial": 0.70898486328125,
+        "b": 0.70907861328125,
+        "signed": true
+      },
+      {
+        "solve_id": 91,
+        "side": "upper",
+        "a": 0.69707861328125,
+        "trial": 0.70514111328125,
+        "b": 0.70907861328125,
+        "signed": true
+      },
+      {
+        "solve_id": 92,
+        "side": "upper",
+        "a": 0.69707861328125,
+        "trial": 0.70504736328125,
+        "b": 0.70514111328125,
+        "signed": true
+      },
+      {
+        "solve_id": 95,
+        "side": "upper",
+        "a": 0.69314111328125,
+        "trial": 0.70026611328125,
+        "b": 0.70514111328125,
+        "signed": false
+      },
+      {
+        "solve_id": 106,
+        "side": "upper",
+        "a": 0.68824736328125,
+        "trial": 0.69462236328125,
+        "b": 0.70024736328125,
+        "signed": true
+      },
+      {
+        "solve_id": 107,
+        "side": "upper",
+        "a": 0.68824736328125,
+        "trial": 0.69452861328125,
+        "b": 0.69462236328125,
+        "signed": true
+      },
+      {
+        "solve_id": 110,
+        "side": "upper",
+        "a": 0.68262236328125,
+        "trial": 0.69152861328125,
+        "b": 0.69462236328125,
+        "signed": true
+      },
+      {
+        "solve_id": 111,
+        "side": "upper",
+        "a": 0.68262236328125,
+        "trial": 0.69143486328125,
+        "b": 0.69152861328125,
+        "signed": true
+      },
+      {
+        "solve_id": 114,
+        "side": "upper",
+        "a": 0.67952861328125,
+        "trial": 0.68824736328125,
+        "b": 0.69152861328125,
+        "signed": true
+      },
+      {
+        "solve_id": 115,
+        "side": "upper",
+        "a": 0.67952861328125,
+        "trial": 0.68815361328125,
+        "b": 0.68824736328125,
+        "signed": true
+      },
+      {
+        "solve_id": 116,
+        "side": "upper",
+        "a": 0.67952861328125,
+        "trial": 0.68805986328125,
+        "b": 0.68815361328125,
+        "signed": true
+      }
+    ],
+    "total_worker_seconds": 985.247,
+    "other_excel_processes_at_start": 0,
+    "workbook_sha256": "089af0ff29ce5b8456b7d0696bd5edde41b533a23e613f1783bab7224cdd56c9",
+    "dll_sha256": "66da1a21be43cd2b3a3bfbaa9d13aad5fb1fd1960e1bf2507cc4e1cfa9ebe70b",
+    "runner_wall_seconds": 990.694,
+    "fixed_load_projections": [
+      0.57211962890625,
+      0.67486962890625
+    ],
+    "dual_first_signs": [
+      0.68805986328125
+    ]
+  },
+  "parallel": {
+    "D01A": {
+      "previous": {
+        "analysis_seconds": 97.547,
+        "relative_gap": 0.000145669552006916,
+        "lower_fs": 0.57733154296875,
+        "upper_fs": 0.5774156487217974
+      },
+      "analysis_seconds": 100.75,
+      "relative_gap": 0.000145669552006916,
+      "lower_fs": 0.57733154296875,
+      "upper_fs": 0.5774156487217974,
+      "element_counts": [
+        369.0,
+        8.0
+      ],
+      "root_width": 6.25054072460607e-05,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "9b5f09ac4771f128febd047d5ade57eb40d97f171ce568265e9d3113f31f9197",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 214,
+              "elements": 369,
+              "q": 8,
+              "factor": 0.57733154296875,
+              "fs": 0.57733154296875,
+              "objective": 1.000003,
+              "native_audit": 8.755397061920701e-09,
+              "scale": 1.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 8.755397061920703e-09,
+                "equilibrium": 1.5642669382032182e-09,
+                "internal_traction": 2.3052892927921675e-09,
+                "boundary_traction": 1.869308325584989e-09
+              },
+              "load": 1.000003,
+              "value": 1.000003
+            },
+            "raw_lower_errors": {
+              "yield": 8.755397061920703e-09,
+              "equilibrium": 1.5642669382032182e-09,
+              "internal_traction": 2.3052892927921675e-09,
+              "boundary_traction": 1.869308325584989e-09
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3160.0,
+            "effective_vertical_load": 3160.0000000000014,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 8,
+              "elements": 8,
+              "q": 8,
+              "factor": 0.5774156487217974,
+              "fs": 0.5774156487217974,
+              "objective": 0.0,
+              "native_audit": 4.5592911909199645e-08,
+              "scale": 1.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 0.0,
+                "jump": 0.0,
+                "boundary": 4.5592911909199645e-08,
+                "work": 1.2786927072738763e-10,
+                "objective": 0.0
+              },
+              "dissipation": 0.0,
+              "work": [
+                0.0,
+                1.0000000001278693
+              ],
+              "value": 0.0
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3160.0,
+            "effective_vertical_load": 3160.0,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 40,
+      "events": {
+        "order_cache_lookup": 2,
+        "accuracy_dll_call": 54,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 0,
+        "upper_scale_retry": 1,
+        "hsd_border_quality": 116
+      },
+      "analysis_log_sha256": "5def546fbdb1a7bb0e0d79bed3568bbb96addaafc2930a19af678e099da022c6",
+      "witness_sha256": {
+        "lower": "3c0d8f1d78e42afafdc19c7676368f92b13bb16078f2c33800d1876f2acbc102",
+        "upper": "c3f7348e9917a4a5090dbcdddcc0cdfc8857a0b3a0b3a26e447af45a9477eba0"
+      }
+    },
+    "D02A": {
+      "previous": {
+        "analysis_seconds": 48.75,
+        "relative_gap": 3.4300446063679415e-05,
+        "lower_fs": 1.5,
+        "upper_fs": 1.500051451551501
+      },
+      "analysis_seconds": 44.985,
+      "relative_gap": 3.4300446063679415e-05,
+      "lower_fs": 1.5,
+      "upper_fs": 1.500051451551501,
+      "element_counts": [
+        360.0,
+        8.0
+      ],
+      "root_width": 0.000125004162500053,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "97c4f88a81575120452a427fdc80621a630a0abf4f09d5da119b3a64f6512a5b",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 213,
+              "elements": 360,
+              "q": 8,
+              "factor": 1.5,
+              "fs": 1.5,
+              "objective": 1.000003,
+              "native_audit": 6.452740971760185e-08,
+              "scale": 1.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 6.452741274642904e-08,
+                "equilibrium": 4.773035300331685e-10,
+                "internal_traction": 1.322644216372737e-10,
+                "boundary_traction": 1.894008866849724e-10
+              },
+              "load": 1.000003,
+              "value": 1.000003
+            },
+            "raw_lower_errors": {
+              "yield": 6.452741274642904e-08,
+              "equilibrium": 4.773035300331685e-10,
+              "internal_traction": 1.322644216372737e-10,
+              "boundary_traction": 1.894008866849724e-10
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              1400.0
+            ],
+            "gravity_weight": 28000.000000000004,
+            "effective_vertical_load": 27999.999999999985,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 8,
+              "elements": 8,
+              "q": 8,
+              "factor": 1.500051451551501,
+              "fs": 1.500051451551501,
+              "objective": 0.0,
+              "native_audit": 4.063416270128073e-13,
+              "scale": 1.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 0.0,
+                "jump": 0.0,
+                "boundary": 5.513004240158434e-20,
+                "work": 3.126388037344441e-13,
+                "objective": 0.0
+              },
+              "dissipation": 0.0,
+              "work": [
+                0.0,
+                0.9999999999996874
+              ],
+              "value": 0.0
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              1400.0
+            ],
+            "gravity_weight": 28000.0,
+            "effective_vertical_load": 28000.0,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 37,
+      "events": {
+        "order_cache_lookup": 1,
+        "accuracy_dll_call": 48,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 0,
+        "upper_scale_retry": 0,
+        "hsd_border_quality": 58
+      },
+      "analysis_log_sha256": "82fbe46d778d64fecacfb17babd4ac61bff80ba8cba710e7f1ab6163a53eb3db",
+      "witness_sha256": {
+        "lower": "4682bdb48eebfa446a966d82221a32312a56e61ea333040f73608323cfc5f73f",
+        "upper": "ce72594be0035fc929ffd5b2321db4862b06c10973882fbe0a2b65f6dc39c152"
+      }
+    },
+    "D03N": {
+      "previous": {
+        "analysis_seconds": 61.938,
+        "relative_gap": 0.0001043012973752787,
+        "lower_fs": 1.11798095703125,
+        "upper_fs": 1.11809756997695
+      },
+      "analysis_seconds": 68.391,
+      "relative_gap": 0.0001043012973752787,
+      "lower_fs": 1.11798095703125,
+      "upper_fs": 1.11809756997695,
+      "element_counts": [
+        360.0,
+        8.0
+      ],
+      "root_width": 0.0001220703125,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "ec20faf54cbbf37b5410af6b467f9243ad08b6356fc7332dd6e53b493310bb59",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 213,
+              "elements": 360,
+              "q": 8,
+              "factor": 1.11798095703125,
+              "fs": 1.11798095703125,
+              "objective": 1.000003,
+              "native_audit": 1.664501869669266e-13,
+              "scale": 1.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 1.3938434579400382e-15,
+                "equilibrium": 1.5720758028692217e-13,
+                "internal_traction": 1.1368683772161603e-13,
+                "boundary_traction": 9.23609278976171e-15
+              },
+              "load": 1.000003,
+              "value": 1.000003
+            },
+            "raw_lower_errors": {
+              "yield": 1.3938434579400382e-15,
+              "equilibrium": 1.5720758028692217e-13,
+              "internal_traction": 1.1368683772161603e-13,
+              "boundary_traction": 9.23609278976171e-15
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              1400.0
+            ],
+            "gravity_weight": 28000.000000000004,
+            "effective_vertical_load": 27999.999999999985,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 8,
+              "elements": 8,
+              "q": 8,
+              "factor": 1.11809756997695,
+              "fs": 1.11809756997695,
+              "objective": 0.0,
+              "native_audit": 2.8044233602031454e-13,
+              "scale": 1.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 0.0,
+                "jump": 0.0,
+                "boundary": 5.190269564102083e-22,
+                "work": 1.865174681370263e-13,
+                "objective": 0.0
+              },
+              "dissipation": 0.0,
+              "work": [
+                0.0,
+                1.0000000000001865
+              ],
+              "value": 0.0
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              1400.0
+            ],
+            "gravity_weight": 28000.0,
+            "effective_vertical_load": 28000.0,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 47,
+      "events": {
+        "order_cache_lookup": 1,
+        "accuracy_dll_call": 71,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 0,
+        "upper_scale_retry": 0,
+        "hsd_border_quality": 60
+      },
+      "analysis_log_sha256": "d5a1c11f588f66ba31553aaf8ae1ad0a4b720f887359e0af24b7defcdcbdecc4",
+      "witness_sha256": {
+        "lower": "a59be983abce27e14818040ba66f89c1755dc3ff1233fc23fdfd076fd0716c30",
+        "upper": "f60b88c953d42df38e6212d6ebfb657c6cd8de43087b05eb65fb885c77adff3b"
+      }
+    },
+    "D04A": {
+      "previous": {
+        "analysis_seconds": 98.422,
+        "relative_gap": 0.015399688615914826,
+        "lower_fs": 1.3012946605682374,
+        "upper_fs": 1.321489691734314
+      },
+      "analysis_seconds": 105.235,
+      "relative_gap": 0.015399688615914826,
+      "lower_fs": 1.3012946605682374,
+      "upper_fs": 1.321489691734314,
+      "element_counts": [
+        355.0,
+        355.0
+      ],
+      "root_width": 0.00012438297271733,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "0ad45375992deed59e62a4261f551c18d6a3a4a0a026abb70070fa2b15b4af82",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 207,
+              "elements": 355,
+              "q": 8,
+              "factor": 1.3012946605682374,
+              "fs": 1.3012946605682374,
+              "objective": 1.0000795764885275,
+              "native_audit": 3.118061364659752e-11,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 0.0,
+                "equilibrium": 2.7532420787679257e-12,
+                "internal_traction": 3.118016955738767e-11,
+                "boundary_traction": 1.2103463363983264e-12
+              },
+              "load": 1.0000795764885275,
+              "value": 1.0000795764885275
+            },
+            "raw_lower_errors": {
+              "yield": 0.0,
+              "equilibrium": 2.7532420787679257e-11,
+              "internal_traction": 3.118016955738767e-10,
+              "boundary_traction": 1.2103463363983263e-11
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3160.0,
+            "effective_vertical_load": 3159.999999999999,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 207,
+              "elements": 355,
+              "q": 8,
+              "factor": 1.321489691734314,
+              "fs": 1.321489691734314,
+              "objective": 0.9999439747778165,
+              "native_audit": 7.801673756374952e-10,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 7.801673756374934e-10,
+                "jump": 5.853194934721284e-10,
+                "boundary": 2.8790257072923173e-12,
+                "work": 5.370148770111882e-12,
+                "objective": 6.661338147750939e-16
+              },
+              "dissipation": 0.9999439747778158,
+              "work": [
+                0.0,
+                1.0000000000053701
+              ],
+              "value": 0.9999439747778158
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3160.0,
+            "effective_vertical_load": 3159.999999999999,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 57,
+      "events": {
+        "order_cache_lookup": 0,
+        "accuracy_dll_call": 83,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 0,
+        "upper_scale_retry": 4,
+        "hsd_border_quality": 0
+      },
+      "analysis_log_sha256": "5dabbd88f7613bf9a73c2de7ea8cd5f361032b00f498bc151dababfc7cbe97db",
+      "witness_sha256": {
+        "lower": "5d51a24cf43a25b82e7fb738afced8b2c1cd70f22e42d9d8efe2ef6d742567d2",
+        "upper": "d20ff373fc1b4a6d6a6ab62418d799c7bc53fbab0d4de4edbc569a47b25cbf01"
+      }
+    },
+    "D05A": {
+      "previous": {
+        "analysis_seconds": 150.438,
+        "relative_gap": 0.01439380893895476,
+        "lower_fs": 1.3014190435409547,
+        "upper_fs": 1.3202872130164294
+      },
+      "analysis_seconds": 176.531,
+      "relative_gap": 0.01439380893895476,
+      "lower_fs": 1.3014190435409547,
+      "upper_fs": 1.3202872130164294,
+      "element_counts": [
+        355.0,
+        355.0
+      ],
+      "root_width": 0.00012438297271733,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "b9c7b2b34a74889f0274f220b1895405acd68409f8df3b13571d5f62f27fa7e2",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 207,
+              "elements": 355,
+              "q": 8,
+              "factor": 1.3014190435409547,
+              "fs": 1.3014190435409547,
+              "objective": 1.000157651537321,
+              "native_audit": 8.353631237329984e-10,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 0.0,
+                "equilibrium": 8.353631232929648e-10,
+                "internal_traction": 8.601408474362415e-11,
+                "boundary_traction": 1.348312618183534e-13
+              },
+              "load": 1.000157651537321,
+              "value": 1.000157651537321
+            },
+            "raw_lower_errors": {
+              "yield": 0.0,
+              "equilibrium": 8.353631232929648e-09,
+              "internal_traction": 8.601408474362415e-10,
+              "boundary_traction": 1.348312618183534e-12
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158000000.0
+            ],
+            "gravity_weight": 3160000.0,
+            "effective_vertical_load": 3159999.999999999,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 207,
+              "elements": 355,
+              "q": 8,
+              "factor": 1.3202872130164294,
+              "fs": 1.3202872130164294,
+              "objective": 0.9999964475594935,
+              "native_audit": 5.982062944998034e-08,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 0.0,
+                "jump": 0.0,
+                "boundary": 1.3817030297183067e-12,
+                "work": 5.982062967202495e-08,
+                "objective": 3.3306690738754696e-16
+              },
+              "dissipation": 0.9999964475594938,
+              "work": [
+                0.0,
+                0.9999999401793703
+              ],
+              "value": 0.9999964475594938
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158000000.0
+            ],
+            "gravity_weight": 3160000.0,
+            "effective_vertical_load": 3159999.999999999,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 43,
+      "events": {
+        "order_cache_lookup": 5,
+        "accuracy_dll_call": 83,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 0,
+        "upper_scale_retry": 14,
+        "hsd_border_quality": 0
+      },
+      "analysis_log_sha256": "82e9a98fd93062a7cd76552df087bb2c4bb243f0854cc4d200cd4ffd8d074ef4",
+      "witness_sha256": {
+        "lower": "136903f8ad1c3e85cbf8f465d1c733418f3067910f826ce3879bec4f52b3e1fb",
+        "upper": "1c72acf4473477cd085ca2885affd74d5bd51b634b0e1ec7c16f5043b30f32ad"
+      }
+    },
+    "D06A": {
+      "previous": {
+        "analysis_seconds": 121.078,
+        "relative_gap": 0.015399688615914826,
+        "lower_fs": 1.3012946605682374,
+        "upper_fs": 1.321489691734314
+      },
+      "analysis_seconds": 131.703,
+      "relative_gap": 0.015399688615914826,
+      "lower_fs": 1.3012946605682374,
+      "upper_fs": 1.321489691734314,
+      "element_counts": [
+        355.0,
+        355.0
+      ],
+      "root_width": 0.00012438297271733,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "a83db7c48b2ded624b6ec68bbd68a314127bc09c33e562fe1eade9269f030069",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 207,
+              "elements": 355,
+              "q": 8,
+              "factor": 1.3012946605682374,
+              "fs": 1.3012946605682374,
+              "objective": 1.0000123885494452,
+              "native_audit": 9.763680662577823e-11,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 0.0,
+                "equilibrium": 9.764655750643669e-11,
+                "internal_traction": 7.863654172268753e-11,
+                "boundary_traction": 6.781242234410456e-13
+              },
+              "load": 1.0000123885494452,
+              "value": 1.0000123885494452
+            },
+            "raw_lower_errors": {
+              "yield": 0.0,
+              "equilibrium": 9.76465575064367e-10,
+              "internal_traction": 7.863654172268753e-10,
+              "boundary_traction": 6.781242234410456e-12
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3160.0,
+            "effective_vertical_load": 3159.9999999999995,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 207,
+              "elements": 355,
+              "q": 8,
+              "factor": 1.321489691734314,
+              "fs": 1.321489691734314,
+              "objective": 0.9999885428525903,
+              "native_audit": 7.086883684844473e-11,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 7.086883684845041e-11,
+                "jump": 2.8670966896073615e-11,
+                "boundary": 1.2627380249391855e-12,
+                "work": 8.008038676621254e-13,
+                "objective": 3.3306690738754696e-16
+              },
+              "dissipation": 0.9999885428525906,
+              "work": [
+                0.0,
+                0.9999999999991992
+              ],
+              "value": 0.9999885428525906
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3160.0,
+            "effective_vertical_load": 3159.9999999999995,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 57,
+      "events": {
+        "order_cache_lookup": 2,
+        "accuracy_dll_call": 84,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 0,
+        "upper_scale_retry": 4,
+        "hsd_border_quality": 0
+      },
+      "analysis_log_sha256": "c2c2372534bb0db10926fe70d0aba2609b7c2eb711d438f8d24724fdf2cf5ac7",
+      "witness_sha256": {
+        "lower": "24ae5996cfc3c0be5d2cdf978ca0ba9852f2a9a15aae4e108ba65939138dacdc",
+        "upper": "78a4d8fbfc95e20e566de2f21521ca823c159f698fb46bb032c517e62dc00312"
+      }
+    },
+    "D07A": {
+      "previous": {
+        "analysis_seconds": 122.0,
+        "relative_gap": 0.012727399313428634,
+        "lower_fs": 1.2643861770629883,
+        "upper_fs": 1.2805815875530242
+      },
+      "analysis_seconds": 134.859,
+      "relative_gap": 0.012727399313428634,
+      "lower_fs": 1.2643861770629883,
+      "upper_fs": 1.2805815875530242,
+      "element_counts": [
+        355.0,
+        355.0
+      ],
+      "root_width": 0.000120878219604492,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "d127e3e92f7ab9ac07f8a4d0e42a96e5ae531ac67c55c297b7753eccdf6492b3",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 207,
+              "elements": 355,
+              "q": 8,
+              "factor": 1.2643861770629883,
+              "fs": 1.2643861770629883,
+              "objective": 1.0000080314833817,
+              "native_audit": 6.80446662557066e-10,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 0.0,
+                "equilibrium": 6.804405927596235e-10,
+                "boundary_traction": 3.106404022901188e-12,
+                "internal_traction": 1.301763141725587e-10
+              },
+              "load": 1.0000080314833817,
+              "value": 1.0000080314833817
+            },
+            "raw_lower_errors": {
+              "yield": 0.0,
+              "equilibrium": 6.8044059275962354e-09,
+              "boundary_traction": 3.106404022901188e-11,
+              "internal_traction": 1.301763141725587e-09
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3160.0000000000005,
+            "effective_vertical_load": 3159.999999999999,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 207,
+              "elements": 355,
+              "q": 8,
+              "factor": 1.2805815875530242,
+              "fs": 1.2805815875530242,
+              "objective": 0.9998837599335042,
+              "native_audit": 8.545287124178508e-10,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 8.545287124119613e-10,
+                "boundary": 1.0597735919706803e-12,
+                "jump": 5.124908032728626e-10,
+                "work": 3.120836922221315e-13,
+                "objective": 3.3306690738754696e-16
+              },
+              "dissipation": 0.9998837599335045,
+              "work": [
+                0.0,
+                0.9999999999996879
+              ],
+              "value": 0.9998837599335045
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3160.0000000000005,
+            "effective_vertical_load": 3159.999999999999,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 57,
+      "events": {
+        "order_cache_lookup": 2,
+        "accuracy_dll_call": 88,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 0,
+        "upper_scale_retry": 7,
+        "hsd_border_quality": 0
+      },
+      "analysis_log_sha256": "d3f654d997887b25c47413a90a179c72a82a22863cb5c2145065140918d9f66a",
+      "witness_sha256": {
+        "lower": "bb71995d6ef208df556b89f34b0a679cc7027b972c160c1d32e9920dfbd12a28",
+        "upper": "df32c23830d6073e4a69ce20c42f1b9f5e3c7ab13e9daff47ef41e1fb0467b3b"
+      }
+    },
+    "D08A": {
+      "previous": {
+        "analysis_seconds": 286.047,
+        "relative_gap": 0.01870451119567186,
+        "lower_fs": 1.3014545850036665,
+        "upper_fs": 1.3260274687490892
+      },
+      "analysis_seconds": 326.953,
+      "relative_gap": 0.01870451119567186,
+      "lower_fs": 1.3014545850036665,
+      "upper_fs": 1.3260274687490892,
+      "element_counts": [
+        429.0,
+        429.0
+      ],
+      "root_width": 0.000130965675925854,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "c3650aff7307ff93f79dfdf7af70ba63892b8e15c098178c71614fcbbf216b08",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 244,
+              "elements": 429,
+              "q": 8,
+              "factor": 1.3014545850036665,
+              "fs": 1.3014545850036665,
+              "objective": 1.0001421178436094,
+              "native_audit": 5.480850699506046e-10,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 0.0,
+                "equilibrium": 5.480895737264291e-10,
+                "internal_traction": 2.783899777369925e-10,
+                "boundary_traction": 7.288455398530116e-12
+              },
+              "load": 1.0001421178436094,
+              "value": 1.0001421178436094
+            },
+            "raw_lower_errors": {
+              "yield": 0.0,
+              "equilibrium": 5.480895737264291e-09,
+              "internal_traction": 2.7838997773699248e-09,
+              "boundary_traction": 7.288455398530116e-11
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3159.9999999999995,
+            "effective_vertical_load": 2571.4000000000005,
+            "independent_body_max_error": 1.421467185911946e-14,
+            "pore_pressure_on": true,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 244,
+              "elements": 429,
+              "q": 8,
+              "factor": 1.3260274687490892,
+              "fs": 1.3260274687490892,
+              "objective": 0.9998716448129228,
+              "native_audit": 2.937615810520889e-10,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 2.9376158105208883e-10,
+                "jump": 2.7416695111684815e-10,
+                "boundary": 4.635304119656372e-13,
+                "work": 1.8851586958135158e-13,
+                "objective": 1.1102230246251565e-16
+              },
+              "dissipation": 0.9998716448129227,
+              "work": [
+                0.0,
+                0.9999999999998115
+              ],
+              "value": 0.9998716448129227
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3159.9999999999995,
+            "effective_vertical_load": 2571.4000000000005,
+            "independent_body_max_error": 1.421467185911946e-14,
+            "pore_pressure_on": true,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 83,
+      "events": {
+        "order_cache_lookup": 3,
+        "accuracy_dll_call": 146,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 0,
+        "upper_scale_retry": 17,
+        "hsd_border_quality": 0
+      },
+      "analysis_log_sha256": "fa9eed9b33f8fbc45e859b505c1e12bf0ebb2e5ef6768cfe2a39615ab5c16f10",
+      "witness_sha256": {
+        "lower": "b7562fc9083c60be021353891974cab34de484ce892790393d0ac43d849d52e2",
+        "upper": "5db7ff97b4758f7342117e255f56e219a4c59cd86aa76e300da2c6352cca50d7"
+      }
+    },
+    "D09A": {
+      "previous": {
+        "analysis_seconds": 87.031,
+        "relative_gap": 0.015399688615914826,
+        "lower_fs": 1.3012946605682374,
+        "upper_fs": 1.321489691734314
+      },
+      "analysis_seconds": 74.625,
+      "relative_gap": 0.015399688615914826,
+      "lower_fs": 1.3012946605682374,
+      "upper_fs": 1.321489691734314,
+      "element_counts": [
+        355.0,
+        355.0
+      ],
+      "root_width": 0.00012438297271733,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "46795043ad9bc7afc4024431fe4b0edd3a680edc56c19bc5d4c471a12efd5455",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 207,
+              "elements": 355,
+              "q": 8,
+              "factor": 1.3012946605682374,
+              "fs": 1.3012946605682374,
+              "objective": 1.0000795764885275,
+              "native_audit": 3.118061364659752e-11,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 0.0,
+                "equilibrium": 2.7532420787679257e-12,
+                "internal_traction": 3.118016955738767e-11,
+                "boundary_traction": 1.2103463363983264e-12
+              },
+              "load": 1.0000795764885275,
+              "value": 1.0000795764885275
+            },
+            "raw_lower_errors": {
+              "yield": 0.0,
+              "equilibrium": 2.7532420787679257e-11,
+              "internal_traction": 3.118016955738767e-10,
+              "boundary_traction": 1.2103463363983263e-11
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3160.0,
+            "effective_vertical_load": 3159.999999999999,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 207,
+              "elements": 355,
+              "q": 8,
+              "factor": 1.321489691734314,
+              "fs": 1.321489691734314,
+              "objective": 0.9999439747778165,
+              "native_audit": 7.801673756374952e-10,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 7.801673756374934e-10,
+                "jump": 5.853194934721284e-10,
+                "boundary": 2.8790257072923173e-12,
+                "work": 5.370148770111882e-12,
+                "objective": 6.661338147750939e-16
+              },
+              "dissipation": 0.9999439747778158,
+              "work": [
+                0.0,
+                1.0000000000053701
+              ],
+              "value": 0.9999439747778158
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3160.0,
+            "effective_vertical_load": 3159.999999999999,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 57,
+      "events": {
+        "order_cache_lookup": 0,
+        "accuracy_dll_call": 83,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 0,
+        "upper_scale_retry": 4,
+        "hsd_border_quality": 0
+      },
+      "analysis_log_sha256": "65bc17d6ef12c16ae21766e0616a3965ed7cbf0c3d0665ed3b08f0d563a1b5e1",
+      "witness_sha256": {
+        "lower": "5d51a24cf43a25b82e7fb738afced8b2c1cd70f22e42d9d8efe2ef6d742567d2",
+        "upper": "d20ff373fc1b4a6d6a6ab62418d799c7bc53fbab0d4de4edbc569a47b25cbf01"
+      }
+    },
+    "P01A": {
+      "previous": {
+        "analysis_seconds": 265.0,
+        "relative_gap": 0.01821552380278926,
+        "lower_fs": 0.6707071488292273,
+        "upper_fs": 0.6830367257140388
+      },
+      "analysis_seconds": 288.328,
+      "relative_gap": 0.01821552380278926,
+      "lower_fs": 0.6707071488292273,
+      "upper_fs": 0.6830367257140388,
+      "element_counts": [
+        432.0,
+        432.0
+      ],
+      "root_width": 6.78019382285289e-05,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "c952158d3da2da80cba14b72c4c613ea13634ae667f0af35237c375e7a2e31e6",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 247,
+              "elements": 432,
+              "q": 8,
+              "factor": 0.6707071488292273,
+              "fs": 0.6707071488292273,
+              "objective": 1.000128791661029,
+              "native_audit": 6.126705336638449e-10,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 0.0,
+                "equilibrium": 6.126721352472941e-10,
+                "internal_traction": 3.151642280485589e-10,
+                "boundary_traction": 1.167272880575516e-11
+              },
+              "load": 1.000128791661029,
+              "value": 1.000128791661029
+            },
+            "raw_lower_errors": {
+              "yield": 0.0,
+              "equilibrium": 6.126721352472941e-09,
+              "internal_traction": 3.1516422804855893e-09,
+              "boundary_traction": 1.167272880575516e-10
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3159.9999999999995,
+            "effective_vertical_load": 3159.9999999999995,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 247,
+              "elements": 432,
+              "q": 8,
+              "factor": 0.6830367257140388,
+              "fs": 0.6830367257140388,
+              "objective": 0.9999213518054079,
+              "native_audit": 5.88018533237589e-10,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 5.880185350054468e-10,
+                "jump": 3.612833083942794e-11,
+                "boundary": 4.3642459185492154e-13,
+                "work": 1.0837997166390778e-12,
+                "objective": 5.551115123125783e-16
+              },
+              "dissipation": 0.9999213518054084,
+              "work": [
+                0.0,
+                1.0000000000010838
+              ],
+              "value": 0.9999213518054084
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3159.9999999999995,
+            "effective_vertical_load": 3159.9999999999995,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 110,
+      "events": {
+        "order_cache_lookup": 4,
+        "accuracy_dll_call": 170,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 0,
+        "upper_scale_retry": 22,
+        "hsd_border_quality": 0
+      },
+      "analysis_log_sha256": "8ffc9fad01a2922c23d4254cf95839fff33d17a4aab09f99b88c12eb144abd71",
+      "witness_sha256": {
+        "lower": "6ec5d52be9f63b37b0055933aa9a75ec51ddd1297df7f34ea23d681264621f44",
+        "upper": "ca19e75f2e061dc2f75a6cfc50149d3fbba5ad08e9b6f61b38686b5a68a72f82"
+      }
+    },
+    "P01N": {
+      "previous": {
+        "analysis_seconds": 248.359,
+        "relative_gap": 0.01831757707151149,
+        "lower_fs": 0.6650109319331152,
+        "upper_fs": 0.677304918959635
+      },
+      "analysis_seconds": 278.766,
+      "relative_gap": 0.01831757707151149,
+      "lower_fs": 0.6650109319331152,
+      "upper_fs": 0.677304918959635,
+      "element_counts": [
+        432.0,
+        432.0
+      ],
+      "root_width": 6.72730352562212e-05,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "bfca4f197eeb60d99fc2027ac947a2165c4be22c32730209d33ef68001349ca6",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 247,
+              "elements": 432,
+              "q": 8,
+              "factor": 0.6650109319331152,
+              "fs": 0.6650109319331152,
+              "objective": 1.0000144706847705,
+              "native_audit": 4.815273119476715e-10,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 0.0,
+                "equilibrium": 4.815281506864721e-10,
+                "internal_traction": 1.1699807789256056e-11,
+                "boundary_traction": 2.660518309810977e-12
+              },
+              "load": 1.0000144706847705,
+              "value": 1.0000144706847705
+            },
+            "raw_lower_errors": {
+              "yield": 0.0,
+              "equilibrium": 4.8152815068647215e-09,
+              "internal_traction": 1.1699807789256056e-10,
+              "boundary_traction": 2.660518309810977e-11
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3160.0,
+            "effective_vertical_load": 3160.0,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 247,
+              "elements": 432,
+              "q": 8,
+              "factor": 0.677304918959635,
+              "fs": 0.677304918959635,
+              "objective": 0.9998909302136225,
+              "native_audit": 7.112129065428979e-08,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 8.991479286322658e-09,
+                "jump": 7.112129065428979e-08,
+                "boundary": 3.0135624623080014e-10,
+                "work": 1.1885670225808553e-10,
+                "objective": 0.0
+              },
+              "dissipation": 0.9998909302136225,
+              "work": [
+                0.0,
+                1.0000000001188567
+              ],
+              "value": 0.9998909302136225
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3160.0,
+            "effective_vertical_load": 3160.0,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 110,
+      "events": {
+        "order_cache_lookup": 3,
+        "accuracy_dll_call": 172,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 0,
+        "upper_scale_retry": 26,
+        "hsd_border_quality": 0
+      },
+      "analysis_log_sha256": "a0004bbfd311091a4dc8534f5e3002ab7528bedcc3403d3b1b6bda9287ef98ff",
+      "witness_sha256": {
+        "lower": "6753669274784526a3992b2cc2abfe2e252cb9337278d1604d9f6d03d43700d9",
+        "upper": "b4c2868343a37e9fe3d7a6430adb31ecba8038c9e93884970c6ed79e633d07a8"
+      }
+    },
+    "P02A": {
+      "previous": {
+        "analysis_seconds": 97.688,
+        "relative_gap": 0.015399688615914826,
+        "lower_fs": 1.3012946605682374,
+        "upper_fs": 1.321489691734314
+      },
+      "analysis_seconds": 98.39,
+      "relative_gap": 0.015399688615914826,
+      "lower_fs": 1.3012946605682374,
+      "upper_fs": 1.321489691734314,
+      "element_counts": [
+        355.0,
+        355.0
+      ],
+      "root_width": 0.00012438297271733,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "9587c4b45eae1c22d9e7190ee1470f5ad2e38145305f6c374894f91240ae7e1b",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 207,
+              "elements": 355,
+              "q": 8,
+              "factor": 1.3012946605682374,
+              "fs": 1.3012946605682374,
+              "objective": 1.0000795764885275,
+              "native_audit": 3.118061364659752e-11,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 0.0,
+                "equilibrium": 2.7532420787679257e-12,
+                "internal_traction": 3.118016955738767e-11,
+                "boundary_traction": 1.2103463363983264e-12
+              },
+              "load": 1.0000795764885275,
+              "value": 1.0000795764885275
+            },
+            "raw_lower_errors": {
+              "yield": 0.0,
+              "equilibrium": 2.7532420787679257e-11,
+              "internal_traction": 3.118016955738767e-10,
+              "boundary_traction": 1.2103463363983263e-11
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3160.0,
+            "effective_vertical_load": 3159.999999999999,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 207,
+              "elements": 355,
+              "q": 8,
+              "factor": 1.321489691734314,
+              "fs": 1.321489691734314,
+              "objective": 0.9999439747778165,
+              "native_audit": 7.801673756374952e-10,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 7.801673756374934e-10,
+                "jump": 5.853194934721284e-10,
+                "boundary": 2.8790257072923173e-12,
+                "work": 5.370148770111882e-12,
+                "objective": 6.661338147750939e-16
+              },
+              "dissipation": 0.9999439747778158,
+              "work": [
+                0.0,
+                1.0000000000053701
+              ],
+              "value": 0.9999439747778158
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3160.0,
+            "effective_vertical_load": 3159.999999999999,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 57,
+      "events": {
+        "order_cache_lookup": 0,
+        "accuracy_dll_call": 83,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 0,
+        "upper_scale_retry": 4,
+        "hsd_border_quality": 0
+      },
+      "analysis_log_sha256": "e39a90c8a614ddf8b8bee3ba628bf3db7b7d82eefe260baf7c9b8c820f82a7fd",
+      "witness_sha256": {
+        "lower": "5d51a24cf43a25b82e7fb738afced8b2c1cd70f22e42d9d8efe2ef6d742567d2",
+        "upper": "d20ff373fc1b4a6d6a6ab62418d799c7bc53fbab0d4de4edbc569a47b25cbf01"
+      }
+    },
+    "P02N": {
+      "previous": {
+        "analysis_seconds": 98.062,
+        "relative_gap": 0.01753840458932253,
+        "lower_fs": 1.214935302734375,
+        "upper_fs": 1.2364318370819092
+      },
+      "analysis_seconds": 100.281,
+      "relative_gap": 0.01753840458932253,
+      "lower_fs": 1.214935302734375,
+      "upper_fs": 1.2364318370819092,
+      "element_counts": [
+        355.0,
+        355.0
+      ],
+      "root_width": 0.000115752220153809,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "7d8d74f5d573032e7980fe7dffde911ffab2f7bd4cef784ee145f7e0349fac31",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 207,
+              "elements": 355,
+              "q": 8,
+              "factor": 1.214935302734375,
+              "fs": 1.214935302734375,
+              "objective": 1.0000342630101051,
+              "native_audit": 2.061093518079815e-10,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 0.0,
+                "equilibrium": 1.5178236445478888e-10,
+                "internal_traction": 2.061093518079815e-10,
+                "boundary_traction": 2.3384777779772398e-12
+              },
+              "load": 1.0000342630101051,
+              "value": 1.0000342630101051
+            },
+            "raw_lower_errors": {
+              "yield": 0.0,
+              "equilibrium": 1.5178236445478888e-09,
+              "internal_traction": 2.061093518079815e-09,
+              "boundary_traction": 2.3384777779772396e-11
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3160.0,
+            "effective_vertical_load": 3160.0000000000005,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 207,
+              "elements": 355,
+              "q": 8,
+              "factor": 1.2364318370819092,
+              "fs": 1.2364318370819092,
+              "objective": 0.9999941531196449,
+              "native_audit": 9.696428407278831e-08,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 3.278347211849383e-08,
+                "jump": 9.696428407278831e-08,
+                "boundary": 3.0067116000855755e-10,
+                "work": 1.5541123943307866e-11,
+                "objective": 2.220446049250313e-16
+              },
+              "dissipation": 0.9999941531196447,
+              "work": [
+                0.0,
+                0.9999999999844589
+              ],
+              "value": 0.9999941531196447
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3160.0,
+            "effective_vertical_load": 3160.0000000000005,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 58,
+      "events": {
+        "order_cache_lookup": 1,
+        "accuracy_dll_call": 84,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 0,
+        "upper_scale_retry": 2,
+        "hsd_border_quality": 0
+      },
+      "analysis_log_sha256": "ff1c4c9a9229fdcff3587be9e1cfe49d4557b2870336a37e6bd222918e5a4cde",
+      "witness_sha256": {
+        "lower": "ccfad422601a39cf983302124d98671f76b1e973240f36b1c2e491951679ae80",
+        "upper": "4d29778ac75eba99b2a658f2b5d4624cd5d2b5e041a8b1af23271a254a3e39b1"
+      }
+    },
+    "P03A": {
+      "previous": {
+        "analysis_seconds": 451.141,
+        "relative_gap": 0.018616648336238856,
+        "lower_fs": 1.153451415733234,
+        "upper_fs": 1.1751265745172335
+      },
+      "analysis_seconds": 387.079,
+      "relative_gap": 0.018616648336238856,
+      "lower_fs": 1.153451415733234,
+      "upper_fs": 1.1751265745172335,
+      "element_counts": [
+        587.0,
+        587.0
+      ],
+      "root_width": 0.000114949288322119,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "858297b2897751405f4cc882100ff262ba994850668b8ef6054a425cf4314e8d",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 325,
+              "elements": 587,
+              "q": 8,
+              "factor": 1.153451415733234,
+              "fs": 1.153451415733234,
+              "objective": 1.0000070942538608,
+              "native_audit": 2.7549037121900064e-09,
+              "scale": 20.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 0.0,
+                "equilibrium": 2.7549055484771268e-09,
+                "boundary_traction": 7.07176731031649e-11,
+                "internal_traction": 8.090861869369803e-10
+              },
+              "load": 1.0000070942538608,
+              "value": 1.0000070942538608
+            },
+            "raw_lower_errors": {
+              "yield": 0.0,
+              "equilibrium": 5.5098110969542535e-08,
+              "boundary_traction": 1.4143534620632981e-09,
+              "internal_traction": 1.6181723738739606e-08
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3160.0,
+            "effective_vertical_load": 3160.000000000002,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 325,
+              "elements": 587,
+              "q": 8,
+              "factor": 1.1751265745172335,
+              "fs": 1.1751265745172335,
+              "objective": 0.9998997004029986,
+              "native_audit": 1.0211349589924071e-10,
+              "scale": 20.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 1.090770190137577e-11,
+                "jump": 1.0211349589924066e-10,
+                "boundary": 2.5779145627932364e-12,
+                "work": 9.769962616701378e-14,
+                "objective": 6.661338147750939e-16
+              },
+              "dissipation": 0.9998997004029992,
+              "work": [
+                0.0,
+                1.0000000000000977
+              ],
+              "value": 0.9998997004029992
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3160.0,
+            "effective_vertical_load": 3160.000000000002,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 136,
+      "events": {
+        "order_cache_lookup": 7,
+        "accuracy_dll_call": 245,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 0,
+        "upper_scale_retry": 51,
+        "hsd_border_quality": 0
+      },
+      "analysis_log_sha256": "907a2b7f04eecbebd8c6d70608934ce73fe8389588c69fbbecc4e96047ac9a17",
+      "witness_sha256": {
+        "lower": "0390856a306787949c95dcc9476c3d1bd1c8382beb7f3b57dd6654798a07eabb",
+        "upper": "f10f14172e7daf617f0f3bbd681d7558c8bb7a86f7c429448d4c37493d063b7d"
+      }
+    },
+    "P03N": {
+      "previous": {
+        "analysis_seconds": 351.781,
+        "relative_gap": 0.018762188080236192,
+        "lower_fs": 1.1500252784870622,
+        "upper_fs": 1.1718066017004454
+      },
+      "analysis_seconds": 376.375,
+      "relative_gap": 0.018762188080236192,
+      "lower_fs": 1.1500252784870622,
+      "upper_fs": 1.1718066017004454,
+      "element_counts": [
+        587.0,
+        587.0
+      ],
+      "root_width": 0.000114624533082308,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "603ce099f1b440bf62c485596e202d0624930bf20601fa9b10b7010974a1db70",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 325,
+              "elements": 587,
+              "q": 8,
+              "factor": 1.1500252784870622,
+              "fs": 1.1500252784870622,
+              "objective": 1.0001112753394306,
+              "native_audit": 2.978626676902816e-09,
+              "scale": 20.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 0.0,
+                "equilibrium": 2.978625888527906e-09,
+                "internal_traction": 1.1412210065842032e-09,
+                "boundary_traction": 7.48260491645759e-11
+              },
+              "load": 1.0001112753394306,
+              "value": 1.0001112753394306
+            },
+            "raw_lower_errors": {
+              "yield": 0.0,
+              "equilibrium": 5.957251777055812e-08,
+              "internal_traction": 2.2824420131684064e-08,
+              "boundary_traction": 1.4965209832915179e-09
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3160.0,
+            "effective_vertical_load": 3160.0,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 325,
+              "elements": 587,
+              "q": 8,
+              "factor": 1.1718066017004454,
+              "fs": 1.1718066017004454,
+              "objective": 0.9999629280083566,
+              "native_audit": 1.9815531603314094e-10,
+              "scale": 20.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 1.9334378936549913e-11,
+                "jump": 1.9815531603314097e-10,
+                "boundary": 5.7725527318510774e-12,
+                "work": 2.8703706078658797e-12,
+                "objective": 7.771561172376096e-16
+              },
+              "dissipation": 0.9999629280083558,
+              "work": [
+                0.0,
+                1.0000000000028704
+              ],
+              "value": 0.9999629280083558
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3160.0,
+            "effective_vertical_load": 3160.0,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 136,
+      "events": {
+        "order_cache_lookup": 2,
+        "accuracy_dll_call": 238,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 0,
+        "upper_scale_retry": 54,
+        "hsd_border_quality": 0
+      },
+      "analysis_log_sha256": "90c8c5e99a838181f2871b00c89160c9dedb6c5298f45c5ac186358c7238e573",
+      "witness_sha256": {
+        "lower": "662b991470083fe6286ce5515890415e2ec2041315bf6c8c16bb1f7cd22fec6b",
+        "upper": "cc7fb75e5699830f9ed31becab3c66eb8a43d232de2ff14beb4c5bfcaa640580"
+      }
+    },
+    "P04A": {
+      "previous": {
+        "analysis_seconds": 109.422,
+        "relative_gap": 0.015708174478682627,
+        "lower_fs": 2.2491409420967106,
+        "upper_fs": 2.2847505211830144
+      },
+      "analysis_seconds": 122.406,
+      "relative_gap": 0.015708174478682627,
+      "lower_fs": 2.2491409420967106,
+      "upper_fs": 2.2847505211830144,
+      "element_counts": [
+        355.0,
+        355.0
+      ],
+      "root_width": 0.000214469432830544,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "8dffa91b1bcb91f018ca950f9556db561dde206ac3e76f317cef11b879330a9e",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 207,
+              "elements": 355,
+              "q": 8,
+              "factor": 2.2491409420967106,
+              "fs": 2.2491409420967106,
+              "objective": 1.0001225277461427,
+              "native_audit": 4.61381421349577e-13,
+              "scale": 20.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 0.0,
+                "equilibrium": 4.620748228489902e-13,
+                "internal_traction": 1.7763568394002505e-15,
+                "boundary_traction": 7.216449660063518e-16
+              },
+              "load": 1.0001225277461427,
+              "value": 1.0001225277461427
+            },
+            "raw_lower_errors": {
+              "yield": 0.0,
+              "equilibrium": 9.241496456979803e-12,
+              "internal_traction": 3.552713678800501e-14,
+              "boundary_traction": 1.4432899320127035e-14
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3159.9999999999995,
+            "effective_vertical_load": 3160.000000000001,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 207,
+              "elements": 355,
+              "q": 8,
+              "factor": 2.2847505211830144,
+              "fs": 2.2847505211830144,
+              "objective": 0.9999087776998881,
+              "native_audit": 7.623198242361767e-12,
+              "scale": 20.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 7.623235376286175e-12,
+                "jump": 4.647378957872671e-12,
+                "boundary": 2.1619511229839617e-13,
+                "work": 2.531308496145357e-14,
+                "objective": 2.220446049250313e-16
+              },
+              "dissipation": 0.9999087776998878,
+              "work": [
+                0.0,
+                1.0000000000000253
+              ],
+              "value": 0.9999087776998878
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3159.9999999999995,
+            "effective_vertical_load": 3160.000000000001,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 61,
+      "events": {
+        "order_cache_lookup": 1,
+        "accuracy_dll_call": 79,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 0,
+        "upper_scale_retry": 5,
+        "hsd_border_quality": 0
+      },
+      "analysis_log_sha256": "f5f8dce7577f771cb194638c65f1c911b30b25c9bf0456fdf4e9bffbe026af26",
+      "witness_sha256": {
+        "lower": "a664520aac0e02bb1fce2bb4b4bfc354664ec7b4a53bafdbcbba75985eece9e3",
+        "upper": "145db1efe4a8cd106d9ed0c9b20c3a44a7d80893b177b441cda07a825d9801a7"
+      }
+    },
+    "P04N": {
+      "previous": {
+        "analysis_seconds": 101.156,
+        "relative_gap": 0.01684757133688609,
+        "lower_fs": 2.1376470565795898,
+        "upper_fs": 2.173967170715332
+      },
+      "analysis_seconds": 114.421,
+      "relative_gap": 0.01684757133688609,
+      "lower_fs": 2.1376470565795898,
+      "upper_fs": 2.173967170715332,
+      "element_counts": [
+        355.0,
+        355.0
+      ],
+      "root_width": 0.000203275680541903,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "2aa99fceb305627ba7b39447ed9a2435dfd40c8202157f385b8a1478e852bff7",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 207,
+              "elements": 355,
+              "q": 8,
+              "factor": 2.1376470565795898,
+              "fs": 2.1376470565795898,
+              "objective": 1.0000389783775143,
+              "native_audit": 1.772275326440611e-13,
+              "scale": 20.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 0.0,
+                "equilibrium": 1.7713608357894373e-13,
+                "internal_traction": 5.218048215738236e-15,
+                "boundary_traction": 1.5158761760639688e-15
+              },
+              "load": 1.0000389783775143,
+              "value": 1.0000389783775143
+            },
+            "raw_lower_errors": {
+              "yield": 0.0,
+              "equilibrium": 3.5427216715788745e-12,
+              "internal_traction": 1.0436096431476471e-13,
+              "boundary_traction": 3.0317523521279376e-14
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3160.0,
+            "effective_vertical_load": 3159.999999999998,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 207,
+              "elements": 355,
+              "q": 8,
+              "factor": 2.173967170715332,
+              "fs": 2.173967170715332,
+              "objective": 0.9999440948732797,
+              "native_audit": 4.0418585362314574e-13,
+              "scale": 20.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 4.0417669211478824e-13,
+                "jump": 1.809176210079151e-15,
+                "boundary": 1.3640127447686223e-16,
+                "work": 4.440892098500626e-16,
+                "objective": 0.0
+              },
+              "dissipation": 0.9999440948732797,
+              "work": [
+                0.0,
+                1.0000000000000004
+              ],
+              "value": 0.9999440948732797
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              158.0
+            ],
+            "gravity_weight": 3160.0,
+            "effective_vertical_load": 3159.999999999998,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 61,
+      "events": {
+        "order_cache_lookup": 1,
+        "accuracy_dll_call": 79,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 0,
+        "upper_scale_retry": 5,
+        "hsd_border_quality": 0
+      },
+      "analysis_log_sha256": "911bc07f94ca5d029fb4c079f4dc4ae63fbf9930754ac18fadf64e8dc51013b7",
+      "witness_sha256": {
+        "lower": "3366341a5bc63b271df75f68261253bd44848ca13e86aa54414343bc94e445c2",
+        "upper": "ead916195a1932c4cb59e12589629c129207a6e0f41fa17d18ad31c230b631c4"
+      }
+    },
+    "P05A": {
+      "previous": {
+        "analysis_seconds": 653.375,
+        "relative_gap": 0.01991222537006482,
+        "lower_fs": 1.464067384545111,
+        "upper_fs": 1.4935133920317964
+      },
+      "analysis_seconds": 583.062,
+      "relative_gap": 0.01991222537006482,
+      "lower_fs": 1.464067384545111,
+      "upper_fs": 1.4935133920317964,
+      "element_counts": [
+        656.0,
+        656.0
+      ],
+      "root_width": 0.000145979219238646,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "0a63a1df97061275ed31d44eae841cc248828c34caff610da24e14731e607a83",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 363,
+              "elements": 656,
+              "q": 8,
+              "factor": 1.464067384545111,
+              "fs": 1.464067384545111,
+              "objective": 1.0002082284936336,
+              "native_audit": 9.884081400568512e-13,
+              "scale": 16.8
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 0.0,
+                "equilibrium": 9.8879238130678e-13,
+                "internal_traction": 7.158718062783009e-13,
+                "boundary_traction": 2.2975930387124782e-15
+              },
+              "load": 1.0002082284936336,
+              "value": 1.0002082284936336
+            },
+            "raw_lower_errors": {
+              "yield": 0.0,
+              "equilibrium": 1.6611712005953905e-11,
+              "internal_traction": 1.2026646345475457e-11,
+              "boundary_traction": 3.859956305036964e-14
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              100.0,
+              150.0,
+              225.0
+            ],
+            "gravity_weight": 9450.0,
+            "effective_vertical_load": 9450.0,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 363,
+              "elements": 656,
+              "q": 8,
+              "factor": 1.4935133920317964,
+              "fs": 1.4935133920317964,
+              "objective": 0.9999493570888153,
+              "native_audit": 1.1294240389246686e-10,
+              "scale": 16.8
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 5.568770444774884e-11,
+                "jump": 1.1294240389246687e-10,
+                "boundary": 6.021215339645269e-14,
+                "bonded_interface": 1.164787016838531e-12,
+                "work": 4.39648317751562e-14,
+                "objective": 5.551115123125783e-16
+              },
+              "dissipation": 0.9999493570888158,
+              "work": [
+                0.0,
+                1.000000000000044
+              ],
+              "value": 0.9999493570888158
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              100.0,
+              150.0,
+              225.0
+            ],
+            "gravity_weight": 9450.0,
+            "effective_vertical_load": 9450.0,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 136,
+      "events": {
+        "order_cache_lookup": 3,
+        "accuracy_dll_call": 199,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 0,
+        "upper_scale_retry": 26,
+        "hsd_border_quality": 395
+      },
+      "analysis_log_sha256": "aeadea9244b17d29a885be39a89a681a4c3f138791e1f17180b91341c1d359e6",
+      "witness_sha256": {
+        "lower": "32ecc79247d7b8aad135c61b8a8257bb8c465b1392692d3dbd6283d07c9a986f",
+        "upper": "030381c25033c7d77c83145de1abc6c9664036a02e604cdce8f9b6a128edf5a1"
+      }
+    },
+    "P05N": {
+      "previous": {
+        "analysis_seconds": 797.484,
+        "relative_gap": 0.01994280564617098,
+        "lower_fs": 1.4561866624691997,
+        "upper_fs": 1.4855196006055111
+      },
+      "analysis_seconds": 734.032,
+      "relative_gap": 0.01994280564617098,
+      "lower_fs": 1.4561866624691997,
+      "upper_fs": 1.4855196006055111,
+      "element_counts": [
+        656.0,
+        656.0
+      ],
+      "root_width": 0.000145197888828497,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "00c0f0343591fd462869feb282b56a4d34bddb9de4570d77888235ea8c99b328",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 363,
+              "elements": 656,
+              "q": 8,
+              "factor": 1.4561866624691997,
+              "fs": 1.4561866624691997,
+              "objective": 1.0000085578909192,
+              "native_audit": 6.358802373540584e-14,
+              "scale": 16.8
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 0.0,
+                "equilibrium": 7.593925488436071e-14,
+                "internal_traction": 4.973799150320701e-14,
+                "boundary_traction": 8.326672684688674e-16
+              },
+              "load": 1.0000085578909192,
+              "value": 1.0000085578909192
+            },
+            "raw_lower_errors": {
+              "yield": 0.0,
+              "equilibrium": 1.27577948205726e-12,
+              "internal_traction": 8.355982572538779e-13,
+              "boundary_traction": 1.3988810110276972e-14
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              100.0,
+              150.0,
+              225.0
+            ],
+            "gravity_weight": 9450.0,
+            "effective_vertical_load": 9449.999999999998,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 363,
+              "elements": 656,
+              "q": 8,
+              "factor": 1.4855196006055111,
+              "fs": 1.4855196006055111,
+              "objective": 0.9998062956169843,
+              "native_audit": 1.0906857050396858e-10,
+              "scale": 16.8
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 1.0906857050396777e-10,
+                "jump": 5.055131507823119e-11,
+                "boundary": 2.1988247451503248e-13,
+                "bonded_interface": 2.2005730571095228e-12,
+                "work": 8.093525849517391e-13,
+                "objective": 2.220446049250313e-16
+              },
+              "dissipation": 0.9998062956169841,
+              "work": [
+                0.0,
+                0.9999999999991906
+              ],
+              "value": 0.9998062956169841
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              100.0,
+              150.0,
+              225.0
+            ],
+            "gravity_weight": 9450.0,
+            "effective_vertical_load": 9449.999999999998,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 140,
+      "events": {
+        "order_cache_lookup": 3,
+        "accuracy_dll_call": 217,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 0,
+        "upper_scale_retry": 34,
+        "hsd_border_quality": 572
+      },
+      "analysis_log_sha256": "170af5e2906f94b1737bc5dec325d170fe104267f81fbb50c0c82be9ecf1055f",
+      "witness_sha256": {
+        "lower": "0597167845c525d9917aee87ff52e8081e7fac13591b12711513783c3e7d7e95",
+        "upper": "242375e302da11cfcfa987fc9a8aa78a7fa130969f93eb8e418efff9114b793c"
+      }
+    },
+    "P06A": {
+      "previous": {
+        "analysis_seconds": 1118.61,
+        "relative_gap": 0.016231314928506758,
+        "lower_fs": 0.8442963867187501,
+        "upper_fs": 0.8581125545501709
+      },
+      "analysis_seconds": 1491.078,
+      "relative_gap": 0.016329629841818596,
+      "lower_fs": 0.8442963867187501,
+      "upper_fs": 0.8581969295501709,
+      "element_counts": [
+        1961.0,
+        2944.0
+      ],
+      "root_width": 9.37500000000036e-05,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "723491feaccb2c8b64c191dccf0564416816e09d3c2fe4c297e06c7505cf3215",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 1025,
+              "elements": 1961,
+              "q": 8,
+              "factor": 0.8442963867187501,
+              "fs": 0.8442963867187501,
+              "objective": 1.0000084318346976,
+              "native_audit": 4.8375886629870024e-11,
+              "scale": 20.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 5.996023672571216e-14,
+                "equilibrium": 4.837374945054762e-11,
+                "internal_traction": 1.860754605953474e-12,
+                "boundary_traction": 1.1901590823981678e-13
+              },
+              "load": 1.0000084318346976,
+              "value": 1.0000084318346976
+            },
+            "raw_lower_errors": {
+              "yield": 1.1992047345142432e-12,
+              "equilibrium": 9.674749890109524e-10,
+              "internal_traction": 3.721509211906948e-11,
+              "boundary_traction": 2.3803181647963356e-12
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              83.75,
+              11.600000000000005,
+              207.14999999999998
+            ],
+            "gravity_weight": 5747.499999999997,
+            "effective_vertical_load": 5747.500000000004,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 1511,
+              "elements": 2944,
+              "q": 8,
+              "factor": 0.8581969295501709,
+              "fs": 0.8581969295501709,
+              "objective": 0.999806715481578,
+              "native_audit": 1.144225236372347e-08,
+              "scale": 20.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 1.1442252363723467e-08,
+                "jump": 4.47930428450634e-10,
+                "bonded_interface": 2.7634442002446525e-10,
+                "boundary": 3.3932284650427463e-11,
+                "work": 2.968314483098311e-11,
+                "objective": 0.0
+              },
+              "dissipation": 0.999806715481578,
+              "work": [
+                0.0,
+                1.0000000000296831
+              ],
+              "value": 0.999806715481578
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              83.75,
+              11.600000000000007,
+              207.15
+            ],
+            "gravity_weight": 5747.5,
+            "effective_vertical_load": 5747.500000000002,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 140,
+      "events": {
+        "order_cache_lookup": 2,
+        "accuracy_dll_call": 207,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 48,
+        "upper_scale_retry": 2,
+        "hsd_border_quality": 138
+      },
+      "analysis_log_sha256": "b12eb82da58b9a52d343168eb9f3dfa39d1928648077d1373988cebadcb981b7",
+      "witness_sha256": {
+        "lower": "fa8cb373b2b2193b97d1bf6e687d9c9724c7765cfbf6b75ed71a9af58be18fb2",
+        "upper": "cd9b6983f02faeedf11f17f9dca0f2d6d03b493b1856f4e1821b864b84e3dfee"
+      }
+    },
+    "P06N": {
+      "analysis_seconds": 1197.281,
+      "relative_gap": 0.019099183793666482,
+      "lower_fs": 0.6751347656250002,
+      "upper_fs": 0.6881536132812502,
+      "element_counts": [
+        1771.0,
+        2976.0
+      ],
+      "root_width": 9.37500000000036e-05,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "389bf6c3c29d49e509a1ea0f270ca0fae3594910da0cb8dd594edfea9cefec2b",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 922,
+              "elements": 1771,
+              "q": 8,
+              "factor": 0.6751347656250002,
+              "fs": 0.6751347656250002,
+              "objective": 1.0000030005079257,
+              "native_audit": 1.229046881628948e-09,
+              "scale": 20.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 2.569551238451595e-10,
+                "equilibrium": 1.3182344105189259e-11,
+                "internal_traction": 1.2290468642817132e-09,
+                "boundary_traction": 6.822237774706252e-10
+              },
+              "load": 1.0000030005079257,
+              "value": 1.0000030005079257
+            },
+            "raw_lower_errors": {
+              "yield": 5.13910247690319e-09,
+              "equilibrium": 2.6364688210378517e-10,
+              "internal_traction": 2.4580937285634263e-08,
+              "boundary_traction": 1.3644475549412505e-08
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              83.75,
+              11.600000000000005,
+              207.14999999999998
+            ],
+            "gravity_weight": 5747.499999999996,
+            "effective_vertical_load": 5747.500000000004,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 1527,
+              "elements": 2976,
+              "q": 8,
+              "factor": 0.6881536132812502,
+              "fs": 0.6881536132812502,
+              "objective": 0.9999624782261843,
+              "native_audit": 6.937949292695548e-09,
+              "scale": 20.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 6.937949292695544e-09,
+                "jump": 2.3214233040268292e-09,
+                "bonded_interface": 2.2296320034791176e-13,
+                "boundary": 3.0895913479788192e-12,
+                "work": 4.401701225731358e-11,
+                "objective": 0.0
+              },
+              "dissipation": 0.9999624782261843,
+              "work": [
+                0.0,
+                1.000000000044017
+              ],
+              "value": 0.9999624782261843
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              83.75,
+              11.600000000000007,
+              207.15
+            ],
+            "gravity_weight": 5747.5,
+            "effective_vertical_load": 5747.499999999996,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 116,
+      "events": {
+        "order_cache_lookup": 1,
+        "accuracy_dll_call": 177,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 14,
+        "upper_scale_retry": 2,
+        "hsd_border_quality": 36,
+        "thin_dual_first": 1,
+        "thin_lower_direct_repair": 2,
+        "accuracy_dll_equality_direct": 2
+      },
+      "analysis_log_sha256": "6945a081b7d0ddec2de73c811a8d4a0d6ab462bbc859a786ddd53e7dd3811c43",
+      "witness_sha256": {
+        "lower": "a4a6feeee97a045f081f16f374c6da32e931712356b93449a3cacf47b8417cf9",
+        "upper": "dd003bf4a8f0e7414a478ccaff599f2588c1a92cfce0d22e8f98539a872788fd"
+      },
+      "thin_steps": [
+        {
+          "side": "upper",
+          "round": 0,
+          "elements": 407,
+          "solves": 7,
+          "seconds": 16.6,
+          "a": 0.80367236328125,
+          "b": 0.80376611328125
+        },
+        {
+          "side": "upper",
+          "round": 1,
+          "elements": 425,
+          "solves": 7,
+          "seconds": 23.2,
+          "a": 0.76560986328125,
+          "b": 0.76570361328125
+        },
+        {
+          "side": "upper",
+          "round": 2,
+          "elements": 454,
+          "solves": 6,
+          "seconds": 23.4,
+          "a": 0.77789111328125,
+          "b": 0.77798486328125
+        },
+        {
+          "side": "lower",
+          "round": 0,
+          "elements": 407,
+          "solves": 7,
+          "seconds": 10.9,
+          "a": 0.58702587890625,
+          "b": 0.58711962890625
+        },
+        {
+          "side": "lower",
+          "round": 1,
+          "elements": 697,
+          "solves": 8,
+          "seconds": 27.5,
+          "a": 0.66802587890625,
+          "b": 0.66811962890625
+        },
+        {
+          "side": "upper",
+          "round": 3,
+          "elements": 510,
+          "solves": 7,
+          "seconds": 27.3,
+          "a": 0.71817236328125,
+          "b": 0.71826611328125
+        },
+        {
+          "side": "lower",
+          "round": 2,
+          "elements": 1771,
+          "solves": 10,
+          "seconds": 274.6,
+          "a": 0.675134765625,
+          "b": 0.67521240234375
+        },
+        {
+          "side": "upper",
+          "round": 4,
+          "elements": 592,
+          "solves": 4,
+          "seconds": 22.7,
+          "a": 0.70898486328125,
+          "b": 0.70907861328125
+        },
+        {
+          "side": "upper",
+          "round": 5,
+          "elements": 722,
+          "solves": 4,
+          "seconds": 30.7,
+          "a": 0.70504736328125,
+          "b": 0.70514111328125
+        },
+        {
+          "side": "upper",
+          "round": 6,
+          "elements": 947,
+          "solves": 11,
+          "seconds": 108.2,
+          "a": 0.70018173828125,
+          "b": 0.70024736328125
+        },
+        {
+          "side": "upper",
+          "round": 7,
+          "elements": 1332,
+          "solves": 4,
+          "seconds": 74.6,
+          "a": 0.69452861328125,
+          "b": 0.69462236328125
+        },
+        {
+          "side": "upper",
+          "round": 8,
+          "elements": 1935,
+          "solves": 4,
+          "seconds": 125.6,
+          "a": 0.69143486328125,
+          "b": 0.69152861328125
+        },
+        {
+          "side": "upper",
+          "round": 9,
+          "elements": 2976,
+          "solves": 5,
+          "seconds": 316.0,
+          "a": 0.68805986328125,
+          "b": 0.68815361328125
+        }
+      ],
+      "grid_trials": [
+        {
+          "solve_id": 38,
+          "side": "upper",
+          "a": 0.79814111328125,
+          "trial": 0.80367236328125,
+          "b": 0.81014111328125,
+          "signed": true
+        },
+        {
+          "solve_id": 39,
+          "side": "upper",
+          "a": 0.80367236328125,
+          "trial": 0.80376611328125,
+          "b": 0.81014111328125,
+          "signed": true
+        },
+        {
+          "solve_id": 45,
+          "side": "upper",
+          "a": 0.75576611328125,
+          "trial": 0.76560986328125,
+          "b": 0.76776611328125,
+          "signed": true
+        },
+        {
+          "solve_id": 46,
+          "side": "upper",
+          "a": 0.76560986328125,
+          "trial": 0.76570361328125,
+          "b": 0.76776611328125,
+          "signed": true
+        },
+        {
+          "solve_id": 51,
+          "side": "upper",
+          "a": 0.77770361328125,
+          "trial": 0.77798486328125,
+          "b": 0.78970361328125,
+          "signed": true
+        },
+        {
+          "solve_id": 52,
+          "side": "upper",
+          "a": 0.77770361328125,
+          "trial": 0.77789111328125,
+          "b": 0.77798486328125,
+          "signed": true
+        },
+        {
+          "solve_id": 57,
+          "side": "lower",
+          "a": 0.58411962890625,
+          "trial": 0.58721337890625,
+          "b": 0.59611962890625,
+          "signed": true
+        },
+        {
+          "solve_id": 58,
+          "side": "lower",
+          "a": 0.58411962890625,
+          "trial": 0.58711962890625,
+          "b": 0.58721337890625,
+          "signed": true
+        },
+        {
+          "solve_id": 59,
+          "side": "lower",
+          "a": 0.58411962890625,
+          "trial": 0.58702587890625,
+          "b": 0.58711962890625,
+          "signed": true
+        },
+        {
+          "solve_id": 66,
+          "side": "lower",
+          "a": 0.65902587890625,
+          "trial": 0.66802587890625,
+          "b": 0.67102587890625,
+          "signed": true
+        },
+        {
+          "solve_id": 67,
+          "side": "lower",
+          "a": 0.66802587890625,
+          "trial": 0.66811962890625,
+          "b": 0.67102587890625,
+          "signed": true
+        },
+        {
+          "solve_id": 73,
+          "side": "upper",
+          "a": 0.71798486328125,
+          "trial": 0.71826611328125,
+          "b": 0.72998486328125,
+          "signed": true
+        },
+        {
+          "solve_id": 74,
+          "side": "upper",
+          "a": 0.71798486328125,
+          "trial": 0.71817236328125,
+          "b": 0.71826611328125,
+          "signed": true
+        },
+        {
+          "solve_id": 77,
+          "side": "lower",
+          "a": 0.66802587890625,
+          "trial": 0.67486962890625,
+          "b": 0.68002587890625,
+          "signed": true
+        },
+        {
+          "solve_id": 78,
+          "side": "lower",
+          "a": 0.67486962890625,
+          "trial": 0.67505712890625,
+          "b": 0.68002587890625,
+          "signed": true
+        },
+        {
+          "solve_id": 87,
+          "side": "upper",
+          "a": 0.70626611328125,
+          "trial": 0.70907861328125,
+          "b": 0.71826611328125,
+          "signed": true
+        },
+        {
+          "solve_id": 88,
+          "side": "upper",
+          "a": 0.70626611328125,
+          "trial": 0.70898486328125,
+          "b": 0.70907861328125,
+          "signed": true
+        },
+        {
+          "solve_id": 91,
+          "side": "upper",
+          "a": 0.69707861328125,
+          "trial": 0.70514111328125,
+          "b": 0.70907861328125,
+          "signed": true
+        },
+        {
+          "solve_id": 92,
+          "side": "upper",
+          "a": 0.69707861328125,
+          "trial": 0.70504736328125,
+          "b": 0.70514111328125,
+          "signed": true
+        },
+        {
+          "solve_id": 95,
+          "side": "upper",
+          "a": 0.69314111328125,
+          "trial": 0.70026611328125,
+          "b": 0.70514111328125,
+          "signed": false
+        },
+        {
+          "solve_id": 106,
+          "side": "upper",
+          "a": 0.68824736328125,
+          "trial": 0.69462236328125,
+          "b": 0.70024736328125,
+          "signed": true
+        },
+        {
+          "solve_id": 107,
+          "side": "upper",
+          "a": 0.68824736328125,
+          "trial": 0.69452861328125,
+          "b": 0.69462236328125,
+          "signed": true
+        },
+        {
+          "solve_id": 110,
+          "side": "upper",
+          "a": 0.68262236328125,
+          "trial": 0.69152861328125,
+          "b": 0.69462236328125,
+          "signed": true
+        },
+        {
+          "solve_id": 111,
+          "side": "upper",
+          "a": 0.68262236328125,
+          "trial": 0.69143486328125,
+          "b": 0.69152861328125,
+          "signed": true
+        },
+        {
+          "solve_id": 114,
+          "side": "upper",
+          "a": 0.67952861328125,
+          "trial": 0.68824736328125,
+          "b": 0.69152861328125,
+          "signed": true
+        },
+        {
+          "solve_id": 115,
+          "side": "upper",
+          "a": 0.67952861328125,
+          "trial": 0.68815361328125,
+          "b": 0.68824736328125,
+          "signed": true
+        },
+        {
+          "solve_id": 116,
+          "side": "upper",
+          "a": 0.67952861328125,
+          "trial": 0.68805986328125,
+          "b": 0.68815361328125,
+          "signed": true
+        }
+      ],
+      "total_worker_seconds": 1229.39,
+      "other_excel_processes_at_start": 0,
+      "workbook_sha256": "089af0ff29ce5b8456b7d0696bd5edde41b533a23e613f1783bab7224cdd56c9",
+      "dll_sha256": "66da1a21be43cd2b3a3bfbaa9d13aad5fb1fd1960e1bf2507cc4e1cfa9ebe70b",
+      "runner_wall_seconds": 1231.164,
+      "fixed_load_projections": [
+        0.57211962890625,
+        0.67486962890625
+      ],
+      "dual_first_signs": [
+        0.68805986328125
+      ]
+    },
+    "P07A": {
+      "previous": {
+        "analysis_seconds": 117.922,
+        "relative_gap": 0.016700948920445043,
+        "lower_fs": 1.3744500875473022,
+        "upper_fs": 1.3975980043411251
+      },
+      "analysis_seconds": 127.516,
+      "relative_gap": 0.016700948920445043,
+      "lower_fs": 1.3744500875473022,
+      "upper_fs": 1.3975980043411251,
+      "element_counts": [
+        367.0,
+        367.0
+      ],
+      "root_width": 0.000134158134460272,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "cb756be312cf7441b0b81c08c8fd5521ca7ff5a94d0d89021cb19ea5bc654074",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 217,
+              "elements": 367,
+              "q": 8,
+              "factor": 1.3744500875473022,
+              "fs": 1.3744500875473022,
+              "objective": 1.0002357057718065,
+              "native_audit": 1.7332923291091262e-14,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 0.0,
+                "equilibrium": 1.7319479184152442e-14,
+                "internal_traction": 3.552713678800501e-15,
+                "boundary_traction": 4.440892098500626e-16
+              },
+              "load": 1.0002357057718065,
+              "value": 1.0002357057718065
+            },
+            "raw_lower_errors": {
+              "yield": 0.0,
+              "equilibrium": 1.7319479184152442e-13,
+              "internal_traction": 3.552713678800501e-14,
+              "boundary_traction": 4.440892098500626e-15
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              220.0
+            ],
+            "gravity_weight": 4400.0,
+            "effective_vertical_load": 4399.999999999999,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 217,
+              "elements": 367,
+              "q": 8,
+              "factor": 1.3975980043411251,
+              "fs": 1.3975980043411251,
+              "objective": 0.9999072531923446,
+              "native_audit": 4.2821364599536103e-10,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 3.6815033812274967e-10,
+                "jump": 4.28213645995361e-10,
+                "boundary": 6.308577342292267e-11,
+                "work": 5.811806591538016e-11,
+                "objective": 0.0
+              },
+              "dissipation": 0.9999072531923446,
+              "work": [
+                0.0,
+                0.9999999999418819
+              ],
+              "value": 0.9999072531923446
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              220.0
+            ],
+            "gravity_weight": 4400.0,
+            "effective_vertical_load": 4399.999999999999,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 57,
+      "events": {
+        "order_cache_lookup": 1,
+        "accuracy_dll_call": 85,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 0,
+        "upper_scale_retry": 8,
+        "hsd_border_quality": 0
+      },
+      "analysis_log_sha256": "47c68d2d8eaad5460e9af462c75a9f46985b4c2fa41e7178a7216d32ae63de67",
+      "witness_sha256": {
+        "lower": "76a82855a2f71d9b3bb9582f221308aa9915317f17e6bf1fb678cab4591dc309",
+        "upper": "84cbd508cc7286ad4c5accf4b96452b0ac44fe6a096bf2c6b0aaf689bebf9d01"
+      }
+    },
+    "P07N": {
+      "previous": {
+        "analysis_seconds": 108.328,
+        "relative_gap": 0.017627689569243203,
+        "lower_fs": 1.325483226776123,
+        "upper_fs": 1.349056202173233
+      },
+      "analysis_seconds": 119.516,
+      "relative_gap": 0.017627689569243203,
+      "lower_fs": 1.325483226776123,
+      "upper_fs": 1.349056202173233,
+      "element_counts": [
+        367.0,
+        367.0
+      ],
+      "root_width": 0.000129365921020419,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "bad1e69be28a7088ff6e97b099d30acd4a4ce72ec9f33821e8907997253eaba3",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 217,
+              "elements": 367,
+              "q": 8,
+              "factor": 1.325483226776123,
+              "fs": 1.325483226776123,
+              "objective": 1.0000218990467238,
+              "native_audit": 1.0919765092154421e-11,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 0.0,
+                "equilibrium": 2.666755705149626e-12,
+                "internal_traction": 1.091970958100319e-11,
+                "boundary_traction": 7.044145013883756e-13
+              },
+              "load": 1.0000218990467238,
+              "value": 1.0000218990467238
+            },
+            "raw_lower_errors": {
+              "yield": 0.0,
+              "equilibrium": 2.666755705149626e-11,
+              "internal_traction": 1.091970958100319e-10,
+              "boundary_traction": 7.044145013883756e-12
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              219.99999999999997
+            ],
+            "gravity_weight": 4399.999999999999,
+            "effective_vertical_load": 4400.0,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 217,
+              "elements": 367,
+              "q": 8,
+              "factor": 1.349056202173233,
+              "fs": 1.349056202173233,
+              "objective": 0.9999046636647245,
+              "native_audit": 8.863792280118338e-11,
+              "scale": 10.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 2.175835206452703e-11,
+                "jump": 8.863792280118334e-11,
+                "boundary": 1.809409160310855e-11,
+                "work": 2.3070434451710753e-13,
+                "objective": 1.1102230246251565e-16
+              },
+              "dissipation": 0.9999046636647244,
+              "work": [
+                0.0,
+                1.0000000000002307
+              ],
+              "value": 0.9999046636647244
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              219.99999999999997
+            ],
+            "gravity_weight": 4399.999999999999,
+            "effective_vertical_load": 4400.0,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 57,
+      "events": {
+        "order_cache_lookup": 1,
+        "accuracy_dll_call": 86,
+        "phi_zero_upper_optimum": 0,
+        "thin_native_search": 0,
+        "upper_scale_retry": 9,
+        "hsd_border_quality": 0
+      },
+      "analysis_log_sha256": "2907e732ebafed9acc51b9d07a8768475ec6c62a0c5decbaa4e017770188f809",
+      "witness_sha256": {
+        "lower": "62d59438ceef5952d6e48166ced5945e8deafd3cfbd708504c19db2539372314",
+        "upper": "fbe5f93633259582573ae11b5894855fcc867a152192a38e537fb02ec4516e54"
+      }
+    },
+    "P08A": {
+      "previous": {
+        "analysis_seconds": 49.797,
+        "relative_gap": 0.015588677670081997,
+        "lower_fs": 1.440200747264955,
+        "upper_fs": 1.4628279364738583
+      },
+      "analysis_seconds": 51.531,
+      "relative_gap": 0.015588677670081997,
+      "lower_fs": 1.440200747264955,
+      "upper_fs": 1.4628279364738583,
+      "element_counts": [
+        374.0,
+        374.0
+      ],
+      "root_width": 0.0,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "6edeed25559cbceb89ca2e676761ca65e933252333e676e11ecea32718dd09ef",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 222,
+              "elements": 374,
+              "q": 8,
+              "factor": 1.440200747264955,
+              "fs": 1.440200747264955,
+              "objective": 1.000001,
+              "native_audit": 1.1235512520357815e-10,
+              "scale": 50.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 0.0,
+                "equilibrium": 9.467470557522617e-11,
+                "internal_traction": 1.1235512520357815e-10,
+                "boundary_traction": 6.3222902525409925e-12
+              },
+              "load": 1.000001,
+              "value": 1.000001
+            },
+            "raw_lower_errors": {
+              "yield": 0.0,
+              "equilibrium": 4.7337352787613085e-09,
+              "internal_traction": 5.617756260178908e-09,
+              "boundary_traction": 3.161145126270496e-10
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              300.0,
+              600.0
+            ],
+            "gravity_weight": 18000.000000000004,
+            "effective_vertical_load": 18000.000000000007,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 222,
+              "elements": 374,
+              "q": 8,
+              "factor": 1.4628279364738583,
+              "fs": 1.4628279364738583,
+              "objective": 0.999999000000021,
+              "native_audit": 5.4477353184090305e-11,
+              "scale": 50.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 5.478873916362708e-12,
+                "jump_normal": 4.809308311325167e-11,
+                "bonded_interface": 5.4477353184090305e-11,
+                "boundary": 1.0395648993846678e-11,
+                "work": 6.994405055138486e-15,
+                "objective": 1.787459069646502e-14
+              },
+              "value": 0.9999990000000388,
+              "work": 0.999999999999993,
+              "quadrature": 8
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              300.0,
+              600.0
+            ],
+            "gravity_weight": 17999.999999999996,
+            "effective_vertical_load": 18000.000000000007,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 6,
+      "events": {
+        "order_cache_lookup": 3,
+        "accuracy_dll_call": 3,
+        "phi_zero_upper_optimum": 3,
+        "thin_native_search": 0,
+        "upper_scale_retry": 0,
+        "hsd_border_quality": 0
+      },
+      "analysis_log_sha256": "0525ab0a27047c5dc525f47fad0fe076791658801b32bffdf8e334c68b791852",
+      "witness_sha256": {
+        "lower": "78e32f68c218f38ef68b92424e4ae08e09b43a84c7bcc643394dfc72c4e08a4a",
+        "upper": "355ddd0b84786a7e976849a933e0155a1c5b4b902653ec104fe500360b40792f"
+      }
+    },
+    "P09A": {
+      "previous": {
+        "analysis_seconds": 128.562,
+        "relative_gap": 0.018609193286826906,
+        "lower_fs": 0.9630106987217278,
+        "upper_fs": 0.9810998633318361
+      },
+      "analysis_seconds": 137.203,
+      "relative_gap": 0.018609193286826906,
+      "lower_fs": 0.9630106987217278,
+      "upper_fs": 0.9810998633318361,
+      "element_counts": [
+        628.0,
+        628.0
+      ],
+      "root_width": 0.0,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "b22f5dd2e83f676252b7f462214108c325da08d8da3d02543c9e0b5f23f1d3ee",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 351,
+              "elements": 628,
+              "q": 8,
+              "factor": 0.9630106987217278,
+              "fs": 0.9630106987217278,
+              "objective": 1.000001,
+              "native_audit": 8.882281576916284e-10,
+              "scale": 50.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 0.0,
+                "equilibrium": 8.534951356775622e-10,
+                "internal_traction": 8.882281576916284e-10,
+                "boundary_traction": 3.834058144245682e-11
+              },
+              "load": 1.000001,
+              "value": 1.000001
+            },
+            "raw_lower_errors": {
+              "yield": 0.0,
+              "equilibrium": 4.267475678387811e-08,
+              "internal_traction": 4.441140788458142e-08,
+              "boundary_traction": 1.917029072122841e-09
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              300.0,
+              600.0
+            ],
+            "gravity_weight": 18000.0,
+            "effective_vertical_load": 18000.000000000004,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 351,
+              "elements": 628,
+              "q": 8,
+              "factor": 0.9810998633318361,
+              "fs": 0.9810998633318361,
+              "objective": 0.999998999999992,
+              "native_audit": 2.4034231608811214e-10,
+              "scale": 50.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 1.5220696181680496e-10,
+                "jump_normal": 2.3356798192547194e-10,
+                "bonded_interface": 1.6547828038393497e-10,
+                "boundary": 1.295671315731965e-12,
+                "work": 1.0058620603103918e-13,
+                "objective": 1.687538997430238e-14
+              },
+              "value": 0.9999990000000089,
+              "work": 1.0000000000001006,
+              "quadrature": 8
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              300.0,
+              600.0
+            ],
+            "gravity_weight": 18000.0,
+            "effective_vertical_load": 18000.000000000004,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 10,
+      "events": {
+        "order_cache_lookup": 5,
+        "accuracy_dll_call": 5,
+        "phi_zero_upper_optimum": 5,
+        "thin_native_search": 0,
+        "upper_scale_retry": 0,
+        "hsd_border_quality": 0
+      },
+      "analysis_log_sha256": "7bae2cbb0e468a64d9b117df3cdbce70e23e293209784589ce49470ac4925509",
+      "witness_sha256": {
+        "lower": "8897ca742c3e492e4590c3c0212a710f4f29bb09215102830532d22cede40ad0",
+        "upper": "472525f4a9ebeda7e03ac48ee198a75c1449f082c73ad51073bf5444f5f9bbfd"
+      }
+    },
+    "P10A": {
+      "previous": {
+        "analysis_seconds": 650.172,
+        "relative_gap": 0.01771969747465802,
+        "lower_fs": 1.9966936822249568,
+        "upper_fs": 2.0323907609413356
+      },
+      "analysis_seconds": 568.015,
+      "relative_gap": 0.01771969747465802,
+      "lower_fs": 1.9966936822249568,
+      "upper_fs": 2.0323907609413356,
+      "element_counts": [
+        2911.0,
+        2911.0
+      ],
+      "root_width": 0.0,
+      "root_search_incomplete": false,
+      "witness_q": [
+        8,
+        8
+      ],
+      "status": "PASS_TARGET",
+      "input_sha256": "706553eb9d63a7f3adb67fa4c73d3c1a6a56dee86b66dd2f67b31edd9509e3dc",
+      "independent_audit": {
+        "pass": true,
+        "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+        "results": [
+          {
+            "side": "lower",
+            "metadata": {
+              "nodes": 1500,
+              "elements": 2911,
+              "q": 8,
+              "factor": 1.9966936822249568,
+              "fs": 1.9966936822249568,
+              "objective": 1.000001,
+              "native_audit": 6.52473630680106e-10,
+              "scale": 75.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "yield": 0.0,
+                "equilibrium": 2.0227558083368846e-10,
+                "internal_traction": 6.524738527247109e-10,
+                "boundary_traction": 7.69426189428657e-12
+              },
+              "load": 1.000001,
+              "value": 1.000001
+            },
+            "raw_lower_errors": {
+              "yield": 0.0,
+              "equilibrium": 1.5170668562526635e-08,
+              "internal_traction": 4.893553895435332e-08,
+              "boundary_traction": 5.770696420714927e-10
+            },
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              300.0,
+              600.0
+            ],
+            "gravity_weight": 18000.000000000004,
+            "effective_vertical_load": 17999.99999999999,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          },
+          {
+            "side": "upper",
+            "metadata": {
+              "nodes": 1500,
+              "elements": 2911,
+              "q": 8,
+              "factor": 2.0323907609413356,
+              "fs": 2.0323907609413356,
+              "objective": 0.9999990000005866,
+              "native_audit": 1.0843455090281744e-10,
+              "scale": 75.0
+            },
+            "physical_audit": {
+              "pass": true,
+              "errors": {
+                "flow": 3.449109412396682e-11,
+                "jump_normal": 1.0843455090281744e-10,
+                "bonded_interface": 6.4192748339131356e-12,
+                "boundary": 1.0436280136247373e-10,
+                "work": 3.5860203695392556e-14,
+                "objective": 5.406786129924512e-13
+              },
+              "value": 0.9999990000011273,
+              "work": 0.9999999999999641,
+              "quadrature": 8
+            },
+            "raw_lower_errors": {},
+            "raw_lower_pass": true,
+            "endpoint_direction_pass": true,
+            "material_areas": [
+              300.0,
+              600.0
+            ],
+            "gravity_weight": 18000.000000000004,
+            "effective_vertical_load": 17999.99999999999,
+            "independent_body_max_error": 0.0,
+            "pore_pressure_on": false,
+            "pass": true
+          }
+        ]
+      },
+      "solve_count": 18,
+      "events": {
+        "order_cache_lookup": 9,
+        "accuracy_dll_call": 9,
+        "phi_zero_upper_optimum": 9,
+        "thin_native_search": 0,
+        "upper_scale_retry": 0,
+        "hsd_border_quality": 0
+      },
+      "analysis_log_sha256": "c430125d8c2b6a4460ab795b1e286fc863b0e1348a5e8ba6e468b04fce018c84",
+      "witness_sha256": {
+        "lower": "76ae77c63e1aeb0ba1d101ac8a7c33b3deaafb35332a4ef94cc54286fdc9ec48",
+        "upper": "fc1318585836f347e0313eacbb46d463d8f4c66ade25fb869262ea6a57602904"
+      }
+    }
+  }
+}

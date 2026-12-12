@@ -664,6 +664,7 @@ Public Function RPX_FsEndpoint(ByVal mode As String, Optional ByVal hint As Doub
     Dim terminalA As Double, terminalB As Double, nativePoint As Double
     Dim nativeSigned As Boolean, nativeProbeWidth As Double, triedMidpoint As Boolean
     Dim sampleA As Double, sampleB As Double, gridA As Double, gridB As Double, trialFs As Double
+    Dim gridStart As Long, unknownTrial As Double, davisGrid As Boolean, gridExpanded As Boolean
     Dim thinNarrow As Boolean, thinSpan As Double, thinSeedScale As Double
     RPX_AssertInputs "fs_endpoint"
     If XCancel Then err.Raise 18, , "ANALYSIS_CANCELLED"
@@ -878,6 +879,7 @@ Public Function RPX_FsEndpoint(ByVal mode As String, Optional ByVal hint As Doub
             fa = FsValue(a, mode, target): fieldA = xx: objectiveA = XObjective: statusA = XStatus
             If thinNarrow And (mode = "upper" Or thinFsPolicy = "DAVIS_EQUIVALENT") Then
                 gridA = a: gridB = b: sampleA = thinPrimalSample
+                davisGrid = (thinFsPolicy = "DAVIS_EQUIVALENT")
             End If
             If thinNarrow And mode = "upper" And fa < 0# Then
                 ' The fresh own-mesh right sign is already at a. The
@@ -919,6 +921,7 @@ Public Function RPX_FsEndpoint(ByVal mode As String, Optional ByVal hint As Doub
         If hint > 0# And a < 0.15 * hint Then err.Raise 5, , "FS_LOWER_BRACKET_NOT_FOUND floor=hint*0.15;a=" & a
         If hint <= 0# And upperSeed > 0# And a < 0.15 * upperSeed Then err.Raise 5, , "FS_LOWER_BRACKET_NOT_FOUND floor=upper*0.15;a=" & a
         fa = FsValue(a, mode, target): fieldA = xx: objectiveA = XObjective: statusA = XStatus
+        If davisGrid Then sampleB = sampleA: sampleA = thinPrimalSample
     Loop
     Do While fb > 0#
         expansionCount = expansionCount + 1
@@ -948,6 +951,7 @@ Public Function RPX_FsEndpoint(ByVal mode As String, Optional ByVal hint As Doub
             fb = FsValue(nextB, mode, target)
         End If
         b = nextB: fieldB = xx: objectiveB = XObjective: statusB = XStatus
+        If davisGrid Then sampleA = sampleB: sampleB = thinPrimalSample
     Loop
     If mode = "lower" Then
         RPX_DiagEvent "fs_upper_limit", "active=" & limitActive & ";hint=" & upperLimit & ";actual_lower_sign_checks=1"
@@ -1041,24 +1045,39 @@ Public Function RPX_FsEndpoint(ByVal mode As String, Optional ByVal hint As Doub
             If ThinFsContext(mode) And RPX_DirectEnabled() Then
                 ' At most three predicted probes. Unknown leaves both endpoints
                 ' intact and immediately resumes the normal midpoint schedule.
-                If gridA > 0# And expansionCount = 0 And i <= 3 And width > 2# * RFsTolerance * valueScale Then
+                ' Expansion moves the interval outside its seed grid. Start a
+                ' fresh grid only once the actual signed bracket is narrow.
+                If davisGrid And expansionCount > 0 And Not gridExpanded And Not limitActive Then
+                    gridA = a: gridB = b: gridStart = i - 1
+                    gridExpanded = True
+                End If
+                If gridA > 0# And (expansionCount = 0 Or gridExpanded) And i - gridStart <= 3 And width > 2# * RFsTolerance * valueScale Then
                     trialFs = ThinGridTrial(gridA, gridB, a, b, sampleA, sampleB, target, RFsTolerance * valueScale)
                     If trialFs > a And trialFs < b And trialFs <> x Then
+                        ' After two accepted probes, the next point just left of
+                        ' an upper witness often needs a dual sign. Try that LP
+                        ' first on large meshes. The original dual audit decides.
+                        If mode = "upper" And thinFsPolicy = "DAVIS_EQUIVALENT" And re >= 2000 And i - gridStart = 3 And b - trialFs <= RFsTolerance * valueScale Then
+                            Call RPX_AccuracyUpperDualFirstArm(trialFs)
+                        End If
                         nativeSigned = TryNativeFsValue(trialFs, mode, target, fx)
+                        Call RPX_AccuracyUpperDualFirstReset
                         RPX_DiagEvent "thin_grid_trial", "mode=" & mode & ";a=" & a & ";b=" & b & ";trial=" & trialFs & ";accepted=" & nativeSigned & ";sample_a=" & sampleA & ";sample_b=" & sampleB
                         If nativeSigned Then
                             x = trialFs
                             GoTo ApplySignedPoint
                         End If
+                        If XStatus = "NATIVE_SIGN_UNKNOWN" Then unknownTrial = trialFs
                     End If
                     gridA = 0#
                 End If
                 ' Try nearby native-only points before paying for HSD at a
                 ' numerically ambiguous midpoint of a narrow signed bracket.
-                nativePoint = x: nativeSigned = TryNativeFsValue(nativePoint, mode, target, fx)
+                nativePoint = x: nativeSigned = False
+                If x <> unknownTrial Then nativeSigned = TryNativeFsValue(nativePoint, mode, target, fx)
                 ' An unknown midpoint was already tried on this very mesh.
                 ' Keep recovery enabled but avoid repeating the same DLL call.
-                triedMidpoint = (XStatus = "NATIVE_SIGN_UNKNOWN")
+                triedMidpoint = (x = unknownTrial Or XStatus = "NATIVE_SIGN_UNKNOWN")
                 If Not nativeSigned Then
                     nativePoint = a + 0.3 * width
                     If nativePoint <> x Then nativeSigned = TryNativeFsValue(nativePoint, mode, target, fx)

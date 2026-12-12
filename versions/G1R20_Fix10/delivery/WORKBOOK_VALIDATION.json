@@ -29,8 +29,8 @@
   "runtime_available": true,
   "reopen_compile": "PASS",
   "reopened_hsd_linear_trace": 0,
-  "workbook_sha256": "cf61146c8deb05815765e71b63aa68b0afe3975249ac274687f55745a1362e87",
-  "previous_workbook_sha256": "4450fef7064bc55375fd4b10659bc8dca2a8d602f641f72d451ed27cc1a353b0",
+  "workbook_sha256": "089af0ff29ce5b8456b7d0696bd5edde41b533a23e613f1783bab7224cdd56c9",
+  "previous_workbook_sha256": "cf61146c8deb05815765e71b63aa68b0afe3975249ac274687f55745a1362e87",
   "issue40_budget_fix_20261210": {
     "status": "PASS",
     "compile": "PASS",
@@ -115,6 +115,29 @@
         "lower_fs": 0.6750796289062502,
         "upper_fs": 0.6881536132812502,
         "relative_gap": 0.019180847371387474,
+        "witness_q": [
+          8,
+          8
+        ],
+        "root_width": 9.37500000000036e-05,
+        "independent_audit": "PASS"
+      }
+    }
+  },
+  "p06n_20min_validation_20261213": {
+    "compile": "PASS",
+    "reopen_compile": "PASS",
+    "embedded_modules": 64,
+    "excel_version": "16.0",
+    "workbook_sha256": "089af0ff29ce5b8456b7d0696bd5edde41b533a23e613f1783bab7224cdd56c9",
+    "source_bundle_sha256": "ed66afdc31e4120432d9f46e5c90587b5ee5f598910c1177f6309976259060d7",
+    "cases": {
+      "P06N": {
+        "status": "PASS_TARGET",
+        "analysis_seconds": 962.781,
+        "lower_fs": 0.6751347656250002,
+        "upper_fs": 0.6881536132812502,
+        "relative_gap": 0.019099183793666482,
         "witness_q": [
           8,
           8
