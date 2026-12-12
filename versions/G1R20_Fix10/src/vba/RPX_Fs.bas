@@ -51,6 +51,7 @@ Private thinFsPolicy As String, thinFsPhase As String, thinFsEpoch As Long
 Private thinWitnessReady As Boolean, thinWitnessFactor As Double, thinWitnessObjective As Double, thinWitnessStatus As String
 Private thinWitnessField() As Double
 Private thinOppReady As Boolean, thinOppFactor As Double, thinOppResidual As Double, thinOppObjective As Double, thinOppStatus As String
+Private thinPrimalSample As Double
 Private thinOppField() As Double, thinDualReady As Boolean, thinDualFactor As Double
 Private Function TryFsValue(ByVal factor As Double, ByVal mode As String, ByVal target As Double, ByRef value As Double, Optional ByVal preferUpperDual As Boolean = False, Optional ByVal skipDirect As Boolean = False) As Boolean
     Dim message As String, source As String, number As Long, errorLine As Long
@@ -207,7 +208,7 @@ Public Function RPX_Bound(ByVal mode As String, Optional ByVal strengthFactor As
         If analyticalUpper Then
             directAccepted = RPX_AccuracyPhiZeroUpper()
         Else
-            directAccepted = RPX_AccuracyDirectBound(strengthFactor, mode)
+            directAccepted = RPX_AccuracyDirectBound(strengthFactor, mode, thinPrimalSample)
         End If
         If directAccepted Then
             RProgramKind = mode: RProgramFs = strengthFactor: RPX_Bound = RValue
@@ -288,6 +289,7 @@ Private Function FixedLowerFsEnabled() As Boolean
     FixedLowerFsEnabled = (enabled = 1 Or RPX_AccuracyEnabled())
 End Function
 Private Function FsValue(ByVal factor As Double, ByVal mode As String, ByVal target As Double, Optional ByVal allowRecovery As Boolean = True, Optional ByVal nativeOnly As Boolean = False, Optional ByVal analyticalUpper As Boolean = False, Optional ByVal skipDirect As Boolean = False) As Double
+    thinPrimalSample = 0#
     FsValue = FsValueCore(factor, mode, target, allowRecovery, nativeOnly, analyticalUpper, skipDirect)
     If RPX_ThinChainBudgetActive And XStatus <> "NATIVE_SIGN_UNKNOWN" Then ThinFsObserve factor, mode, FsValue
 End Function
@@ -619,6 +621,28 @@ Private Function UpperLimitUsable(ByVal upperLimit As Double, ByVal meshKey As S
     If RPX_AuditRejected Or RFsSearchIncomplete Or Not FsArrayReady(upperFieldB) Then Exit Function
     UpperLimitUsable = True
 End Function
+' Use two audited original primal objective samples only to rank trial
+' points on the same bisection grid. Neither sample supplies a sign.
+' Descend the original tree so even round-off at a grid point is unchanged.
+Private Function ThinGridTrial(ByVal gridA As Double, ByVal gridB As Double, ByVal a As Double, ByVal b As Double, ByVal sampleA As Double, ByVal sampleB As Double, ByVal target As Double, ByVal tol As Double) As Double
+    Dim predicted As Double, mid As Double, depth As Long
+    If gridA <= 0# Or gridA > a Or gridB < b Or b <= a Or tol <= 0# Then Exit Function
+    If sampleA <= target Or sampleB >= target Or sampleB <= 0# Then Exit Function
+    If sampleA > 2# Or sampleB < 0.5 Or sampleA - sampleB < 0.00000001 Then Exit Function
+    predicted = a * Exp(Log(b / a) * (Log(sampleA / target) / Log(sampleA / sampleB)))
+    For depth = 1 To 12
+        mid = (gridA + gridB) / 2#
+        If mid <= gridA Or mid >= gridB Then Exit Function
+        If gridB - gridA <= tol Then
+            If predicted < mid Then mid = gridA Else mid = gridB
+            If mid <= a Then mid = gridB
+            If mid >= b Then mid = gridA
+            If mid > a And mid < b Then ThinGridTrial = mid
+            Exit Function
+        End If
+        If predicted < mid Then gridB = mid Else gridA = mid
+    Next depth
+End Function
 Public Function RPX_FsEndpoint(ByVal mode As String, Optional ByVal hint As Double = 0#, Optional ByVal hintRatio As Double = 0.1, Optional ByVal upperSeed As Double = 0#) As Double
     Dim a As Double, b As Double, fa As Double, fb As Double, x As Double, fx As Double, target As Double, i As Long
     Dim width As Double, factor As Double, valueScale As Double
@@ -639,6 +663,7 @@ Public Function RPX_FsEndpoint(ByVal mode As String, Optional ByVal hint As Doub
     Dim terminalEnabled As Boolean, terminalActive As Boolean, terminalProgress As Boolean
     Dim terminalA As Double, terminalB As Double, nativePoint As Double
     Dim nativeSigned As Boolean, nativeProbeWidth As Double, triedMidpoint As Boolean
+    Dim sampleA As Double, sampleB As Double, gridA As Double, gridB As Double, trialFs As Double
     Dim thinNarrow As Boolean, thinSpan As Double, thinSeedScale As Double
     RPX_AssertInputs "fs_endpoint"
     If XCancel Then err.Raise 18, , "ANALYSIS_CANCELLED"
@@ -851,6 +876,9 @@ Public Function RPX_FsEndpoint(ByVal mode As String, Optional ByVal hint As Doub
             End If
             If thinNarrow Then RPX_DiagEvent "thin_fs_seed", "mode=" & mode & ";hint=" & hint & ";a=" & a & ";b=" & b & ";span=" & b - a & ";fresh_own_mesh_signs=1;local_expansion=2"
             fa = FsValue(a, mode, target): fieldA = xx: objectiveA = XObjective: statusA = XStatus
+            If thinNarrow And (mode = "upper" Or thinFsPolicy = "DAVIS_EQUIVALENT") Then
+                gridA = a: gridB = b: sampleA = thinPrimalSample
+            End If
             If thinNarrow And mode = "upper" And fa < 0# Then
                 ' The fresh own-mesh right sign is already at a. The
                 ' expansion below promotes it to b before consuming fb.
@@ -868,6 +896,7 @@ Public Function RPX_FsEndpoint(ByVal mode As String, Optional ByVal hint As Doub
             Else
                 fb = FsValue(b, mode, target)
             End If
+            If gridA > 0# And Not limitActive Then sampleB = thinPrimalSample
             If Not (thinNarrow And mode = "upper" And fa < 0#) Then
                 fieldB = xx: objectiveB = XObjective: statusB = XStatus
             End If
@@ -1010,6 +1039,20 @@ Public Function RPX_FsEndpoint(ByVal mode As String, Optional ByVal hint As Doub
         End If
         If width <= nativeProbeWidth Then
             If ThinFsContext(mode) And RPX_DirectEnabled() Then
+                ' At most three predicted probes. Unknown leaves both endpoints
+                ' intact and immediately resumes the normal midpoint schedule.
+                If gridA > 0# And expansionCount = 0 And i <= 3 And width > 2# * RFsTolerance * valueScale Then
+                    trialFs = ThinGridTrial(gridA, gridB, a, b, sampleA, sampleB, target, RFsTolerance * valueScale)
+                    If trialFs > a And trialFs < b And trialFs <> x Then
+                        nativeSigned = TryNativeFsValue(trialFs, mode, target, fx)
+                        RPX_DiagEvent "thin_grid_trial", "mode=" & mode & ";a=" & a & ";b=" & b & ";trial=" & trialFs & ";accepted=" & nativeSigned & ";sample_a=" & sampleA & ";sample_b=" & sampleB
+                        If nativeSigned Then
+                            x = trialFs
+                            GoTo ApplySignedPoint
+                        End If
+                    End If
+                    gridA = 0#
+                End If
                 ' Try nearby native-only points before paying for HSD at a
                 ' numerically ambiguous midpoint of a narrow signed bracket.
                 nativePoint = x: nativeSigned = TryNativeFsValue(nativePoint, mode, target, fx)
@@ -1039,6 +1082,9 @@ Public Function RPX_FsEndpoint(ByVal mode As String, Optional ByVal hint As Doub
             End If
         End If
 ApplySignedPoint:
+        If gridA > 0# Then
+            If fx >= 0# Then sampleA = thinPrimalSample Else sampleB = thinPrimalSample
+        End If
         If fx >= 0# Then
             a = x: fa = fx: fieldA = xx: objectiveA = XObjective: statusA = XStatus
         Else

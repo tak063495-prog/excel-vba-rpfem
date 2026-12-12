@@ -90,12 +90,12 @@
       "cp932_sha256": "ec54485fb54a8ad6568a5b138c3db8f46ec7f397c3197d76117ba8c1d8c7d08f"
     },
     "RPX_AccuracyNative.bas": {
-      "utf8_sha256": "5f18ecf08c835f73e9d59e80d1a0cfa242c7e7522e0e5856b9f481134e14b52e",
-      "cp932_sha256": "5f18ecf08c835f73e9d59e80d1a0cfa242c7e7522e0e5856b9f481134e14b52e"
+      "utf8_sha256": "d49a475f9715b341d4f0445b7b11f0d76f2d7fd95a6d4d2f8b034866db87c562",
+      "cp932_sha256": "d49a475f9715b341d4f0445b7b11f0d76f2d7fd95a6d4d2f8b034866db87c562"
     },
     "RPX_Adapt.bas": {
-      "utf8_sha256": "fb97ae43584bc45e4c3e7823f6b5f4b9ae4a86fbaf914c63e1e24dc80f28145b",
-      "cp932_sha256": "fb97ae43584bc45e4c3e7823f6b5f4b9ae4a86fbaf914c63e1e24dc80f28145b"
+      "utf8_sha256": "918ebdbb71c3d30d921725f8b4477d054e6edf6422df932b8e5622b9718d2a90",
+      "cp932_sha256": "918ebdbb71c3d30d921725f8b4477d054e6edf6422df932b8e5622b9718d2a90"
     },
     "RPX_Affine.bas": {
       "utf8_sha256": "1db43674855d97522da6c1ee68cbaad7f60bc197ae7980e7d4d16b57547e5d8c",
@@ -170,8 +170,8 @@
       "cp932_sha256": "df4f932f1e1b7b7390d062057f219c310643b7ce659231b1c3d4abdb7174466c"
     },
     "RPX_Fs.bas": {
-      "utf8_sha256": "82d0c92cac91c10860013927ca06f7fea8958c196a63f8eb6cc7043490d94847",
-      "cp932_sha256": "82d0c92cac91c10860013927ca06f7fea8958c196a63f8eb6cc7043490d94847"
+      "utf8_sha256": "8ba4427ec4e0fc0dba41a86be148a4897c75caa68a93d680f4ae46c685d2f0a6",
+      "cp932_sha256": "8ba4427ec4e0fc0dba41a86be148a4897c75caa68a93d680f4ae46c685d2f0a6"
     },
     "RPX_Guard.bas": {
       "utf8_sha256": "7da7a95cf4ce913cb1025fe3075b0aeaaf6f2b301b6eb50eaea46bd6b2e5ba8f",
@@ -356,8 +356,8 @@
   "runtime_dll_sha256": "66da1a21be43cd2b3a3bfbaa9d13aad5fb1fd1960e1bf2507cc4e1cfa9ebe70b",
   "assets": {},
   "p06_native_complete_claimed": false,
-  "scope": "Fix10 performance, issue40 deadline corrections, optional EXSSAS ground import and audited 2% speed preset with deferred KKT and phi-zero primal/dual checks.",
+  "scope": "Fix10 performance, issue40 deadline corrections, optional EXSSAS ground import and audited 2% speed preset with deferred KKT and phi-zero primal/dual checks and signed thin-layer grid probes.",
   "validation_warning": "Candidate; validated by same-machine A/B benchmarks and independent physical audits.",
   "source_is_authoritative": "src/vba and src/workbook; UTF8 and CP932 decoded text exactly equal; all release bytes preserved by .gitattributes",
-  "source_bundle_sha256": "523e1762b08898f917ac295b6917ae5583b054c42b60b7b1efde36fb1c66deb4"
+  "source_bundle_sha256": "8cb6f27d24a39f124831d33aeff4f50079aefdfe20b188f87413b4fbf1368775"
 }

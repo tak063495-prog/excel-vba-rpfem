@@ -1157,7 +1157,7 @@ Public Function RPX_AccuracyPhiZeroUpper() As Boolean
     RPX_DiagEvent "phi_zero_upper_optimum", "q=8;objective=" & objective & ";dual=" & AccuracyNativeDualObjective & ";gap=" & mismatch & ";unit_sign=" & signOnly
     RPX_AccuracyPhiZeroUpper = True
 End Function
-Public Function RPX_AccuracyDirectBound(ByVal factor As Double, ByVal mode As String) As Boolean
+Public Function RPX_AccuracyDirectBound(ByVal factor As Double, ByVal mode As String, Optional ByRef primalSample As Double = 0#) As Boolean
     Dim original As RPX_AccuracyProgram, candidate() As Double, originalDual() As Double
     Dim oldX() As Double, oldSlack() As Double, hadX As Boolean, hadSlack As Boolean, objective As Double, measured As Double, audit As Double, raw() As Double
     Dim seconds As Double, oldStatus As String, oldObjective As Double, oldValue As Double, oldAudit As Double
@@ -1181,6 +1181,7 @@ Public Function RPX_AccuracyDirectBound(ByVal factor As Double, ByVal mode As St
     AccuracyNativeEquality = 0#: AccuracyNativeCone = 0#: primalEquilibrate = -1: primalRole = "none"
     If RPX_ThinUpperProtectOn() Then Call RPX_ThinUpperProtectCheck("root_trial")
     useDualFirst = ConsumeUpperDualFirst(factor, mode)
+    primalSample = 0#
     If Not RPX_DirectEnabled() Then Exit Function
     seconds = CDbl(RPX_Setting("DIRECT_DLL_SECONDS", 5))
     If Not RPX_SchurFinite(seconds) Or seconds <= 0# Or seconds > 600# Then err.Raise 5, "RPX_AccuracyNative", "INVALID_DIRECT_DLL_SECONDS"
@@ -1483,6 +1484,18 @@ Restore:
     endDetail = endDetail & ";dual_stat=" & dualStatLog & ";dual_cone=" & dualConeLog & ";dual_objective=" & dualObjectiveLog
     endDetail = endDetail & ";last_call_id=" & accuracyCallSequence & ";candidate_call_id=" & candidateCallId
     RPX_DiagEvent "direct_dll_end", endDetail & ";fallback=" & CStr(Not accepted) & ";message=" & message
+    ' Scheduling only. Never expose a ray margin, helper objective or
+    ' recovered field as a sample of the original objective. For lower
+    ' problems a time-limited, audited iterate can also rank trial points.
+    ' A pivot retry changes the numerical factorization only. Its candidate
+    ' must pass the same original constraints and field gate before use.
+    If RPX_ThinChainBudgetActive And accepted And primalAuditPass And (primalRole = "original_primal" Or primalRole = "original_primal_pivot_retry") Then
+        If primalStatus = 1 Or primalStatus = 4 Or (mode = "lower" And primalStatus = 9) Then
+            If RPX_SchurFinite(primalObjective) Then
+                If mode = "upper" Then primalSample = primalObjective Else primalSample = -primalObjective
+            End If
+        End If
+    End If
     RPX_AccuracyDirectBound = accepted
     Exit Function
 Rejected:

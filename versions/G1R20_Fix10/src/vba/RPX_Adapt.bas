@@ -3111,7 +3111,8 @@ Private Function Fix9AuxUpper(ByVal factor As Double, ByVal purpose As String, B
     RPX_ThinChainUpperActive = True
     RSubdivisions = 8: RFsActive = True: RStrengthFactor = factor: RPX_OrderMode = "upper"
     Call RPX_SchurDeactivate: Call RPX_LDLRelease: Call RPX_CapacityAssembly("upper")
-    Call RPX_AssembleUpper: Call RPX_ResetPreparedState: Call RPX_Compile
+    ' The indicator is DLL-only. It never runs the VBA KKT solver.
+    Call RPX_AssembleUpper: Call RPX_ResetPreparedState: Call RPX_Compile(True)
     If Not RPX_AccuracyExport(factor, "upper", pr) Then GoTo AuxDone
     seconds = Fix8Number("DIRECT_DLL_SECONDS", 5, 0.000001, 600)
     seconds = RPX_ThinUpperDllSeconds(seconds, pr.coneCount - 1)
