@@ -29,8 +29,8 @@
   "runtime_available": true,
   "reopen_compile": "PASS",
   "reopened_hsd_linear_trace": 0,
-  "workbook_sha256": "43bf4bfa43eb04548eef3383ee8864264d03bff6155e5b9f6fd6d46fb10377cd",
-  "previous_workbook_sha256": "4c3a59ce3e273fc871fb92fe15bf7b1c1b81e1cced2e599a57d8e704e4b81521",
+  "workbook_sha256": "4450fef7064bc55375fd4b10659bc8dca2a8d602f641f72d451ed27cc1a353b0",
+  "previous_workbook_sha256": "43bf4bfa43eb04548eef3383ee8864264d03bff6155e5b9f6fd6d46fb10377cd",
   "issue40_budget_fix_20261210": {
     "status": "PASS",
     "compile": "PASS",
@@ -52,20 +52,20 @@
     "source_bundle_sha256": "e70c0ce9a1b96253c45d5e282d97aefabd0d37c29fd9be979da2f153c8f1faa5",
     "p06_native_complete_claimed": false
   },
-  "p06_thin_layer_validation_20261213": {
+  "speed_validation_20261213": {
     "compile": "PASS",
     "reopen_compile": "PASS",
     "embedded_modules": 64,
     "excel_version": "16.0",
-    "workbook_sha256": "43bf4bfa43eb04548eef3383ee8864264d03bff6155e5b9f6fd6d46fb10377cd",
-    "source_bundle_sha256": "bb25f51431a931bf9f5d8a78b33c0849aa98ef7cf1f72a11043957310135d50c",
+    "workbook_sha256": "4450fef7064bc55375fd4b10659bc8dca2a8d602f641f72d451ed27cc1a353b0",
+    "source_bundle_sha256": "523e1762b08898f917ac295b6917ae5583b054c42b60b7b1efde36fb1c66deb4",
     "cases": {
       "P06A": {
         "status": "PASS_TARGET",
-        "analysis_seconds": 1999.172,
+        "analysis_seconds": 1623.391,
         "lower_fs": 0.8442963867187501,
-        "upper_fs": 0.858129248046875,
-        "relative_gap": 0.0162507671943383,
+        "upper_fs": 0.858075054550171,
+        "relative_gap": 0.016187616283260126,
         "witness_q": [
           8,
           8
@@ -75,15 +75,15 @@
       },
       "P06N": {
         "status": "PASS_TARGET",
-        "analysis_seconds": 4169.203,
+        "analysis_seconds": 2028.281,
         "lower_fs": 0.6750796289062502,
-        "upper_fs": 0.6881873632812501,
-        "relative_gap": 0.01922988592860627,
+        "upper_fs": 0.6881536132812502,
+        "relative_gap": 0.019180847371387474,
         "witness_q": [
           8,
           8
         ],
-        "root_width": 9.18749999999635e-05,
+        "root_width": 9.37500000000036e-05,
         "independent_audit": "PASS"
       }
     }

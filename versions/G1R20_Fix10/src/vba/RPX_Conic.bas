@@ -80,6 +80,7 @@ Private stageHotReady As Boolean
 Private contextGuardClock As Double
 Private contextGuardReady As Boolean
 Public RPX_OrderMode As String
+Private kktPending As Boolean
 Private cacheUpperValid As Boolean, cacheLowerValid As Boolean
 Private cacheUpperN As Long, cacheLowerN As Long
 Private cacheUpperKey As String, cacheLowerKey As String
@@ -498,15 +499,9 @@ Public Sub RPX_IndexRows(ByVal rows As Collection, ByVal rhs As Collection, ByRe
     i = 1
     For Each item In rhs: indexedRhs(i) = CDbl(item): i = i + 1: Next item
 End Sub
-Public Sub RPX_Compile()
+Public Sub RPX_Compile(Optional ByVal deferKkt As Boolean = False)
     RPX_NativeBulkReset
-    Dim indexedRows() As Object, indexedRhs() As Double
-    Dim i As Long, j As Long, k As Long, r As Long, p As Long, cnt As Long, id As Long, col As Long
-    Dim keys As Variant, key As Variant, row As Object, ids As Object, rows As Collection, rec As Collection, off As Variant
-    Dim columns() As Object, permCols() As Object, valueScale As Double, original As Long, other As Long, nv As Long
-    Dim patterns As Object, signature As String
-    Dim keyIds() As Long, nKeys As Long, ki As Long
-    Dim orderReason As String, orderHit As Long, largest As Double, ratio As Double
+    Dim i As Long, p As Long, valueScale As Double, largest As Double, ratio As Double
     RPX_DiagBegin dpConvert
     RPX_Stage "compile arrays": XM = rawEqCount
     If XB = 0 Then err.Raise 5, , "?L?o?E?~??????n?a???e?U?1?n?B???b?V???E?T???E????E?d???d?m?F????A?-???3????B"
@@ -548,6 +543,25 @@ Public Sub RPX_Compile()
             XEId(p) = rawEqId(p): XEVal(p) = rawEqVal(p) / valueScale
         Next p
     Next i
+    RPX_DiagEnd dpConvert
+    ' The direct DLL uses the original rows and cones. Only the fallback
+    ' solvers need a KKT ordering, slot map and symbolic factorization.
+    kktPending = True
+    If Not deferKkt Then RPX_EnsureKkt
+    XOriginalCompiled.ready = True
+    Set rawEq = Nothing: Set rawCones = Nothing: Set rawRhs = Nothing
+    Erase rawEqPtr: Erase rawEqId: Erase rawEqVal: Erase rawEqRhs: Erase objVals
+    rawEqCount = 0: rawEqCap = 0: rawEqNnz = 0: rawEqValCap = 0: objCap = 0
+End Sub
+
+Public Sub RPX_EnsureKkt()
+    Dim i As Long, j As Long, k As Long, p As Long, id As Long, col As Long
+    Dim columns() As Object, permCols() As Object, original As Long, nv As Long
+    Dim patterns As Object, signature As String
+    Dim keyIds() As Long, nKeys As Long, ki As Long
+    Dim orderReason As String, orderHit As Long
+    If Not kktPending Then Exit Sub
+    RPX_DiagBegin dpConvert
     nv = XN + XM
     RPX_CapacityCheck "before_kkt_pattern", 2400# * nv + 32# * XEPtr(XM) + 400# * XB
     If NativeCompilePattern(nv) Then GoTo CompiledPattern
@@ -640,10 +654,7 @@ CompiledPattern:
         For i = 0 To nv - 1: RPX_ReleaseRow permCols(i): Next i
         RPX_ReleaseRow patterns
     End If
-    XOriginalCompiled.ready = True
-    Set rawEq = Nothing: Set rawCones = Nothing: Set rawRhs = Nothing
-    Erase rawEqPtr: Erase rawEqId: Erase rawEqVal: Erase rawEqRhs: Erase objVals
-    rawEqCount = 0: rawEqCap = 0: rawEqNnz = 0: rawEqValCap = 0: objCap = 0
+    kktPending = False
 End Sub
 
 Private Function NativeCompilePattern(ByVal nv As Long) As Boolean
@@ -933,6 +944,7 @@ Public Sub RPX_OriginalGuideClear()
 End Sub
 Public Sub RPX_ClearOriginalCompiled()
     Dim blank As RPX_OriginalCompiledData
+    kktPending = False
     XOriginalCompiled = blank: RPX_OriginalGuideClear
 End Sub
 Public Function RPX_OriginalPhysicalZeroCostUpper() As Boolean

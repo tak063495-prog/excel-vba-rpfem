@@ -2,6 +2,12 @@
 
 `G1R20 Fix9 rc9d` をベースにした **VBA 純実装の高速化版** です。統合 DLL（`rpfem_native_x64.dll`、SHA256 `66da1a21be43cd2b3a3bfbaa9d13aad5fb1fd1960e1bf2507cc4e1cfa9ebe70b`）は変更せず、物理式・構成則・Davis 方針・q8 原物理監査・許容差・根幅条件をすべて維持しています。
 
+## 2%標準設定の高速化（2026年12月13日）
+
+[配布フォルダー](delivery) の xlsm と DLL を同じフォルダーに置き、64 bit Excel で設定シートの「2%標準の設定」またはマクロ `RPX_Speed2pctPreset` を実行します。ブックを開いた直後の通常設定では直接解法が無効です。
+
+上界の再試行、摩擦角0°の主・双対解の照合、予備ソルバーの行列構築を見直しました。[全26ケースの計算時間とGAP](../../validation/G1R20_Fix10_speed_20261213/README_JA.md) を参照してください。
+
 ## 変更内容（変更 9 モジュール）
 
 1. **上下界モデル組立の直接配列化（`RPX_Conic.bas`, `RPX_Upper.bas`, `RPX_Lower.bas`）**
