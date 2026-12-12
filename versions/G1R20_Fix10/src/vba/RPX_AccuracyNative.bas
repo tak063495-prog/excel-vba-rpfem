@@ -267,7 +267,7 @@ Public Function RPX_AccuracySolve(ByRef pr As RPX_AccuracyProgram, ByVal seconds
     Dim packedEquilibrate As Long
     RPX_AccuracySolve = AccuracySolveCore(pr, seconds, answer, modifiedDual, False, packedEquilibrate)
 End Function
-Private Function AccuracySolveCore(ByRef pr As RPX_AccuracyProgram, ByVal seconds As Double, ByRef answer() As Double, ByRef modifiedDual() As Double, ByVal thinUpperRetry As Boolean, ByRef packedEquilibrate As Long) As Boolean
+Private Function AccuracySolveCore(ByRef pr As RPX_AccuracyProgram, ByVal seconds As Double, ByRef answer() As Double, ByRef modifiedDual() As Double, ByVal thinUpperRetry As Boolean, ByRef packedEquilibrate As Long, Optional ByVal retryScaled As Boolean = False) As Boolean
     Dim descriptor(0 To 87) As Byte, settings(0 To 127) As Byte, progress(0 To 79) As Byte
 #If Win64 Then
     Dim handle As LongLong, rc As Long, state As Long, number As Long, message As String, source As String
@@ -345,6 +345,15 @@ Private Function AccuracySolveCore(ByRef pr As RPX_AccuracyProgram, ByVal second
         If Not RPX_SchurFinite(upperEqu) Or (upperEqu <> 0# And upperEqu <> 1#) Then err.Raise 5, "RPX_AccuracyNative", "INVALID_ACCURACY_DLL_UPPER_EQUILIBRATE"
         upperEquilibrateSetting = CLng(upperEqu)
         If upperEquilibrateSetting = 1 Then equ = 1#
+        If retryScaled And thinOriginal Then
+            ' A second factorization can resolve a near-unit objective on
+            ' ill-conditioned thin meshes without changing the original LP.
+            PackDouble settings, 88, 0.000000001
+            programRole = "original_primal_pivot_retry"
+        ElseIf retryScaled Then
+            equ = 1#
+            programRole = "original_primal_scaled_retry"
+        End If
     End If
     PackLong settings, 84, CLng(equ): packedEquilibrate = CLng(equ): AccuracyNativeEquilibrate = packedEquilibrate
     If thinOriginal Then RPX_DiagEvent "thin_dll_equilibrate", "mode=" & pr.mode & ";Fs=" & pr.factor & ";equilibrate=" & packedEquilibrate & ";status5_retry=" & thinUpperRetry
@@ -407,9 +416,10 @@ Cleanup:
     callDetail = callDetail & ";iterations=" & AccuracyNativeIterations & ";cancelled=" & cancelled & ";finite_candidate=" & valid
     RPX_DiagEvent "accuracy_dll_call", callDetail & ";status_is_not_certificate=1"
     If valid Then AccuracyNativeReason = "CANDIDATE_REQUIRES_ORIGINAL_AUDIT" Else AccuracyNativeReason = "ACCURACY_DLL_NO_FINITE_CANDIDATE"
+    ' Resume Cleanup re-enables Failed. Do not re-enter Cleanup on
+    ' cancellation or on any error propagated after the handle was freed.
+    On Error GoTo 0
     If number = 5 And message = "THIN_UPPER_LOWER_PROTECT" Then
-        ' Resume Cleanup re-enables the handler: disable it before propagating.
-        On Error GoTo 0
         If XCancel Then err.Raise 18, "RPX_AccuracyNative", "ANALYSIS_CANCELLED"
         err.Raise number, source, message
     End If
@@ -1105,6 +1115,48 @@ Public Function RPX_ThinUpperDllSeconds(ByVal ordinary As Double, ByVal cones As
     If thinFloor > ordinary Then RPX_ThinUpperDllSeconds = thinFloor
     RPX_DiagEvent "thin_layer_budget", "solver=dll_upper;mode=upper;cones=" & cones & ";ordinary=" & ordinary & ";floor=" & thinFloor & ";applied=" & RPX_ThinUpperDllSeconds
 End Function
+' For the analytical phi=0 root the actual work at F=1 is needed.
+' A search sign alone cannot supply it. Check both original vectors, their
+' objective agreement and the physical field before the usual Fs rescaling.
+Public Function RPX_AccuracyPhiZeroUpper() As Boolean
+    Dim original As RPX_AccuracyProgram, primal() As Double, dual() As Double
+    Dim objective As Double, measured As Double, audit As Double, raw() As Double
+    Dim seconds As Double, mismatch As Double, e As Long, signOnly As Boolean
+    If Not RPX_DirectEnabled() Or RStrengthFactor <> 1# Or RPX_OrderMode <> "upper" Then Exit Function
+    For e = 0 To re - 1
+        If RMaterials(RMatId(e)).friction <> 0# Then Exit Function
+    Next e
+    If Not RPX_AccuracyExport(1#, "upper", original) Then Exit Function
+    seconds = CDbl(RPX_Setting("ACCURACY_DLL_SECONDS", 120))
+    If Not RPX_SchurFinite(seconds) Or seconds <= 0# Or seconds > 600# Then Exit Function
+    If Not RPX_AccuracySolve(original, seconds, primal, dual) Then Exit Function
+    If XCancel Then err.Raise 18, "RPX_AccuracyNative", "ANALYSIS_CANCELLED"
+    If AccuracyNativeSolverStatus <> 1 And AccuracyNativeSolverStatus <> 4 Then Exit Function
+    If Not RPX_AccuracyPrimalAudit(original, primal, objective) Then Exit Function
+    If objective <= 0# Or AccuracyNativeEquality >= 0.00000001 Or AccuracyNativeCone >= 0.00000001 Then Exit Function
+    ' The Boolean tests a sign at unit load. Here the dual must be feasible
+    ' and match the primal optimum, which may lie on either side of one.
+    signOnly = RPX_AccuracyDualAudit(original, dual, "analytical_upper")
+    If Not AccuracyNativeDualAudited Or AccuracyNativeDualAuditCallId <> AccuracyNativeCallId Then Exit Function
+    If AccuracyNativeDualObjective <= 0# Or Not RPX_SchurFinite(AccuracyNativeDualObjective) Then Exit Function
+    If AccuracyNativeDualStat >= 0.0000001 Or AccuracyNativeDualCone >= 0.00000001 Then Exit Function
+    mismatch = Abs(objective - AccuracyNativeDualObjective)
+    If mismatch >= 0.00000001 * (1# + objective) Then Exit Function
+    If Not RPX_FieldGate("upper", primal, 1#, 8, objective, measured, audit, raw) Then Exit Function
+    If Not RPX_SchurFinite(measured) Or measured <= 0# Then Exit Function
+    If Abs(measured - objective) >= 0.00000001 * (1# + objective) Then Exit Function
+    RPX_AssertInputs "phi_zero_upper"
+    If Not CurrentProgram(original) Then Exit Function
+    xx = primal: XObjective = objective: XGap = mismatch
+    XPrimalResidual = WorksheetFunction.Max(AccuracyNativeEquality, AccuracyNativeCone)
+    XDualResidual = WorksheetFunction.Max(AccuracyNativeDualStat, AccuracyNativeDualCone)
+    Call RPX_AuditUpper
+    XStatus = "OPTIMAL"
+    CaptureAccuracyProof original, primal, False
+    CaptureAccuracyProof original, dual, True
+    RPX_DiagEvent "phi_zero_upper_optimum", "q=8;objective=" & objective & ";dual=" & AccuracyNativeDualObjective & ";gap=" & mismatch & ";unit_sign=" & signOnly
+    RPX_AccuracyPhiZeroUpper = True
+End Function
 Public Function RPX_AccuracyDirectBound(ByVal factor As Double, ByVal mode As String) As Boolean
     Dim original As RPX_AccuracyProgram, candidate() As Double, originalDual() As Double
     Dim oldX() As Double, oldSlack() As Double, hadX As Boolean, hadSlack As Boolean, objective As Double, measured As Double, audit As Double, raw() As Double
@@ -1266,6 +1318,45 @@ Public Function RPX_AccuracyDirectBound(ByVal factor As Double, ByVal mode As St
     End If
     If Not accepted And useDualRepairDirect Then
         If TryOriginalDualLinearRepair(original, originalDual) Then kind = "original_dual": accepted = True
+    End If
+    ' A small primal cone defect can be cheaper to resolve by equilibrating
+    ' the original LP than by solving the dual helper and then cold HSD.
+    ' Use only the unspent direct budget. Never replace the first candidate
+    ' unless the new vector passes the original and physical gates at this Fs.
+    If Not accepted And mode = "upper" Then
+        Dim retryCone As Boolean, retryPivot As Boolean
+        If RPX_ThinChainBudgetActive Then
+            If RPX_ThinChainUpperActive And re >= 2000 And original.policy = "DAVIS_EQUIVALENT" Then
+                retryPivot = (primalAuditPass And primalObjective > 0.999999 And primalObjective < 1.0005)
+            End If
+        ElseIf primalEquilibrate = 0 Then
+            retryCone = (Not primalAuditPass And primalObjective <= 0.999999 And primalCone > 0.0000001 And primalCone < 0.0001)
+        End If
+        If retryCone Or retryPivot Then
+            remaining = seconds - (RPX_DiagClock() - started)
+            If remaining > 0.05 Then
+                Dim retryX() As Double, retryDual() As Double, retryEqu As Long, retryObj As Double
+                beforeRepairReason = AccuracyNativeReason: beforeRepairIterations = AccuracyNativeIterations
+                ok = AccuracySolveCore(original, remaining, retryX, retryDual, False, retryEqu, True)
+                If XCancel Then err.Raise 18, "RPX_AccuracyNative", "ANALYSIS_CANCELLED"
+                If ok Then ok = (AccuracyNativeSolverStatus = 1 Or AccuracyNativeSolverStatus = 4)
+                If ok Then ok = RPX_AccuracyPrimalAudit(original, retryX, retryObj)
+                If ok Then ok = RPX_FieldGate(mode, retryX, factor, 8, retryObj, measured, audit, raw)
+                If ok Then ok = (measured <= 0.999999 And RPX_SchurFinite(measured))
+                RPX_DiagEvent "upper_scale_retry", "Fs=" & factor & ";accepted=" & ok & ";initial_cone=" & primalCone & ";pivot_retry=" & retryPivot
+                If ok Then
+                    candidate = retryX: objective = retryObj
+                    primalCallId = AccuracyNativeCallId: primalStatus = AccuracyNativeSolverStatus: primalEquilibrate = retryEqu
+                    primalRole = IIf(retryPivot, "original_primal_pivot_retry", "original_primal_scaled_retry"): primalAuditPass = True
+                    primalEquality = AccuracyNativeEquality: primalCone = AccuracyNativeCone: primalObjective = objective
+                    kind = "original_primal": accepted = True
+                    GoTo Restore
+                End If
+                AccuracyNativeCallId = primalCallId: AccuracyNativeSolverStatus = primalStatus
+                AccuracyNativeEquilibrate = primalEquilibrate: AccuracyNativeIterations = beforeRepairIterations
+                AccuracyNativeReason = beforeRepairReason: AccuracyNativeEquality = primalEquality: AccuracyNativeCone = primalCone
+            End If
+        End If
     End If
     If Not accepted And Not dualFirstAttempted Then
         remaining = seconds - (RPX_DiagClock() - started)
