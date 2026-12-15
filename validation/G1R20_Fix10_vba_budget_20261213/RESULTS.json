@@ -1,0 +1,343 @@
+{
+  "comparison": {
+    "delta_vba_minus_dll": {
+      "lower_fs": 1.611328124995204e-05,
+      "upper_fs": -9.905105456176067e-05
+    },
+    "identical_endpoints": false,
+    "within_fs_tolerance": true,
+    "both_targets_met": true,
+    "shared_triangles_1e_9m": {
+      "lower": 1513,
+      "upper": 2750
+    }
+  },
+  "dll": {
+    "status": "PASS_TARGET",
+    "input_sha256": "389bf6c3c29d49e509a1ea0f270ca0fae3594910da0cb8dd594edfea9cefec2b",
+    "source_sha256": "aeedf93763847b0848f765fe9505be39e5f6806e4014183183bfef194306138f",
+    "dll_sha256": "66da1a21be43cd2b3a3bfbaa9d13aad5fb1fd1960e1bf2507cc4e1cfa9ebe70b",
+    "analysis_seconds": 909.547,
+    "lower_fs": 0.6751347656250002,
+    "upper_fs": 0.6881536132812502,
+    "relative_gap": 0.019099183793666482,
+    "element_counts": [
+      1771.0,
+      2976.0
+    ],
+    "root_width": 9.37500000000036e-05,
+    "root_search_incomplete": false,
+    "witness_q": [
+      8,
+      8
+    ],
+    "independent_audit": {
+      "pass": true,
+      "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+      "results": [
+        {
+          "side": "lower",
+          "metadata": {
+            "nodes": 922,
+            "elements": 1771,
+            "q": 8,
+            "factor": 0.6751347656250002,
+            "fs": 0.6751347656250002,
+            "objective": 1.0000030000029823,
+            "native_audit": 2.9460803636590684e-09,
+            "scale": 20.0
+          },
+          "physical_audit": {
+            "pass": true,
+            "errors": {
+              "yield": 2.9460803796510504e-09,
+              "equilibrium": 2.2737367544323206e-13,
+              "internal_traction": 6.2645999499011396e-12,
+              "boundary_traction": 3.5149105848120143e-12
+            },
+            "load": 1.0000030000029823,
+            "value": 1.0000030000029823
+          },
+          "raw_lower_errors": {
+            "yield": 5.892160759302101e-08,
+            "equilibrium": 4.547473508864641e-12,
+            "internal_traction": 1.252919989980228e-10,
+            "boundary_traction": 7.029821169624029e-11
+          },
+          "raw_lower_pass": true,
+          "endpoint_direction_pass": true,
+          "material_areas": [
+            83.75,
+            11.600000000000005,
+            207.14999999999998
+          ],
+          "gravity_weight": 5747.499999999996,
+          "effective_vertical_load": 5747.500000000004,
+          "independent_body_max_error": 0.0,
+          "pore_pressure_on": false,
+          "pass": true
+        },
+        {
+          "side": "upper",
+          "metadata": {
+            "nodes": 1527,
+            "elements": 2976,
+            "q": 8,
+            "factor": 0.6881536132812502,
+            "fs": 0.6881536132812502,
+            "objective": 0.9999624782261843,
+            "native_audit": 6.937949292695548e-09,
+            "scale": 20.0
+          },
+          "physical_audit": {
+            "pass": true,
+            "errors": {
+              "flow": 6.937949292695544e-09,
+              "jump": 2.3214233040268292e-09,
+              "bonded_interface": 2.2296320034791176e-13,
+              "boundary": 3.0895913479788192e-12,
+              "work": 4.401701225731358e-11,
+              "objective": 0.0
+            },
+            "dissipation": 0.9999624782261843,
+            "work": [
+              0.0,
+              1.000000000044017
+            ],
+            "value": 0.9999624782261843
+          },
+          "raw_lower_errors": {},
+          "raw_lower_pass": true,
+          "endpoint_direction_pass": true,
+          "material_areas": [
+            83.75,
+            11.600000000000007,
+            207.15
+          ],
+          "gravity_weight": 5747.5,
+          "effective_vertical_load": 5747.499999999996,
+          "independent_body_max_error": 0.0,
+          "pore_pressure_on": false,
+          "pass": true
+        }
+      ]
+    },
+    "native_start": "DLL_READY;numeric=0;dd_numeric=0;backsolve=0;ordering=0;column_ordering=0;nt_bulk=0;g_bulk=0;gt_bulk=0;kkt_bulk=0;hsd_operator=0;corrector_bulk=0;bulk_job_steps=0;hsd_lu=0;hsd_lu_solve=0;solver_vector_calls=0;hsd_jobs=0;hsd_job_steps=0;krylov_jobs=0;krylov_steps=0;refine_jobs=0;refine_steps=0;input_compare_calls=0;schur_jobs=0;schur_steps=0;schur_native_bytes=0;meshfan_jobs=0;meshfan_steps=0",
+    "native_end": "DLL_READY;numeric=14;dd_numeric=5;backsolve=0;ordering=0;column_ordering=0;nt_bulk=18;g_bulk=17;gt_bulk=55;kkt_bulk=18;hsd_operator=36;corrector_bulk=18;bulk_job_steps=498;hsd_lu=0;hsd_lu_solve=0;solver_vector_calls=537;hsd_jobs=55;hsd_job_steps=121;krylov_jobs=13;krylov_steps=152;refine_jobs=0;refine_steps=0;input_compare_calls=3525;schur_jobs=0;schur_steps=0;schur_native_bytes=0;meshfan_jobs=8;meshfan_steps=8",
+    "fields": {
+      "lower": "58ff4d2fcd132bf0d8ffc44822ffdfe17983d0590a6b1df984d6ab60e04088df",
+      "upper": "dd003bf4a8f0e7414a478ccaff599f2588c1a92cfce0d22e8f98539a872788fd"
+    },
+    "event_counts": {
+      "solve_end": 116,
+      "accuracy_dll_call": 177,
+      "vba_hsd_budget": 0,
+      "hsd_budget": 0,
+      "vba_mesh_indicator": 0,
+      "thin_layer_step": 13,
+      "thin_layer_rejected": 0,
+      "audit": 1122
+    },
+    "saved_workbook": {
+      "sha256": "e577dde815bf484567eeaccbffe8d52919a270f514c2471b6951d09e5e1cab41",
+      "status": "解析完了",
+      "sheet_seconds": 907.7189999999973
+    },
+    "log_sha256": "da9577e25a265468d26354bef3bfdd36fb17a0d19d936a725cedd121b8134090",
+    "peak_bytes": {
+      "private_bytes": 443703296,
+      "process_peak_commit_bytes": 622444544,
+      "working_set_bytes": 569659392
+    },
+    "brackets": {
+      "lower": {
+        "a": 0.675134765625,
+        "b": 0.67521240234375,
+        "width": 7.76367187499405e-05
+      },
+      "upper": {
+        "a": 0.68805986328125,
+        "b": 0.68815361328125,
+        "width": 9.37500000000036e-05
+      }
+    },
+    "nominal_thin_seconds": 18171.0,
+    "field_replay_pass": true,
+    "result_export_reattached": false,
+    "max_solve_wall_s": 50.8280000000086,
+    "max_indicator_elapsed_s": null,
+    "trials_over_300_s": 0,
+    "concurrent_excel_at_start": 3,
+    "target_met": true
+  },
+  "vba": {
+    "status": "PASS_TARGET",
+    "input_sha256": "389bf6c3c29d49e509a1ea0f270ca0fae3594910da0cb8dd594edfea9cefec2b",
+    "source_sha256": "aeedf93763847b0848f765fe9505be39e5f6806e4014183183bfef194306138f",
+    "dll_sha256": null,
+    "analysis_seconds": 173665.422,
+    "lower_fs": 0.6751508789062501,
+    "upper_fs": 0.6880545622266885,
+    "relative_gap": 0.018931384707083172,
+    "element_counts": [
+      1867.0,
+      2976.0
+    ],
+    "root_width": 9.37500000000036e-05,
+    "root_search_incomplete": false,
+    "witness_q": [
+      8,
+      8
+    ],
+    "independent_audit": {
+      "pass": true,
+      "scope": "Independent physical equations, material/geometry, explicit boundaries, dry weight and D08A P1 water-gradient loads",
+      "results": [
+        {
+          "side": "lower",
+          "metadata": {
+            "nodes": 972,
+            "elements": 1867,
+            "q": 8,
+            "factor": 0.6751508789062501,
+            "fs": 0.6751508789062501,
+            "objective": 1.0001167667239188,
+            "native_audit": 3.791668715114049e-09,
+            "scale": 20.0
+          },
+          "physical_audit": {
+            "pass": true,
+            "errors": {
+              "yield": 1.029584328139436e-12,
+              "equilibrium": 3.7916549899819074e-09,
+              "internal_traction": 9.201583939244529e-12,
+              "boundary_traction": 2.5513965939971683e-12
+            },
+            "load": 1.0001167667239188,
+            "value": 1.0001167667239188
+          },
+          "raw_lower_errors": {
+            "yield": 2.059168656278872e-11,
+            "equilibrium": 7.583309979963815e-08,
+            "internal_traction": 1.8403167878489057e-10,
+            "boundary_traction": 5.1027931879943367e-11
+          },
+          "raw_lower_pass": true,
+          "endpoint_direction_pass": true,
+          "material_areas": [
+            83.75,
+            11.600000000000005,
+            207.14999999999998
+          ],
+          "gravity_weight": 5747.499999999995,
+          "effective_vertical_load": 5747.500000000007,
+          "independent_body_max_error": 0.0,
+          "pore_pressure_on": false,
+          "pass": true
+        },
+        {
+          "side": "upper",
+          "metadata": {
+            "nodes": 1527,
+            "elements": 2976,
+            "q": 8,
+            "factor": 0.6880545622266885,
+            "fs": 0.6880545622266885,
+            "objective": 0.9999242205669334,
+            "native_audit": 2.0358152941213348e-09,
+            "scale": 20.0
+          },
+          "physical_audit": {
+            "pass": true,
+            "errors": {
+              "flow": 0.0,
+              "jump": 0.0,
+              "bonded_interface": 2.0748961416405884e-10,
+              "boundary": 4.3269471636774743e-10,
+              "work": 2.035810520162329e-09,
+              "objective": 3.3306690738754696e-16
+            },
+            "dissipation": 0.9999242205669331,
+            "work": [
+              0.0,
+              0.9999999979641895
+            ],
+            "value": 0.9999242205669331
+          },
+          "raw_lower_errors": {},
+          "raw_lower_pass": true,
+          "endpoint_direction_pass": true,
+          "material_areas": [
+            83.74999999999999,
+            11.600000000000005,
+            207.14999999999998
+          ],
+          "gravity_weight": 5747.5,
+          "effective_vertical_load": 5747.499999999996,
+          "independent_body_max_error": 0.0,
+          "pore_pressure_on": false,
+          "pass": true
+        }
+      ]
+    },
+    "native_start": "DLL_NOT_FOUND;numeric=0;dd_numeric=0;backsolve=0;ordering=0;column_ordering=0;nt_bulk=0;g_bulk=0;gt_bulk=0;kkt_bulk=0;hsd_operator=0;corrector_bulk=0;bulk_job_steps=0;hsd_lu=0;hsd_lu_solve=0;solver_vector_calls=0;hsd_jobs=0;hsd_job_steps=0;krylov_jobs=0;krylov_steps=0;refine_jobs=0;refine_steps=0;input_compare_calls=0;schur_jobs=0;schur_steps=0;schur_native_bytes=0;meshfan_jobs=0;meshfan_steps=0",
+    "native_end": "DLL_NOT_FOUND;numeric=0;dd_numeric=0;backsolve=0;ordering=0;column_ordering=0;nt_bulk=0;g_bulk=0;gt_bulk=0;kkt_bulk=0;hsd_operator=0;corrector_bulk=0;bulk_job_steps=0;hsd_lu=0;hsd_lu_solve=0;solver_vector_calls=0;hsd_jobs=0;hsd_job_steps=0;krylov_jobs=0;krylov_steps=0;refine_jobs=0;refine_steps=0;input_compare_calls=0;schur_jobs=0;schur_steps=0;schur_native_bytes=0;meshfan_jobs=0;meshfan_steps=0",
+    "fields": {
+      "lower": "fb0739d45d84f0930428027cfe6b4f9e0c2da14aeffb43f1d1caca8fca5a2329",
+      "upper": "9a8960b5b76c1141e8edb3f429ec5a68391d96854ce0e3ff26460f551b143fc4"
+    },
+    "event_counts": {
+      "solve_end": 161,
+      "accuracy_dll_call": 0,
+      "vba_hsd_budget": 172,
+      "hsd_budget": 0,
+      "vba_mesh_indicator": 11,
+      "thin_layer_step": 13,
+      "thin_layer_rejected": 0,
+      "audit": 1472
+    },
+    "saved_workbook": {
+      "sha256": "de7b60288849a43f8a2d9fabe69626f032e777033dd379b0b2fe071243415d47",
+      "status": "解析完了",
+      "sheet_seconds": 173663.20299999998
+    },
+    "log_sha256": "51478065254d37482781b274c9df3c63a1136f90d0b9ec9a9c6186e09a689f03",
+    "peak_bytes": {
+      "private_bytes": 2457755648,
+      "process_peak_commit_bytes": 2461396992,
+      "working_set_bytes": 2579394560
+    },
+    "brackets": {
+      "lower": {
+        "a": 0.67515087890625,
+        "b": 0.67524462890625,
+        "width": 9.37500000000036e-05
+      },
+      "upper": {
+        "a": 0.687960812226688,
+        "b": 0.688054562226688,
+        "width": 9.37500000000036e-05
+      }
+    },
+    "nominal_thin_seconds": 864000.0,
+    "field_replay_pass": true,
+    "result_export_reattached": true,
+    "max_solve_wall_s": 5571.17200000002,
+    "max_indicator_elapsed_s": 5668.687000000005,
+    "trials_over_300_s": 75,
+    "concurrent_excel_at_start": 1,
+    "target_met": true
+  },
+  "standalone": {
+    "RPFEM_Fix10_P06N_VBA.xlsm": {
+      "sha256": "bc5383f933f73491ef6f011a9b2313de94385af8c4ac5d84a4171eb3d36efd72",
+      "status": "メッシュ生成済み・未解析",
+      "sheet_seconds": null
+    },
+    "RPFEM_Fix10_P06N_VBA_result.xlsm": {
+      "sha256": "2148dd666c439545d449c7c2ab044b6e6ef56b9dd69239603c8d94bb3c3d64e0",
+      "status": "解析完了",
+      "sheet_seconds": 173663.20299999998
+    }
+  }
+}

@@ -143,6 +143,10 @@ Public Function RPX_ValidateSettingValue(ByVal key As String, ByVal value As Var
             If number <= 0# Then Call SettingInvalid(key)
             If key <> "HSD_SOLVE_SECONDS" And number > 600# Then Call SettingInvalid(key)
             RPX_ValidateSettingValue = number
+        Case "VBA_HSD_SECONDS", "VBA_THIN_SECONDS"
+            number = SettingNumber(key, value)
+            If number < 0# Or number > 31536000# Then Call SettingInvalid(key)
+            RPX_ValidateSettingValue = number
         Case "MODE": RPX_ValidateSettingValue = SettingChoice(key, value, "Fs|極限支持力")
         Case "GRAVITY": RPX_ValidateSettingValue = SettingChoice(key, value, "固定|比例")
         Case "ANALYSIS_POLICY": RPX_ValidateSettingValue = SettingChoice(key, value, "LEGACY_DAVIS_CLIP|ASSOCIATED|DAVIS_EQUIVALENT")

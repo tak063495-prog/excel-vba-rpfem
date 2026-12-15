@@ -2887,7 +2887,13 @@ Private Sub Fix9ReadOptions(ByRef opt As Fix9ThinOptions, ByRef text As String)
     opt.hsdCap = Fix8Number("ADAPT_THIN_HSD_CAP", 3600, 1, 3600)
     opt.hsdTimeFraction = Fix8Number("ADAPT_THIN_HSD_TIME_FRACTION", 0.15, 0, 1)
     opt.hsdTimeCap = Fix8Number("ADAPT_THIN_HSD_TIME_CAP", 1200, 0, 3600)
-    opt.nominalSeconds = Fix8Number("ADAPT_THIN_NOMINAL_SECONDS", 18171, 0, 1E+30)
+    Dim nominalDefault As Double
+    nominalDefault = 18171#
+    If RPX_VbaTimeProfile() Then
+        nominalDefault = CDbl(RPX_Setting("VBA_THIN_SECONDS", 864000))
+        If nominalDefault = 0# Then nominalDefault = 18171#
+    End If
+    opt.nominalSeconds = Fix8Number("ADAPT_THIN_NOMINAL_SECONDS", nominalDefault, 0, 1E+30)
     opt.lowerLargeElements = Fix9Integer("ADAPT_THIN_LOWER_LARGE_ELEMENTS", 3000, 1, 50000)
     opt.lowerLargeThetaFactor = Fix8Number("ADAPT_THIN_LOWER_LARGE_THETA_FACTOR", 0.5, 0.000001, 1)
     opt.extraRetryMinSeconds = Fix8Number("ADAPT_THIN_EXTRA_RETRY_MIN_SECONDS", 3600, 0, 1E+30)
@@ -3076,7 +3082,7 @@ Private Sub Fix9ClearBudgets()
     RPX_ThinLowerHsdReserveSeconds = 0#: RPX_ThinLowerExtraActive = False
     RPX_ThinUpperHsdReserveSeconds = 0#: RPX_ThinUpperHsdIterations = 0
 End Sub
-' Exactly one DLL solve: no RPX_Bound/FsEndpoint/recovery and no witness gate.
+' A single fresh velocity for mesh selection only. Never a signed Fs endpoint.
 ' Failure returns to the old geometry method. Cancellation is restored/re-raised.
 Private Function Fix9AuxUpper(ByVal factor As Double, ByVal purpose As String, ByRef velocity() As Double) As Boolean
     Dim pr As RPX_AccuracyProgram, answer() As Double, dual() As Double
@@ -3087,7 +3093,7 @@ Private Function Fix9AuxUpper(ByVal factor As Double, ByVal purpose As String, B
     Dim oldDissipation As Double, oldReference As Double, oldFixed As Double, oldLower As Double, oldUpper As Double
     Dim oldLowerField() As Double, oldUpperField() As Double, hadLower As Boolean, hadUpper As Boolean
     Dim oldNativeReason As String, oldNativeStatus As Long, oldNativeIterations As Long
-    Dim oldUpperBudget As Boolean
+    Dim oldUpperBudget As Boolean, vbaIndicator As Boolean, observation As RPX_HsdObservationSnapshot
     Dim seconds As Double, started As Double, reason As String, ok As Boolean, i As Long, number As Long, source As String, message As String
     Erase velocity
     If Not RPX_ThinChainBudgetActive Then Exit Function
@@ -3111,8 +3117,18 @@ Private Function Fix9AuxUpper(ByVal factor As Double, ByVal purpose As String, B
     RPX_ThinChainUpperActive = True
     RSubdivisions = 8: RFsActive = True: RStrengthFactor = factor: RPX_OrderMode = "upper"
     Call RPX_SchurDeactivate: Call RPX_LDLRelease: Call RPX_CapacityAssembly("upper")
-    ' The indicator is DLL-only. It never runs the VBA KKT solver.
     Call RPX_AssembleUpper: Call RPX_ResetPreparedState: Call RPX_Compile(True)
+    If RPX_VbaTimeProfile() Then
+        ' Keep the same q8 mesh, loads and factor. The geometry step needs a
+        ' velocity even when the root solver could stop at a dual sign.
+        Call RPX_HSDObservationSave(observation)
+        vbaIndicator = True
+        Call RPX_EnsureKkt
+        Call RPX_OptimizeHSD(True, "upper", 0#, True)
+        If XStatus <> "OPTIMAL" Then reason = "vba_" & XStatus: GoTo AuxDone
+        answer = xx
+        GoTo CheckVelocity
+    End If
     If Not RPX_AccuracyExport(factor, "upper", pr) Then GoTo AuxDone
     seconds = Fix8Number("DIRECT_DLL_SECONDS", 5, 0.000001, 600)
     seconds = RPX_ThinUpperDllSeconds(seconds, pr.coneCount - 1)
@@ -3125,6 +3141,7 @@ Private Function Fix9AuxUpper(ByVal factor As Double, ByVal purpose As String, B
     If AccuracyNativeSolverStatus <> 1 Then
         If AccuracyNativeSolverStatus <> 4 Or Fix9Integer("ADAPT_THIN_AUX_ALMOST", 1, 0, 1) = 0 Then reason = "solver_status_" & AccuracyNativeSolverStatus: GoTo AuxDone
     End If
+CheckVelocity:
     If Not VectorReady(answer, 12 * re - 1) Then reason = "velocity_size": GoTo AuxDone
     ReDim velocity(0 To 12 * re - 1)
     For i = 0 To UBound(velocity)
@@ -3135,6 +3152,11 @@ Private Function Fix9AuxUpper(ByVal factor As Double, ByVal purpose As String, B
 AuxDone:
     On Error GoTo AuxRestoreFailed
     RPX_ThinChainUpperActive = oldUpperBudget
+    If vbaIndicator Then
+        Call RPX_HSDObservationRestore(observation)
+        Call RPX_LDLRelease
+        RPX_DiagEvent "vba_mesh_indicator", "purpose=" & purpose & ";Fs=" & factor & ";elements=" & re & ";ok=" & Abs(CLng(ok)) & ";reason=" & reason & ";witness=0"
+    End If
     ' Raw assembly/compile does not mutate mesh, loads, lower layout, witnesses,
     ' certificates or brackets. Invalidate compiled work as ChainStep does, but
     ' avoid RestoreWitnessState's input assertion here so cancellation can clean up.
