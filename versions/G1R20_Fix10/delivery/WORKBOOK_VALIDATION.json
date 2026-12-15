@@ -29,8 +29,8 @@
   "runtime_available": true,
   "reopen_compile": "PASS",
   "reopened_hsd_linear_trace": 0,
-  "workbook_sha256": "089af0ff29ce5b8456b7d0696bd5edde41b533a23e613f1783bab7224cdd56c9",
-  "previous_workbook_sha256": "cf61146c8deb05815765e71b63aa68b0afe3975249ac274687f55745a1362e87",
+  "workbook_sha256": "aeedf93763847b0848f765fe9505be39e5f6806e4014183183bfef194306138f",
+  "previous_workbook_sha256": "089af0ff29ce5b8456b7d0696bd5edde41b533a23e613f1783bab7224cdd56c9",
   "issue40_budget_fix_20261210": {
     "status": "PASS",
     "compile": "PASS",
@@ -144,6 +144,59 @@
         ],
         "root_width": 9.37500000000036e-05,
         "independent_audit": "PASS"
+      }
+    }
+  },
+  "p06n_vba_validation_20261215": {
+    "compile": "PASS",
+    "reopen_compile": "PASS",
+    "embedded_modules": 64,
+    "excel_version": "16.0",
+    "workbook_sha256": "aeedf93763847b0848f765fe9505be39e5f6806e4014183183bfef194306138f",
+    "source_bundle_sha256": "6d04aa7c6c22ddf887ac41958251d824fca527dfc633482ebe95726a038cbcfd",
+    "standalone": {
+      "workbook": "standalone/RPFEM_Fix10_P06N_VBA.xlsm",
+      "workbook_sha256": "bc5383f933f73491ef6f011a9b2313de94385af8c4ac5d84a4171eb3d36efd72",
+      "solver": "VBA",
+      "external_solver_required": false
+    },
+    "comparison": {
+      "delta_vba_minus_dll": {
+        "lower_fs": 1.611328124995204e-05,
+        "upper_fs": -9.905105456176067e-05
+      },
+      "identical_endpoints": false,
+      "within_fs_tolerance": true,
+      "both_targets_met": true,
+      "shared_triangles_1e_9m": {
+        "lower": 1513,
+        "upper": 2750
+      }
+    },
+    "P06N": {
+      "dll": {
+        "status": "PASS_TARGET",
+        "lower_fs": 0.6751347656250002,
+        "upper_fs": 0.6881536132812502,
+        "relative_gap": 0.019099183793666482,
+        "root_width": 9.37500000000036e-05,
+        "analysis_seconds": 909.547,
+        "field_replay_pass": true,
+        "max_solve_wall_s": 50.8280000000086,
+        "nominal_thin_seconds": 18171.0,
+        "concurrent_excel_at_start": 3
+      },
+      "vba": {
+        "status": "PASS_TARGET",
+        "lower_fs": 0.6751508789062501,
+        "upper_fs": 0.6880545622266885,
+        "relative_gap": 0.018931384707083172,
+        "root_width": 9.37500000000036e-05,
+        "analysis_seconds": 173665.422,
+        "field_replay_pass": true,
+        "max_solve_wall_s": 5571.17200000002,
+        "nominal_thin_seconds": 864000.0,
+        "concurrent_excel_at_start": 1
       }
     }
   }

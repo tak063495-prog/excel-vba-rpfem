@@ -1042,7 +1042,7 @@ Public Function RPX_FsEndpoint(ByVal mode As String, Optional ByVal hint As Doub
             nativeProbeWidth = 2.5 * RFsTolerance * valueScale
         End If
         If width <= nativeProbeWidth Then
-            If ThinFsContext(mode) And RPX_DirectEnabled() Then
+            If ThinFsContext(mode) And RPX_DirectEnabled() And RPX_NativeAvailable() Then
                 ' At most three predicted probes. Unknown leaves both endpoints
                 ' intact and immediately resumes the normal midpoint schedule.
                 ' Expansion moves the interval outside its seed grid. Start a

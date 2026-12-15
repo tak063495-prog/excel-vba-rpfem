@@ -13,6 +13,7 @@
     "RPX_HSDPrecision.bas",
     "RPX_Lower.bas",
     "RPX_Model.bas",
+    "RPX_P4.bas",
     "RPX_Solve.bas",
     "RPX_UI.bas",
     "RPX_Upper.bas",
@@ -94,8 +95,8 @@
       "cp932_sha256": "99705c0d0c51b2c3286f09f805dfb4a29c84af72e375de91cf9ba42e162d1b91"
     },
     "RPX_Adapt.bas": {
-      "utf8_sha256": "918ebdbb71c3d30d921725f8b4477d054e6edf6422df932b8e5622b9718d2a90",
-      "cp932_sha256": "918ebdbb71c3d30d921725f8b4477d054e6edf6422df932b8e5622b9718d2a90"
+      "utf8_sha256": "06e5af2dc9b60c86e638833ebdbf22f81ad7212209a809434006ee72b4828a0c",
+      "cp932_sha256": "06e5af2dc9b60c86e638833ebdbf22f81ad7212209a809434006ee72b4828a0c"
     },
     "RPX_Affine.bas": {
       "utf8_sha256": "1db43674855d97522da6c1ee68cbaad7f60bc197ae7980e7d4d16b57547e5d8c",
@@ -170,8 +171,8 @@
       "cp932_sha256": "df4f932f1e1b7b7390d062057f219c310643b7ce659231b1c3d4abdb7174466c"
     },
     "RPX_Fs.bas": {
-      "utf8_sha256": "c48e085204fafa66c87e7d5eef88024324daa74d688bd47274a7104cabd90ff1",
-      "cp932_sha256": "c48e085204fafa66c87e7d5eef88024324daa74d688bd47274a7104cabd90ff1"
+      "utf8_sha256": "e2cb7003ee4d657e36ebf5440153957fc9391aab46f9043fed389dbb07a2bfec",
+      "cp932_sha256": "e2cb7003ee4d657e36ebf5440153957fc9391aab46f9043fed389dbb07a2bfec"
     },
     "RPX_Guard.bas": {
       "utf8_sha256": "7da7a95cf4ce913cb1025fe3075b0aeaaf6f2b301b6eb50eaea46bd6b2e5ba8f",
@@ -274,8 +275,8 @@
       "cp932_sha256": "0d861a357e31a0116f6accec6762f9321264f444d5a8723e1bc0ff37f98a2777"
     },
     "RPX_P4.bas": {
-      "utf8_sha256": "21f2ca8e0cf58e85dfc4ffae68723843c53f6cd9d0acc19df1225b8f76f565a5",
-      "cp932_sha256": "f6f7933de848173b807c31c5eb66cfa0dcff50ee51b415e74bd12265de127ec7"
+      "utf8_sha256": "adde583d68660e75e1bab74c5af3fcb0a2b78264af2be84e84de70aa832c3f79",
+      "cp932_sha256": "d3ba973bd95f0ad7600aabf71d33461c2b5cfa1ba96b9937d1a6efa8b0e09461"
     },
     "RPX_Profile.bas": {
       "utf8_sha256": "c7a85c4485bf18c14264c2645a0106a315ae2263fdc099b94c583dab9e926b41",
@@ -318,12 +319,12 @@
       "cp932_sha256": "b8fa04ebae5006f776a8471f732cd9a8c5299bea93248d1dc0afe4a5b2273eb0"
     },
     "RPX_Solve.bas": {
-      "utf8_sha256": "65b54c1ace20be71c2c5f8801aa09f073f545e518dd9a7dc0b8dbbe109588dae",
-      "cp932_sha256": "65b54c1ace20be71c2c5f8801aa09f073f545e518dd9a7dc0b8dbbe109588dae"
+      "utf8_sha256": "d47d59ffd62a323a674ddbdf414a308f7b54347e3184ffc3e7f14a73c2e9f7fb",
+      "cp932_sha256": "d47d59ffd62a323a674ddbdf414a308f7b54347e3184ffc3e7f14a73c2e9f7fb"
     },
     "RPX_UI.bas": {
-      "utf8_sha256": "56466897b7857690f42f2b670350985b2e028949e0b44dd15399325114077baa",
-      "cp932_sha256": "ff5ad47166fd58500cbb18003632a2e6e3a523e966cff7f155063211d0883ed4"
+      "utf8_sha256": "7c63bba4a16e1a0207e02ab604e832179035ddaa5239d3acb03730c2d68c7e01",
+      "cp932_sha256": "563e5092625cf354d667cc0c6e1d80a7bcf764c9857766ea9e0202f296eef1bd"
     },
     "RPX_Upper.bas": {
       "utf8_sha256": "ae7691fab5a414f9a70cc63276a24844219e50cf2102c56646634381fd31eadc",
@@ -356,8 +357,14 @@
   "runtime_dll_sha256": "66da1a21be43cd2b3a3bfbaa9d13aad5fb1fd1960e1bf2507cc4e1cfa9ebe70b",
   "assets": {},
   "p06_native_complete_claimed": false,
-  "scope": "Fix10 performance, issue40 deadline corrections, optional EXSSAS ground import and audited 2% speed preset with deferred KKT and phi-zero primal/dual checks and Davis grid probes with fixed-load stress projection.",
+  "scope": "Fix10 performance, issue40 deadline corrections, optional EXSSAS ground import and audited 2% speed preset with deferred KKT and phi-zero primal/dual checks and Davis grid probes with fixed-load stress projection. Adds optional DLL-free time budgets and VBA mesh velocity solves for the 2% preset.",
   "validation_warning": "Candidate; validated by same-machine A/B benchmarks and independent physical audits.",
   "source_is_authoritative": "src/vba and src/workbook; UTF8 and CP932 decoded text exactly equal; all release bytes preserved by .gitattributes",
-  "source_bundle_sha256": "ed66afdc31e4120432d9f46e5c90587b5ee5f598910c1177f6309976259060d7"
+  "source_bundle_sha256": "6d04aa7c6c22ddf887ac41958251d824fca527dfc633482ebe95726a038cbcfd",
+  "standalone": {
+    "workbook": "standalone/RPFEM_Fix10_P06N_VBA.xlsm",
+    "workbook_sha256": "bc5383f933f73491ef6f011a9b2313de94385af8c4ac5d84a4171eb3d36efd72",
+    "solver": "VBA",
+    "external_solver_required": false
+  }
 }

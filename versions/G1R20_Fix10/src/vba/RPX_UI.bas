@@ -464,6 +464,8 @@ Public Sub RPX_EnsureG1R18Settings()
     EnsureSettingRow ws, "ADAPT_C0_WEDGE_DEPTH", "c0斜面の上界候補 [m]", 0, "0=無効。対応する単一c0斜面で薄い領域を使う任意の深さ。", ""
     EnsureSettingRow ws, "ADAPT_C0_WEDGE_AUTO", "c0斜面の早期候補", 0, "1=対応する単一c0斜面の上界候補を先に検証。元q8場と独立根の合格時だけ採用。", "0,1"
     EnsureSettingRow ws, "HSD_SOLVE_SECONDS", "既存解法の制限時間 [秒]", 120, "既存解法1回の制限時間。追加候補の制限時間は別に設定します。", ""
+    EnsureSettingRow ws, "VBA_HSD_SECONDS", "DLLなしのHSD時間枠 [秒]", 14400, "2%標準でDLLが使えない場合の1回の求解時間の下限。0で延長なし。", ""
+    EnsureSettingRow ws, "VBA_THIN_SECONDS", "DLLなしの細分化時間枠 [秒]", 864000, "2%標準でDLLが使えない場合の薄層探索用。0で通常の時間枠。個別の期限を優先。", ""
     On Error Resume Next: ws.Shapes("G1R18_Accuracy_Preset").Delete: On Error GoTo 0
     Button ws, "詳細設定（2%）", "RPX_AccuracyPreset", ws.Range("F4").Left, ws.Range("F4").Top, 180
     ws.Shapes(ws.Shapes.count).name = "G1R18_Accuracy_Preset"

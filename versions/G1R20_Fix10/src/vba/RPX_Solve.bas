@@ -2093,6 +2093,20 @@ Private Sub BudgetCheck(ByVal solveStarted As Double, ByVal solveBudget As Doubl
     RPX_DiagEvent "hsd_budget", "classification=NUMERICAL_UNKNOWN;seconds=" & elapsed & ";limit=" & solveBudget & ";iteration=" & XIteration & ";endgame=" & endgame
     err.Raise 5, "RPX_Solve", "HSD_SOLVE_BUDGET_EXCEEDED"
 End Sub
+' Account for the VBA solver at run time, including workbooks moved after preset.
+' The native solver and explicit recovery jobs retain their original limits.
+Public Function RPX_VbaTimeProfile() As Boolean
+    If RPX_NativeAvailable() Then Exit Function
+    If CDbl(RPX_Setting("DIRECT_DLL", 0)) <> 1# Then Exit Function
+    RPX_VbaTimeProfile = RPX_AccuracyEnabled()
+End Function
+Private Function VbaHsdLimit(ByVal seconds As Double) As Double
+    Dim extended As Double
+    VbaHsdLimit = seconds
+    If Not RPX_VbaTimeProfile() Then Exit Function
+    extended = CDbl(RPX_Setting("VBA_HSD_SECONDS", 14400))
+    If extended > seconds Then VbaHsdLimit = extended
+End Function
 ' G1R20 Fix7 (candidate): the ordinary HSD time limit for a mesh of the given
 ' size including the endgame grace; used only to predict a hopeless round.
 Public Function RPX_HsdOrdinaryLimit(ByVal elements As Long) As Double
@@ -2104,7 +2118,7 @@ Public Function RPX_HsdOrdinaryLimit(ByVal elements As Long) As Double
         If budget > 3600# Then budget = 3600#
     End If
     grace = CDbl(RPX_Setting("HSD_ENDGAME_GRACE", 0.5))
-    RPX_HsdOrdinaryLimit = budget * (1# + grace)
+    RPX_HsdOrdinaryLimit = VbaHsdLimit(budget) * (1# + grace)
 End Function
 Private Sub ThinWarmMetrics(ByRef initialResidual As Double, ByRef initialGap As Double, ByRef initialMu As Double)
     Dim warmIndex As Long, warmScalar As Double
@@ -2124,9 +2138,9 @@ End Sub
 Private Sub ThinWarmEvent(ByVal warmSource As String, ByVal blendWeight As Double, ByVal coldResidual As Double, ByVal coldGap As Double, ByVal initResidual As Double, ByVal initGap As Double, ByVal warmOutcome As String, ByVal usedIterations As Long, ByVal detail As String)
     RPX_DiagEvent "thin_hsd_warm", "source=" & warmSource & ";mode=" & RPX_OrderMode & ";Fs=" & RStrengthFactor & ";blend=" & blendWeight & ";cold_residual=" & coldResidual & ";cold_gap=" & coldGap & ";init_residual=" & initResidual & ";init_gap=" & initGap & ";outcome=" & warmOutcome & ";iterations=" & usedIterations & ";" & detail
 End Sub
-Private Sub OptimizeHSDCore(ByVal prepared As Boolean, ByVal auditMode As String, Optional ByVal recoverySeconds As Double = 0#)
+Private Sub OptimizeHSDCore(ByVal prepared As Boolean, ByVal auditMode As String, ByVal recoverySeconds As Double, ByVal indicatorOnly As Boolean)
     Dim i As Long, p As Long, j As Long, mu As Double, gap As Double, objective As Double, alpha As Double, mua As Double, sigma As Double, target As Double, correction As Double
-    Dim solveStarted As Double, solveBudget As Double, thinFloor As Double, ordinaryBudget As Double
+    Dim solveStarted As Double, solveBudget As Double, thinFloor As Double, ordinaryBudget As Double, baseBudget As Double
     Dim thinRemaining As Double, thinTimeFloor As Double
     Dim thinRemainingSource As String
     Dim iterationLimit As Long, upperSizeFloor As Double, upperAvailable As Double, upperGrace As Double
@@ -2165,6 +2179,11 @@ Private Sub OptimizeHSDCore(ByVal prepared As Boolean, ByVal auditMode As String
         End If
     End If
     If solveBudget <= 0# Or Not RPX_SchurFinite(solveBudget) Then err.Raise 5, "RPX_Solve", "HSD_SOLVE_BUDGET_INVALID"
+    If recoverySeconds = 0# Then
+        baseBudget = solveBudget
+        solveBudget = VbaHsdLimit(baseBudget)
+        If solveBudget > baseBudget Then RPX_DiagEvent "vba_hsd_budget", "base_seconds=" & baseBudget & ";floor_seconds=" & solveBudget
+    End If
     Dim representation As Double, operatorSetting As Double
     representation = CDbl(RPX_Setting("HSD_PROJECTIVE_NORMALIZATION", 1))
     operatorSetting = CDbl(RPX_Setting("HSD_ORIGINAL_OPERATOR", 0))
@@ -2276,7 +2295,8 @@ Private Sub OptimizeHSDCore(ByVal prepared As Boolean, ByVal auditMode As String
     Dim attempt As Long, directionOK As Boolean, factorPass As Long, preferPrecise As Boolean
     RPX_HSDObservationBegin auditMode
     hTau = 1#: hKappa = 1#
-    thinWarmOn = ThinWarmEligible(auditMode, recoverySeconds)
+    ' Mesh indicators never consume/update a root warm start or return a sign.
+    thinWarmOn = Not indicatorOnly And ThinWarmEligible(auditMode, recoverySeconds)
     If thinWarmOn Then
         thinWarmBlend = CDbl(RPX_Setting("ADAPT_THIN_HSD_WARM_BLEND", 0.2))
         thinWarmReject = CDbl(RPX_Setting("ADAPT_THIN_HSD_WARM_REJECT", 10))
@@ -2511,7 +2531,7 @@ Failed:
     XStatus = RPX_DiagFailure(errorNumber, errorText)
     err.Raise errorNumber, errorSource, errorText
 End Sub
-Public Sub RPX_OptimizeHSD(Optional ByVal prepared As Boolean = False, Optional ByVal auditMode As String = "", Optional ByVal recoverySeconds As Double = 0#)
+Public Sub RPX_OptimizeHSD(Optional ByVal prepared As Boolean = False, Optional ByVal auditMode As String = "", Optional ByVal recoverySeconds As Double = 0#, Optional ByVal indicatorOnly As Boolean = False)
     Dim errorNumber As Long, errorText As String, errorSource As String, errorLine As Long
     On Error GoTo Failed
     XStatus = "RUNNING": RPX_AuditRejected = False
@@ -2519,7 +2539,7 @@ Public Sub RPX_OptimizeHSD(Optional ByVal prepared As Boolean = False, Optional 
     RPX_P4Begin
     RPX_SchurRelease
     RPX_SchurReset
-    Call OptimizeHSDCore(prepared, auditMode, recoverySeconds)
+    Call OptimizeHSDCore(prepared, auditMode, recoverySeconds, indicatorOnly)
     RPX_HLURelease
     RPX_NativeHLinearRelease
     Exit Sub
